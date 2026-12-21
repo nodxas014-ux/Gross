@@ -3,11 +3,19 @@
     ["01_Updater_Toliq_Iboralar.md", "01_updater_audio.mp3", "updater", "Updater"],
     ["02_Dispatcher_Toliq_Iboralar.md", "02_dispatcher_audio.mp3", "dispatcher", "Dispatcher"],
     ["03_Recruiter_Toliq_Iboralar.md", "03_recruiter_audio.mp3", "recruiter", "Recruiter"],
-    ["00_Fonetik_Alifbo.md", "00_alphabet_audio.mp3", "alphabet", "Alifbo (A–Z)"]
+    ["00_Fonetik_Alifbo.md", "00_alphabet_audio.mp3", "alphabet", "Alifbo (A–Z)"],
+    ["07_Vaqt_Mintaqalari.md", "00_timezones_audio.mp3", "timezones", "Vaqt mintaqalari"],
+    ["08_ELD_HOS_Qoidalari.md", "00_hos_audio.mp3", "hos", "ELD & HOS"]
   ],
   "dialog_files": [
     ["04_Ish_Boshlash_Uchun_Jonli_Suhbatlar.md", "base"],
-    ["06_Qiyin_Vaziyatlar_Dialoglari.md", "hard"]
+    ["06_Qiyin_Vaziyatlar_Dialoglari.md", "hard"],
+    ["07_Vaqt_Mintaqalari.md", "time"],
+    ["08_ELD_HOS_Qoidalari.md", "time"]
+  ],
+  "guides": [
+    ["07_Vaqt_Mintaqalari.md", "timezones", "Vaqt mintaqalari"],
+    ["08_ELD_HOS_Qoidalari.md", "hos", "ELD va HOS"]
   ],
   "dialog_voices": {
     "1": {"Dispatcher": "en-US-AndrewNeural", "Broker": "en-US-JennyNeural"},
@@ -21,7 +29,10 @@
     "9": {"Updater": "en-US-AndrewNeural", "Driver": "en-US-ChristopherNeural", "Broker": "en-US-AriaNeural"},
     "10": {"Updater": "en-US-AndrewNeural", "Broker": "en-US-EmmaNeural"},
     "11": {"Dispatcher": "en-US-AndrewNeural", "Broker": "en-US-AvaNeural"},
-    "12": {"Dispatcher": "en-US-AndrewNeural", "Broker": "en-US-BrianNeural"}
+    "12": {"Dispatcher": "en-US-AndrewNeural", "Broker": "en-US-BrianNeural"},
+    "21": {"Dispatcher": "en-US-AndrewNeural", "Broker": "en-US-JennyNeural"},
+    "22": {"Dispatcher": "en-US-AndrewNeural", "Driver": "en-US-ChristopherNeural"},
+    "23": {"Dispatcher": "en-US-AndrewNeural", "Broker": "en-US-EmmaNeural"}
   },
   "glossary_file": "05_Logistika_Slang_Va_Qisqartmalar_Lugati.md",
   "web_file": "check-call.html",
@@ -32,7 +43,8 @@
     "store_key": "cce",
     "groups": {
       "base": ["Asosiy suhbatlar", "Ish boshlash uchun real telefon suhbatlari. Sizning rolingiz — Alex."],
-      "hard": ["Qiyin vaziyatlar", "Broker bosim o‘tkazganda: shubha, ayblov, jarima, narxni tushirish."]
+      "hard": ["Qiyin vaziyatlar", "Broker bosim o‘tkazganda: shubha, ayblov, jarima, narxni tushirish."],
+      "time": ["Vaqt va HOS", "Vaqt mintaqasi chalkashligi, haydovchi soatlarini tekshirish va detention tufayli 14 soat tugashi."]
     },
     "rescue_title": "Qiyin vaziyatlar uchun qutqaruvchi iboralar"
   }

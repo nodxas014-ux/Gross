@@ -4,12 +4,20 @@
     ["02_Gate_va_Yard_Iboralar.md", "02_gate_yard_audio.mp3", "yard", "Gate & Yard"],
     ["03_Relay_Support_Iboralar.md", "03_support_audio.mp3", "support", "Relay Support"],
     ["07_ROC_Iboralar.md", "04_roc_audio.mp3", "roc", "ROC"],
-    ["../00_Fonetik_Alifbo.md", "00_alphabet_audio.mp3", "alphabet", "Alifbo (A–Z)"]
+    ["../00_Fonetik_Alifbo.md", "00_alphabet_audio.mp3", "alphabet", "Alifbo (A–Z)"],
+    ["../07_Vaqt_Mintaqalari.md", "00_timezones_audio.mp3", "timezones", "Vaqt mintaqalari"],
+    ["../08_ELD_HOS_Qoidalari.md", "00_hos_audio.mp3", "hos", "ELD & HOS"]
   ],
   "dialog_files": [
     ["04_Amazon_Jonli_Suhbatlar.md", "base"],
     ["06_Amazon_Qiyin_Vaziyatlar.md", "hard"],
-    ["08_ROC_Dialoglari.md", "roc"]
+    ["08_ROC_Dialoglari.md", "roc"],
+    ["../07_Vaqt_Mintaqalari.md", "time"],
+    ["../08_ELD_HOS_Qoidalari.md", "time"]
+  ],
+  "guides": [
+    ["../07_Vaqt_Mintaqalari.md", "timezones", "Vaqt mintaqalari"],
+    ["../08_ELD_HOS_Qoidalari.md", "hos", "ELD va HOS"]
   ],
   "dialog_voices": {
     "1": {"Dispatcher": "en-US-AndrewNeural", "Driver": "en-US-ChristopherNeural"},
@@ -29,7 +37,10 @@
     "15": {"Dispatcher": "en-US-AndrewNeural", "ROC": "en-US-EmmaNeural"},
     "16": {"Dispatcher": "en-US-AndrewNeural", "Driver": "en-US-ChristopherNeural", "ROC": "en-US-AvaNeural"},
     "17": {"Dispatcher": "en-US-AndrewNeural", "ROC": "en-US-GuyNeural"},
-    "18": {"Dispatcher": "en-US-AndrewNeural", "ROC": "en-US-AriaNeural"}
+    "18": {"Dispatcher": "en-US-AndrewNeural", "ROC": "en-US-AriaNeural"},
+    "21": {"Dispatcher": "en-US-AndrewNeural", "Broker": "en-US-JennyNeural"},
+    "22": {"Dispatcher": "en-US-AndrewNeural", "Driver": "en-US-ChristopherNeural"},
+    "23": {"Dispatcher": "en-US-AndrewNeural", "Broker": "en-US-EmmaNeural"}
   },
   "spell_out": ["QR", "SCAC", "SRTK", "DVIR", "FC", "SC", "DS", "IXD", "ROC"],
   "glossary_file": "05_Amazon_Relay_Lugati.md",
@@ -42,7 +53,8 @@
     "groups": {
       "base": ["Asosiy suhbatlar", "Amazon Relay’da ish boshlash uchun 5 ta real suhbat. Sizning rolingiz har dialogda «Siz» deb belgilangan."],
       "hard": ["Qiyin vaziyatlar", "Buzuq treyler, bekor qilingan yuk, to‘lov bahsi, xavfsizlik ogohlantirishi va noto‘g‘ri late belgisi."],
-      "roc": ["ROC bilan suhbatlar", "Relay Operations Center yo‘ldagi yukni kuzatadi: kechikish, GPS, marshrutdan chiqish, bekor qilish, rad etilish, buzilish, avariya va ogohlantirishlar."]
+      "roc": ["ROC bilan suhbatlar", "Relay Operations Center yo‘ldagi yukni kuzatadi: kechikish, GPS, marshrutdan chiqish, bekor qilish, rad etilish, buzilish, avariya va ogohlantirishlar."],
+      "time": ["Vaqt va HOS", "Vaqt mintaqasi chalkashligi, haydovchi soatlarini tekshirish va detention tufayli 14 soat tugashi."]
     },
     "rescue_title": "Relay Support va ROC bilan qiyin qo‘ng‘iroqlar uchun iboralar"
   }

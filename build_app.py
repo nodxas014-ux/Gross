@@ -14,15 +14,16 @@ import re
 import sys
 from pathlib import Path
 
-from generate_audio import (CONFIG, DIALOG_FILES, DIALOG_HEAD_RE, DIALOG_VOICES, PROJECT, ROW_RE,
-                            SPEAKER_RE, TIMINGS_FILE, USER_VOICE)
+from generate_audio import (CONFIG, DIALOG_HEAD_RE, DIALOG_VOICES, PROJECT, ROW_RE, SPEAKER_RE,
+                            TIMINGS_FILE, USER_VOICE, ensure_package)
+
+markdown = ensure_package("markdown", "markdown")
 
 BASE = Path(__file__).resolve().parent
 TEMPLATE = BASE / "ilova" / "shablon.html"
 OUTPUT = PROJECT / "Oquv_Ilovasi.html"
 GLOSSARY_FILE = CONFIG["glossary_file"]
 PHRASE_SET_META = {mp3: (set_id, title) for _md, mp3, set_id, title in CONFIG["phrase_jobs"]}
-DIALOG_GROUPS = dict(CONFIG["dialog_files"])
 
 
 def inline(text: str) -> str:
@@ -68,7 +69,7 @@ def parse_phrase_set(md_path: Path, audio_file: str, timings: list) -> dict:
             "count": n, "sections": [s for s in sections if s["items"]]}
 
 
-def parse_dialog_file(md_path: Path, timings: dict) -> tuple[list[dict], list[list[str]]]:
+def parse_dialog_file(md_path: Path, group: str, timings: dict) -> tuple[list[dict], list[list[str]]]:
     dialogs, rescue = [], []
     current, block, pending_line, in_rescue = None, None, None, False
     for raw in md_path.read_text(encoding="utf-8").splitlines():
@@ -80,7 +81,7 @@ def parse_dialog_file(md_path: Path, timings: dict) -> tuple[list[dict], list[li
             title = re.sub(r"^##\s+Dialog\s+\d+\s*[—-]\s*", "", line)
             pair, _, topic = title.partition(": ")
             current = {
-                "n": num, "group": DIALOG_GROUPS[md_path.name],
+                "n": num, "group": group,
                 "pair": inline(pair), "topic": inline(topic or pair),
                 "file": f"dialog_{num}.mp3", "situation": "",
                 "user": next(r for r, v in voices.items() if v == USER_VOICE),
@@ -150,6 +151,41 @@ def parse_glossary(md_path: Path) -> list[dict]:
     return [s for s in sections if s["items"]]
 
 
+def render_guide(md_path: Path, guide_id: str, title: str) -> dict:
+    """Qo'llanma modulini HTML ga aylantiradi.
+
+    Iboralar jadvali va dialoglar ilovaning o'z bo'limlarida audio bilan bor, shuning uchun
+    bu yerda ular o'rniga o'sha joyga olib boruvchi tugma qo'yiladi.
+    """
+    lines = md_path.read_text(encoding="utf-8").splitlines()
+    lines = [l for l in lines if not l.startswith("# ")]
+    chunks, current = [], []
+    for line in lines:
+        if line.startswith("## ") and current:
+            chunks.append(current)
+            current = []
+        current.append(line)
+    chunks.append(current)
+
+    out = []
+    for chunk in chunks:
+        head = chunk[0] if chunk[0].startswith("## ") else ""
+        if (m := DIALOG_HEAD_RE.match(head)):
+            topic = re.sub(r"^##\s+Dialog\s+\d+\s*[—-]\s*", "", head).partition(": ")[2] or head
+            out.append(f'<div class="guide-goto"><button type="button" class="btn" data-goto-dialog="{m.group(1)}">'
+                       f'▶ Dialog {m.group(1)}: {html.escape(topic)} — tinglash va mashq</button></div>')
+            continue
+        rows = sum(bool(ROW_RE.match(l)) for l in chunk)
+        if rows:
+            out.append(head)
+            out.append(f'<div class="guide-goto"><button type="button" class="btn primary" data-goto-set="{guide_id}">'
+                       f'▶ {rows} ta iborani audio bilan mashq qilish</button></div>')
+            continue
+        out.append("\n".join(chunk))
+    body = markdown.markdown("\n\n".join(out), extensions=["tables"])
+    return {"id": guide_id, "title": title, "html": body}
+
+
 def main() -> None:
     if not TIMINGS_FILE.exists():
         sys.exit(f"{TIMINGS_FILE.relative_to(BASE).as_posix()} topilmadi. Avval generate_audio.py ni ishga tushiring.")
@@ -157,15 +193,16 @@ def main() -> None:
 
     phrase_sets = [parse_phrase_set(PROJECT / md, mp3, timings[mp3]) for md, mp3, *_ in CONFIG["phrase_jobs"]]
     dialogs, rescue = [], []
-    for md in DIALOG_FILES:
-        d, r = parse_dialog_file(PROJECT / md, timings)
+    for md, group in CONFIG["dialog_files"]:
+        d, r = parse_dialog_file(PROJECT / md, group, timings)
         dialogs += d
         rescue += r
     glossary = parse_glossary(PROJECT / GLOSSARY_FILE)
+    guides = [render_guide(PROJECT / md, gid, title) for md, gid, title in CONFIG.get("guides", [])]
 
     meta = CONFIG["app"]
     data = {"meta": meta, "phraseSets": phrase_sets, "dialogs": sorted(dialogs, key=lambda d: d["n"]),
-            "rescue": rescue, "glossary": glossary}
+            "rescue": rescue, "glossary": glossary, "guides": guides}
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     page = TEMPLATE.read_text(encoding="utf-8")
     for key, value in (("__APP_TITLE__", meta["title"]), ("__APP_KICKER__", meta["kicker"]),
@@ -186,7 +223,7 @@ def main() -> None:
     phrases = sum(s["count"] for s in phrase_sets)
     terms = sum(len(s["items"]) for s in glossary)
     print(f"✓ {OUTPUT.relative_to(BASE).as_posix()}: {phrases} ibora, {len(dialogs)} dialog, {terms} atama, "
-          f"{len(rescue)} qutqaruvchi ibora ({OUTPUT.stat().st_size / 1024:,.0f} KB)")
+          f"{len(rescue)} qutqaruvchi ibora, {len(guides)} qo'llanma ({OUTPUT.stat().st_size / 1024:,.0f} KB)")
 
 
 if __name__ == "__main__":

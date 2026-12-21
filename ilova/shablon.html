@@ -11,6 +11,7 @@
   --panel:#0B6B44; --panel-ink:#FFFFFF; --panel-rule:rgba(255,255,255,.92);
   --you:#1D4F9E; --you-soft:#E5ECF8;
   --now:#FFF0BF; --now-edge:#D49600;
+  --warn:#B3261E;
   --font:"Overpass", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono:"Overpass Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
   --tabs-h:56px;
@@ -23,6 +24,7 @@
     --panel:#0D5C3B; --panel-ink:#FFFFFF; --panel-rule:rgba(255,255,255,.85);
     --you:#8FB0F0; --you-soft:#1A2537;
     --now:#352D10; --now-edge:#F0C040;
+    --warn:#F2938A;
   }
 }
 :root[data-theme="dark"]{
@@ -32,6 +34,7 @@
   --panel:#0D5C3B; --panel-ink:#FFFFFF; --panel-rule:rgba(255,255,255,.85);
   --you:#8FB0F0; --you-soft:#1A2537;
   --now:#352D10; --now-edge:#F0C040;
+  --warn:#F2938A;
 }
 [hidden]{display:none!important}
 *{box-sizing:border-box}
@@ -74,7 +77,7 @@ code{font-family:var(--mono);font-size:.9em}
 .i-pause{display:none}
 
 /* Phrase sets */
-.seg{display:grid;grid-template-columns:repeat(var(--cols,3),1fr);gap:6px;margin-top:6px}
+.seg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;margin-top:6px}
 .seg-btn{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 8px;text-align:left;display:flex;flex-direction:column;gap:2px}
 .seg-btn b{font-size:15px}
 .seg-btn span{font-family:var(--mono);font-size:12px;color:var(--ink-3)}
@@ -166,6 +169,69 @@ code{font-family:var(--mono);font-size:.9em}
 .term .ex{margin-top:5px;color:var(--ink-2);font-size:14px}
 .term .ex span{display:block;color:var(--ink-3)}
 
+/* Qo'llanma (guides) */
+.guide{margin-top:12px}
+.guide h2{font-size:21px;font-weight:800;margin:30px 0 10px}
+.guide h3{font-size:17px;font-weight:800;margin:22px 0 8px}
+.guide p,.guide ul,.guide ol{margin:0 0 10px;max-width:72ch}
+.guide ul,.guide ol{padding-left:20px}
+.guide li{margin:3px 0}
+.guide blockquote{margin:12px 0;padding:10px 14px;border-left:3px solid var(--now-edge);background:var(--surface);border-radius:0 10px 10px 0;color:var(--ink-2)}
+.guide blockquote p{margin:0 0 4px}
+.guide hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+.guide .table-wrap{padding:0;margin:10px 0 16px}
+.guide table{border-collapse:collapse;width:100%;font-size:14px;background:var(--surface)}
+.guide th,.guide td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.guide th{background:var(--surface-2);font-weight:700}
+.guide a{color:var(--sign)}
+.guide-goto{margin:8px 0 18px}
+.guide-goto .btn{height:auto;min-height:40px;padding:8px 16px;text-align:left}
+
+/* Interaktiv vositalar */
+.tool{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+.tool-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin-bottom:10px}
+.tool-head h3{margin:0;font-size:17px;font-weight:800}
+.tool-sub{font-size:13px;color:var(--ink-3)}
+.clock-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.clock-card{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--ground)}
+.clock-card.home{background:var(--panel);color:var(--panel-ink);border-color:var(--panel)}
+.clock-name{font-weight:700;font-size:14px}
+.clock-abbr{font-family:var(--mono);font-size:12px;opacity:.8;margin-left:4px}
+.clock-time{font-family:var(--mono);font-size:26px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.2;margin-top:4px}
+.clock-12,.clock-date,.clock-diff{font-size:12.5px;opacity:.85}
+.clock-diff{font-family:var(--mono);margin-top:4px}
+.az-badge{margin:10px 0 0;font-size:14px;color:var(--ink-2)}
+.badge{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:600;padding:1px 6px;border-radius:5px;background:var(--now);border:1px solid var(--now-edge);color:var(--ink)}
+.tool-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.tool-form label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--ink-2)}
+.tool-form input,.tool-form select,.tool-search{height:42px;border-radius:10px;border:1.5px solid var(--line);background:var(--ground);padding:0 10px;font-size:16px;color:var(--ink);width:100%}
+.tool-form input:focus,.tool-form select:focus,.tool-search:focus{border-color:var(--sign);outline:none}
+.tool-out{margin-top:12px}
+.tool-warn{color:var(--warn);font-weight:600;margin:0}
+.muted{color:var(--ink-3);font-size:13.5px;margin:6px 0}
+.cv-main{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.cv-label{font-size:13px;color:var(--ink-3)}
+.cv-time{font-family:var(--mono);font-size:30px;font-weight:600;color:var(--sign);font-variant-numeric:tabular-nums}
+.cv-date{font-size:14px}
+.tz-table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.tz-table th,.tz-table td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.tz-table th{font-size:12px;color:var(--ink-3);font-weight:600}
+.tz-table tr.is-src td{font-weight:700;color:var(--sign)}
+.state-card{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px;background:var(--ground)}
+.state-card.split{border-color:var(--now-edge);box-shadow:inset 4px 0 0 var(--now-edge)}
+.state-head{font-size:15px}
+.state-head b{font-family:var(--mono);color:var(--sign);margin-right:4px}
+.zone-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.zone-chip{font-family:var(--mono);font-size:12.5px;padding:3px 8px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+.split-warn{margin:6px 0 4px;font-weight:700;color:var(--warn)}
+.verdict{font-weight:800;font-size:16px;margin:0 0 8px}
+.verdict.ok{color:var(--sign)}
+.verdict.warn{color:var(--warn)}
+.hos-steps{margin:0 0 10px;padding-left:20px}
+.hos-steps li{margin:3px 0}
+.hos-total{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-bottom:8px}
+.hos-notes{margin:0;padding-left:18px;font-size:13.5px;color:var(--ink-2)}
+
 footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--ink-2);font-size:14px}
 footer h2{font-size:16px;font-weight:800;color:var(--ink);margin-bottom:8px}
 footer ol{margin:0 0 12px;padding-left:20px;display:flex;flex-direction:column;gap:4px}
@@ -178,7 +244,8 @@ footer .fine{color:var(--ink-3);font-size:13px}
   .en{font-size:16px}
   .line{max-width:94%}
   .seg-btn{padding:8px 6px}
-  .seg{grid-template-columns:repeat(var(--cols-sm,3),1fr)}
+  .clock-card.home{grid-column:1/-1}
+  .tab{font-size:14px}
 }
 @media (prefers-reduced-motion: reduce){ .meter span{transition:none} }
 </style>
@@ -201,6 +268,7 @@ footer .fine{color:var(--ink-3);font-size:13px}
   <nav class="tabs" role="tablist" aria-label="Bo‘limlar">
     <button class="tab" role="tab" id="tab-phrases" data-tab="phrases" aria-controls="view-phrases">Iboralar</button>
     <button class="tab" role="tab" id="tab-dialogs" data-tab="dialogs" aria-controls="view-dialogs">Dialoglar</button>
+    <button class="tab" role="tab" id="tab-guides" data-tab="guides" aria-controls="view-guides">Qo‘llanma</button>
     <button class="tab" role="tab" id="tab-glossary" data-tab="glossary" aria-controls="view-glossary">Lug‘at</button>
   </nav>
 
@@ -239,6 +307,11 @@ footer .fine{color:var(--ink-3);font-size:13px}
       <ol class="transcript" id="dlg-lines"></ol>
       <div class="take" id="dlg-take"></div>
     </div>
+  </section>
+
+  <section id="view-guides" role="tabpanel" aria-labelledby="tab-guides" hidden>
+    <div class="seg" id="guide-switch" role="group" aria-label="Qo‘llanma moduli"></div>
+    <article class="guide" id="guide-body"></article>
   </section>
 
   <section id="view-glossary" role="tabpanel" aria-labelledby="tab-glossary" hidden>
@@ -412,10 +485,7 @@ footer .fine{color:var(--ink-3);font-size:13px}
   let phraseItems = [];
   const currentSet = () => DATA.phraseSets.find(s => s.id === state.set) || DATA.phraseSets[0];
   function renderSetSwitch() {
-    const n = DATA.phraseSets.length, sw = $('#set-switch');
-    sw.style.setProperty('--cols', n);
-    sw.style.setProperty('--cols-sm', n <= 3 ? n : n === 4 ? 2 : 3);
-    sw.innerHTML = DATA.phraseSets.map(s =>
+    $('#set-switch').innerHTML = DATA.phraseSets.map(s =>
       '<button class="seg-btn" type="button" data-set="' + s.id + '" aria-pressed="' + (s.id === state.set) + '"><b>' + s.title + '</b><span></span></button>').join('');
   }
   function renderPhrases() {
@@ -680,23 +750,323 @@ footer .fine{color:var(--ink-3);font-size:13px}
     filterGlossary();
   });
 
+  /* ---------- Qo'llanma: modullar va interaktiv vositalar ---------- */
+  const UZ_MONTHS = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'];
+  const UZ_DAYS = ['yakshanba', 'dushanba', 'seshanba', 'chorshanba', 'payshanba', 'juma', 'shanba'];
+  const TASHKENT = { key: 'tashkent', name: 'O‘zbekiston (Toshkent)', tz: 'Asia/Tashkent' };
+  const US_ZONES = [
+    { key: 'eastern', name: 'Eastern', tz: 'America/New_York' },
+    { key: 'central', name: 'Central', tz: 'America/Chicago' },
+    { key: 'mountain', name: 'Mountain', tz: 'America/Denver' },
+    { key: 'pacific', name: 'Pacific', tz: 'America/Los_Angeles' }
+  ];
+  const ARIZONA = { key: 'arizona', name: 'Arizona', tz: 'America/Phoenix' };
+  const ZONE_NAMES = { E: 'Eastern', C: 'Central', M: 'Mountain', P: 'Pacific', AK: 'Alaska', H: 'Hawaii-Aleutian' };
+  const ZONE_TZ = { E: 'America/New_York', C: 'America/Chicago', M: 'America/Denver', P: 'America/Los_Angeles', AK: 'America/Anchorage', H: 'Pacific/Honolulu' };
+  // [kod, nom, mintaqalar, izoh] — vergul bilan ikki mintaqa = ikkiga bo'lingan shtat
+  const STATES = [
+    ['AL', 'Alabama', 'C'], ['AK', 'Alaska', 'AK,H', 'Asosan Alaska Time; g‘arbiy Aleut orollari — Hawaii-Aleutian.'],
+    ['AZ', 'Arizona', 'M', 'az'], ['AR', 'Arkansas', 'C'], ['CA', 'California', 'P'], ['CO', 'Colorado', 'M'],
+    ['CT', 'Connecticut', 'E'], ['DE', 'Delaware', 'E'], ['DC', 'Washington, D.C.', 'E'],
+    ['FL', 'Florida', 'E,C', 'Asosan Eastern (Miami, Orlando, Jacksonville, Tallahassee). Panhandle’ning Apalachicola daryosidan g‘arbi — Central (Pensacola, Panama City).'],
+    ['GA', 'Georgia', 'E'], ['HI', 'Hawaii', 'H', 'Hawaii yozgi vaqtga o‘tmaydi.'],
+    ['ID', 'Idaho', 'M,P', 'Janubi Mountain (Boise, Idaho Falls). Shimoliy panhandle — Pacific (Coeur d’Alene, Lewiston).'],
+    ['IL', 'Illinois', 'C'],
+    ['IN', 'Indiana', 'E,C', 'Asosan Eastern (Indianapolis, Fort Wayne). Shimoli-g‘arb (Gary, Chicago yaqini) va janubi-g‘arb (Evansville) — Central.'],
+    ['IA', 'Iowa', 'C'],
+    ['KS', 'Kansas', 'C,M', 'Asosan Central (Wichita, Kansas City). G‘arbiy 4 okrug — Mountain: Sherman (Goodland), Wallace, Greeley, Hamilton.'],
+    ['KY', 'Kentucky', 'E,C', 'Sharqiy yarmi Eastern (Louisville, Lexington). G‘arbiy yarmi — Central (Bowling Green, Paducah).'],
+    ['LA', 'Louisiana', 'C'], ['ME', 'Maine', 'E'], ['MD', 'Maryland', 'E'], ['MA', 'Massachusetts', 'E'],
+    ['MI', 'Michigan', 'E,C', 'Asosan Eastern (Detroit, Grand Rapids). Wisconsin chegarasidagi 4 okrug — Central: Gogebic, Iron, Dickinson (Iron Mountain), Menominee.'],
+    ['MN', 'Minnesota', 'C'], ['MS', 'Mississippi', 'C'], ['MO', 'Missouri', 'C'], ['MT', 'Montana', 'M'],
+    ['NE', 'Nebraska', 'C,M', 'Sharqi Central (Omaha, Lincoln, North Platte). G‘arbiy qismi — Mountain (Scottsbluff, Ogallala, Sidney).'],
+    ['NV', 'Nevada', 'P', 'West Wendover shahri — Mountain.'], ['NH', 'New Hampshire', 'E'], ['NJ', 'New Jersey', 'E'],
+    ['NM', 'New Mexico', 'M'], ['NY', 'New York', 'E'], ['NC', 'North Carolina', 'E'],
+    ['ND', 'North Dakota', 'C,M', 'Asosan Central (Fargo, Bismarck). Janubi-g‘arbiy qismi — Mountain (Dickinson, Bowman).'],
+    ['OH', 'Ohio', 'E'], ['OK', 'Oklahoma', 'C'],
+    ['OR', 'Oregon', 'P,M', 'Asosan Pacific (Portland, Eugene). Malheur okrugining katta qismi — Mountain (Ontario).'],
+    ['PA', 'Pennsylvania', 'E'], ['RI', 'Rhode Island', 'E'], ['SC', 'South Carolina', 'E'],
+    ['SD', 'South Dakota', 'C,M', 'Sharqiy yarmi Central (Sioux Falls, Pierre). G‘arbiy yarmi — Mountain (Rapid City).'],
+    ['TN', 'Tennessee', 'C,E', 'G‘arbiy va o‘rta qismi Central (Memphis, Nashville). Sharqiy qismi — Eastern (Knoxville, Chattanooga).'],
+    ['TX', 'Texas', 'C,M', 'Asosan Central (Dallas, Houston, San Antonio). El Paso va Hudspeth okrugi — Mountain.'],
+    ['UT', 'Utah', 'M'], ['VT', 'Vermont', 'E'], ['VA', 'Virginia', 'E'], ['WA', 'Washington', 'P'],
+    ['WV', 'West Virginia', 'E'], ['WI', 'Wisconsin', 'C'], ['WY', 'Wyoming', 'M']
+  ];
+
+  const partsFmt = {}, abbrFmt = {};
+  function zoneParts(tz, date) {
+    const f = partsFmt[tz] || (partsFmt[tz] = new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' }));
+    const o = {};
+    f.formatToParts(date).forEach(p => { o[p.type] = p.value; });
+    return { y: +o.year, m: +o.month, d: +o.day, h: +o.hour % 24, mi: +o.minute, s: +o.second };
+  }
+  function zoneOffset(tz, date) {
+    const p = zoneParts(tz, date);
+    return Math.round((Date.UTC(p.y, p.m - 1, p.d, p.h, p.mi, p.s) - Math.floor(date.getTime() / 1000) * 1000) / 60000);
+  }
+  function zoneAbbr(tz, date) {
+    if (tz === TASHKENT.tz) return 'UZT';
+    try {
+      const f = abbrFmt[tz] || (abbrFmt[tz] = new Intl.DateTimeFormat('en-US', { timeZone: tz, timeZoneName: 'short' }));
+      const p = f.formatToParts(date).find(x => x.type === 'timeZoneName');
+      return p ? p.value : '';
+    } catch (e) { return ''; }
+  }
+  const pad = n => String(n).padStart(2, '0');
+  const t24 = p => pad(p.h) + ':' + pad(p.mi);
+  const t12 = p => ((p.h % 12) || 12) + ':' + pad(p.mi) + (p.h < 12 ? ' AM' : ' PM');
+  const uzDate = p => p.d + '-' + UZ_MONTHS[p.m - 1] + ', ' + UZ_DAYS[new Date(Date.UTC(p.y, p.m - 1, p.d)).getUTCDay()];
+  const dayIndex = p => Date.UTC(p.y, p.m - 1, p.d) / 86400000;
+  const signedHours = min => (min > 0 ? '+' : min < 0 ? '−' : '±') + Math.abs(min / 60) + ' soat';
+
+  /* Jonli soatlar */
+  const liveClocks = [];
+  let clockTimer = 0;
+  function setClockRunning(on) {
+    clearInterval(clockTimer); clockTimer = 0;
+    if (on && liveClocks.length) clockTimer = setInterval(() => liveClocks.forEach(el => { if (el.isConnected) updateClock(el); }), 1000);
+  }
+  function mountClock(el) {
+    const zones = [TASHKENT].concat(US_ZONES);
+    el.innerHTML = '<div class="tool-head"><h3>Jonli soatlar</h3><span class="tool-sub">Har soniyada yangilanadi · yozgi/qishki vaqt avtomatik</span></div>' +
+      '<div class="clock-grid">' + zones.map(z => '<div class="clock-card' + (z === TASHKENT ? ' home' : '') + '" data-tz="' + z.tz + '">' +
+        '<div class="clock-name">' + z.name + '<span class="clock-abbr"></span></div><div class="clock-time"></div>' +
+        '<div class="clock-12"></div><div class="clock-date"></div><div class="clock-diff"></div></div>').join('') + '</div>' +
+      '<p class="az-badge"><span class="badge">AZ</span> <span class="az-text"></span></p>';
+    liveClocks.push(el);
+    updateClock(el);
+  }
+  function updateClock(el) {
+    const now = new Date(), homeOff = zoneOffset(TASHKENT.tz, now);
+    $$('.clock-card', el).forEach(card => {
+      const tz = card.dataset.tz, p = zoneParts(tz, now);
+      card.querySelector('.clock-abbr').textContent = zoneAbbr(tz, now);
+      card.querySelector('.clock-time').textContent = t24(p) + ':' + pad(p.s);
+      card.querySelector('.clock-12').textContent = t12(p);
+      card.querySelector('.clock-date').textContent = uzDate(p);
+      card.querySelector('.clock-diff').textContent = tz === TASHKENT.tz ? 'UTC+5 · yozgi vaqt yo‘q' : 'Toshkentdan ' + signedHours(zoneOffset(tz, now) - homeOff);
+    });
+    const az = zoneParts(ARIZONA.tz, now), azOff = zoneOffset(ARIZONA.tz, now);
+    const same = azOff === zoneOffset('America/Los_Angeles', now) ? 'Pacific' : azOff === zoneOffset('America/Denver', now) ? 'Mountain' : '';
+    el.querySelector('.az-text').textContent = 'Arizona (Phoenix): ' + t24(az) + ' · ' + t12(az) + ' · MST — yozgi vaqtga o‘tmaydi' +
+      (same ? '; hozir ' + same + ' bilan bir xil.' : '.');
+  }
+
+  /* Appointment konvertori */
+  const CONVERT_ZONES = US_ZONES.concat([ARIZONA]);
+  function wallToDate(y, m, d, h, mi, tz) {
+    const guess = Date.UTC(y, m - 1, d, h, mi);
+    const off = zoneOffset(tz, new Date(guess));
+    let utc = guess - off * 60000;
+    const off2 = zoneOffset(tz, new Date(utc));
+    if (off2 !== off) utc = guess - off2 * 60000;
+    return new Date(utc);
+  }
+  function parseTime(s) {
+    const m = String(s).trim().toLowerCase().replace(/\s+/g, ' ').match(/^(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm|a|p)?\.?$/);
+    if (!m) return null;
+    let h = +m[1];
+    const mi = m[2] ? +m[2] : 0, ap = m[3];
+    if (mi > 59) return null;
+    if (ap) {
+      if (h < 1 || h > 12) return null;
+      if (ap[0] === 'p' && h !== 12) h += 12;
+      if (ap[0] === 'a' && h === 12) h = 0;
+    } else if (h > 23) return null;
+    return { h, mi };
+  }
+  const relDay = diff => diff === 0 ? 'bugun' : diff === 1 ? 'ertaga' : diff === -1 ? 'kecha' : diff === 2 ? 'indinga'
+    : diff > 0 ? diff + ' kundan keyin' : Math.abs(diff) + ' kun oldin';
+  function mountConverter(el) {
+    el.innerHTML = '<div class="tool-head"><h3>Appointment konvertori</h3><span class="tool-sub">Pickup / delivery vaqti Toshkentda va boshqa mintaqalarda nechchi?</span></div>' +
+      '<div class="tool-form">' +
+      '<label for="cv-time">Vaqt (omborning mahalliy vaqti)<input id="cv-time" type="text" value="08:00" placeholder="14:30 yoki 2:30 PM" autocomplete="off"></label>' +
+      '<label for="cv-zone">Ombor mintaqasi<select id="cv-zone">' + CONVERT_ZONES.map(z => '<option value="' + z.key + '">' + z.name + (z === ARIZONA ? ' (DST yo‘q)' : '') + '</option>').join('') + '</select></label>' +
+      '<label for="cv-date">Sana<input id="cv-date" type="date"></label>' +
+      '</div><div class="tool-out" id="cv-out" aria-live="polite"></div>';
+    const zoneSel = el.querySelector('#cv-zone'), dateIn = el.querySelector('#cv-date');
+    zoneSel.value = 'central';
+    const p = zoneParts(ZONE_TZ.C, new Date());
+    dateIn.value = p.y + '-' + pad(p.m) + '-' + pad(p.d);
+    const run = () => convertAppointment(el);
+    el.querySelector('#cv-time').addEventListener('input', run);
+    zoneSel.addEventListener('change', run);
+    dateIn.addEventListener('change', run);
+    run();
+  }
+  function convertAppointment(el) {
+    const out = el.querySelector('#cv-out'), t = parseTime(el.querySelector('#cv-time').value);
+    const zone = CONVERT_ZONES.find(z => z.key === el.querySelector('#cv-zone').value);
+    const dv = el.querySelector('#cv-date').value.split('-').map(Number);
+    if (!t) { out.innerHTML = '<p class="tool-warn">Vaqtni 14:30 yoki 2:30 PM ko‘rinishida yozing.</p>'; return; }
+    if (dv.length !== 3 || !dv[0]) { out.innerHTML = '<p class="tool-warn">Sanani tanlang.</p>'; return; }
+    const when = wallToDate(dv[0], dv[1], dv[2], t.h, t.mi, zone.tz);
+    const src = zoneParts(zone.tz, when), home = zoneParts(TASHKENT.tz, when), homeNow = zoneParts(TASHKENT.tz, new Date());
+    const rows = CONVERT_ZONES.map(z => {
+      const p = zoneParts(z.tz, when), dd = dayIndex(p) - dayIndex(src);
+      return '<tr' + (z === zone ? ' class="is-src"' : '') + '><td>' + z.name + '</td><td>' + t24(p) + '</td><td>' + t12(p) + '</td><td>' + zoneAbbr(z.tz, when) +
+        '</td><td>' + (dd === 0 ? 'o‘sha kun' : dd > 0 ? 'keyingi kun' : 'oldingi kun') + '</td></tr>';
+    }).join('');
+    out.innerHTML = '<div class="cv-main"><span class="cv-label">Toshkentda</span><span class="cv-time">' + t24(home) + '</span>' +
+      '<span class="cv-date">' + uzDate(home) + ' · <b>' + relDay(dayIndex(home) - dayIndex(homeNow)) + '</b></span></div>' +
+      '<p class="muted">' + zone.name + ' ' + t24(src) + ' (' + zoneAbbr(zone.tz, when) + ', ' + uzDate(src) + ') — Toshkentdan ' +
+      signedHours(zoneOffset(zone.tz, when) - zoneOffset(TASHKENT.tz, when)) + '</p>' +
+      '<div class="table-wrap"><table class="tz-table"><thead><tr><th>Mintaqa</th><th>24 soat</th><th>AM/PM</th><th>Belgi</th><th>Kun</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+  }
+
+  /* Shtat qidiruvi */
+  function mountLookup(el) {
+    el.innerHTML = '<div class="tool-head"><h3>Shtat qidiruvi</h3><span class="tool-sub">Shtat kodi yoki nomini yozing: TX, IN, Florida...</span></div>' +
+      '<input class="tool-search" id="st-search" type="search" placeholder="Masalan: TX yoki Tennessee" autocomplete="off" aria-label="Shtat qidirish">' +
+      '<div class="tool-out" id="st-out" aria-live="polite"></div>';
+    el.querySelector('#st-search').addEventListener('input', () => lookupState(el));
+    lookupState(el);
+  }
+  function lookupState(el) {
+    const q = el.querySelector('#st-search').value.trim().toLowerCase(), out = el.querySelector('#st-out');
+    if (!q) {
+      out.innerHTML = '<p class="muted">⚠️ Ikkiga bo‘lingan shtatlar: ' + STATES.filter(s => s[2].includes(',')).map(s => s[0]).join(', ') + '. ⭐ Arizona yozgi vaqtga o‘tmaydi.</p>';
+      return;
+    }
+    let list = STATES.filter(s => s[0].toLowerCase() === q);
+    if (!list.length) list = STATES.filter(s => s[1].toLowerCase().startsWith(q));
+    if (!list.length) list = STATES.filter(s => s[1].toLowerCase().includes(q));
+    if (!list.length) { out.innerHTML = '<p class="tool-warn">Topilmadi. Shtat kodini (masalan, OH) yoki inglizcha nomini yozing.</p>'; return; }
+    const now = new Date();
+    out.innerHTML = list.slice(0, 6).map(s => {
+      const zones = s[2].split(','), split = zones.length > 1, az = s[3] === 'az';
+      const chips = zones.map(z => {
+        const tz = az ? ARIZONA.tz : ZONE_TZ[z], p = zoneParts(tz, now);
+        return '<span class="zone-chip">' + ZONE_NAMES[z] + ' · ' + zoneAbbr(tz, now) + ' · hozir ' + t24(p) + '</span>';
+      }).join('');
+      const note = az ? '⭐ Arizona yozgi vaqtga o‘tmaydi: qishda Mountain, yozda Pacific bilan bir xil. Navajo Nation hududi esa yozgi vaqtga o‘tadi.' : (s[3] || '');
+      return '<div class="state-card' + (split ? ' split' : '') + '"><div class="state-head"><b>' + s[0] + '</b>' + s[1] + '</div>' +
+        '<div class="zone-chips">' + chips + '</div>' +
+        (split ? '<p class="split-warn">⚠️ Diqqat! Bu shtat 2 ta soat mintaqasiga bo‘lingan — shahar yoki ZIP-kodni tekshiring.</p>' : '') +
+        (note ? '<p class="muted">' + note + '</p>' : '') + '</div>';
+    }).join('');
+  }
+
+  /* HOS & Trip Time Estimator */
+  const hosField = (id, label, val, min, max, step) => '<label for="' + id + '">' + label +
+    '<input id="' + id + '" type="number" inputmode="decimal" value="' + val + '" min="' + min + '" max="' + max + '" step="' + step + '"></label>';
+  const fmtHM = h => { const t = Math.round(h * 60); return Math.floor(t / 60) + ' soat' + (t % 60 ? ' ' + (t % 60) + ' daq' : ''); };
+  function mountHos(el) {
+    el.innerHTML = '<div class="tool-head"><h3>HOS &amp; Trip Time Estimator</h3><span class="tool-sub">Haydovchi yukni bitta smenada yetkaza oladimi?</span></div>' +
+      '<div class="tool-form">' +
+      hosField('hos-miles', 'Masofa (mil)', 550, 1, 5000, 1) +
+      hosField('hos-drive', 'Qolgan haydash soati (11 dan)', 11, 0, 11, 0.25) +
+      hosField('hos-window', 'Qolgan 14 soatlik oyna', 14, 0, 14, 0.25) +
+      hosField('hos-speed', 'O‘rtacha tezlik (mph)', 55, 30, 70, 1) +
+      hosField('hos-since', 'Oxirgi tanaffusdan beri haydagan soat', 0, 0, 8, 0.25) +
+      '</div><div class="tool-out" id="hos-out" aria-live="polite"></div>';
+    $$('input', el).forEach(i => i.addEventListener('input', () => estimateTrip(el)));
+    estimateTrip(el);
+  }
+  function planTrip(miles, drive, windowLeft, speed, since) {
+    let need = miles / speed, d = drive, w = windowLeft, sb = since, guard = 0;
+    const shifts = [];
+    while (need > 1e-6 && guard++ < 30) {
+      let breaks = 0, dr = Math.min(need, Math.max(0, Math.min(d, w)));
+      for (let k = 0; k < 3; k++) { // har 8 soat haydashdan keyin 30 daqiqa — u ham 14 soatlik oynadan yeydi
+        breaks = dr > 8 - sb + 1e-9 ? 1 + Math.floor((dr - (8 - sb) - 1e-9) / 8) : 0;
+        dr = Math.min(need, Math.max(0, Math.min(d, w - 0.5 * breaks)));
+      }
+      need -= dr;
+      const s = { drive: dr, miles: dr * speed, breaks, rest: need > 1e-6 };
+      shifts.push(s);
+      if (s.rest) { d = 11; w = 14; sb = 0; }
+    }
+    return { shifts, driving: miles / speed, total: shifts.reduce((a, s) => a + s.drive + s.breaks * 0.5 + (s.rest ? 10 : 0), 0) };
+  }
+  function estimateTrip(el) {
+    const v = id => parseFloat(el.querySelector('#' + id).value);
+    const miles = v('hos-miles'), drive = v('hos-drive'), win = v('hos-window'), speed = v('hos-speed'), since = v('hos-since');
+    const out = el.querySelector('#hos-out');
+    const bad = [[miles, 1, 5000], [drive, 0, 11], [win, 0, 14], [speed, 30, 70], [since, 0, 8]].some(([x, a, b]) => !(x >= a && x <= b));
+    if (bad) { out.innerHTML = '<p class="tool-warn">Qiymatlarni tekshiring: masofa 1–5000, haydash 0–11, oyna 0–14, tezlik 30–70 mph, tanaffusdan beri 0–8 soat.</p>'; return; }
+    const r = planTrip(miles, drive, win, speed, since);
+    const rests = r.shifts.filter(s => s.rest).length;
+    const verdict = rests === 0
+      ? '<p class="verdict ok">✅ Bitta smenada yetkazadi' + (r.shifts[0].breaks ? ' (yo‘lda 30 daqiqalik tanaffus bilan)' : '') + '</p>'
+      : '<p class="verdict warn">⚠️ Bitta smenaga sig‘maydi — yo‘lda ' + rests + ' marta 10 soatlik dam olish kerak</p>';
+    const steps = r.shifts.map((s, i) => '<li><b>' + (i + 1) + '-smena:</b> ' +
+      (s.drive > 0 ? fmtHM(s.drive) + ' haydash (~' + Math.round(s.miles) + ' mil)' : 'haydash vaqti qolmagan') +
+      (s.breaks ? ' · ' + s.breaks + ' × 30 daq tanaffus' : '') + (s.rest ? ' → <b>10 soat dam</b>' : ' → manzilga yetadi') + '</li>').join('');
+    const notes = [];
+    if (speed > 60) notes.push('⚠️ Real rejalashtirishda 50–55 mph oling — 65–70 mph bilan hisoblangan ETA haqiqatga to‘g‘ri kelmaydi.');
+    if (win < drive) notes.push('14 soatlik oyna 11 soatlik haydash vaqtidan oldin tugaydi — bugungi cheklov aynan oyna.');
+    if (r.shifts[0].breaks && since > 0) notes.push('Birinchi 30 daqiqalik tanaffus ' + fmtHM(Math.max(0, 8 - since)) + ' haydagandan keyin kerak bo‘ladi.');
+    notes.push('Yuklash/tushirish, detention, trafik va 70 soatlik tsikl hisobga olinmagan — bu taxminiy hisob.');
+    out.innerHTML = verdict + '<ol class="hos-steps">' + steps + '</ol>' +
+      '<div class="hos-total"><span>Sof haydash: <b>' + fmtHM(r.driving) + '</b></span><span>Jami vaqt (tanaffus va dam bilan): <b>' + fmtHM(r.total) + '</b></span></div>' +
+      '<ul class="hos-notes">' + notes.map(n => '<li>' + n + '</li>').join('') + '</ul>';
+  }
+
+  /* Modullarni chizish */
+  const TOOLS = { 'tz-clock': mountClock, 'tz-convert': mountConverter, 'tz-lookup': mountLookup, 'hos-estimator': mountHos };
+  const GUIDES = DATA.guides || [];
+  state.guide = store.get('guide', GUIDES[0] ? GUIDES[0].id : '');
+  function renderGuideSwitch() {
+    $('#guide-switch').innerHTML = GUIDES.map(g => '<button class="seg-btn" type="button" data-guide="' + g.id + '" aria-pressed="' + (g.id === state.guide) + '"><b>' + g.title + '</b><span>interaktiv vositalar bilan</span></button>').join('');
+  }
+  function renderGuide() {
+    const g = GUIDES.find(x => x.id === state.guide) || GUIDES[0];
+    if (!g) return;
+    liveClocks.length = 0;
+    const body = $('#guide-body');
+    body.innerHTML = g.html;
+    $$('table', body).forEach(t => {
+      const w = document.createElement('div');
+      w.className = 'table-wrap';
+      t.parentNode.insertBefore(w, t);
+      w.appendChild(t);
+    });
+    $$('a[href^="http"]', body).forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+    $$('[data-tool]', body).forEach(el => { const mount = TOOLS[el.dataset.tool]; if (mount) mount(el); });
+    setClockRunning(state.tab === 'guides');
+  }
+  $('#guide-switch').addEventListener('click', e => {
+    const b = e.target.closest('[data-guide]');
+    if (!b || b.dataset.guide === state.guide) return;
+    state.guide = b.dataset.guide; store.set('guide', state.guide);
+    $$('#guide-switch .seg-btn').forEach(x => x.setAttribute('aria-pressed', x.dataset.guide === state.guide));
+    renderGuide();
+  });
+  $('#guide-body').addEventListener('click', e => {
+    const s = e.target.closest('[data-goto-set]'), d = e.target.closest('[data-goto-dialog]');
+    if (s) {
+      stopAll(); setMode(null, [], {});
+      state.set = s.dataset.gotoSet; store.set('set', state.set);
+      renderSetSwitch(); renderPhrases(); updateProgress();
+      showTab('phrases');
+      window.scrollTo({ top: $('#view-phrases').offsetTop - 70, behavior: 'auto' });
+    } else if (d) {
+      showTab('dialogs');
+      openDialog(+d.dataset.gotoDialog);
+    }
+  });
+
   /* ---------- Tabs ---------- */
-  const HASH = { phrases: 'iboralar', dialogs: 'dialoglar', glossary: 'lugat' };
+  const HASH = { phrases: 'iboralar', dialogs: 'dialoglar', guides: 'qollanma', glossary: 'lugat' };
+  $('#tab-guides').hidden = !GUIDES.length;
   function showTab(tab, fromHash) {
-    if (!HASH[tab]) tab = 'phrases';
+    if (!HASH[tab] || (tab === 'guides' && !GUIDES.length)) tab = 'phrases';
     if (state.tab !== tab) stopAll();
     state.tab = tab; store.set('tab', tab);
     $$('.tab').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab));
     $('#view-phrases').hidden = tab !== 'phrases';
     $('#view-dialogs').hidden = tab !== 'dialogs';
+    $('#view-guides').hidden = tab !== 'guides';
     $('#view-glossary').hidden = tab !== 'glossary';
+    setClockRunning(tab === 'guides');
     if (!fromHash) { try { history.replaceState(null, '', '#' + HASH[tab]); } catch (e) {} }
     syncButtons();
   }
   $$('.tab').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
 
   /* ---------- Init ---------- */
-  renderSetSwitch(); renderPhrases(); renderDialogList(); renderGlossary(); updateProgress(); syncButtons();
+  renderSetSwitch(); renderPhrases(); renderDialogList(); renderGlossary(); renderGuideSwitch(); renderGuide(); updateProgress(); syncButtons();
   const fromHash = Object.keys(HASH).find(k => '#' + HASH[k] === location.hash);
   showTab(fromHash || state.tab, !!fromHash);
 })();
