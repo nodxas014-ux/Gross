@@ -1,0 +1,11 @@
+# Saytga kerak emas: kesh, manba fayllar, skriptlar va artifact formatidagi nusxalar
+.audio_cache
+__pycache__
+manba_fayllar
+manba_matn
+*.py
+*.part
+ilova
+Amazon_Relay/ilova
+Oquv_Ilovasi.html
+Amazon_Relay/Oquv_Ilovasi.html
