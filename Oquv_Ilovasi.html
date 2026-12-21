@@ -1064,6 +1064,10 @@ footer .fine{color:var(--ink-3);font-size:13px}
     syncButtons();
   }
   $$('.tab').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+  window.addEventListener('hashchange', () => {
+    const tab = Object.keys(HASH).find(k => '#' + HASH[k] === location.hash);
+    if (tab && tab !== state.tab) showTab(tab, true);
+  });
 
   /* ---------- Init ---------- */
   renderSetSwitch(); renderPhrases(); renderDialogList(); renderGlossary(); renderGuideSwitch(); renderGuide(); updateProgress(); syncButtons();
