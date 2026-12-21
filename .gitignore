@@ -9,3 +9,6 @@ manba_matn/
 
 # Vercel CLI bog‘lanish fayli
 .vercel/
+
+# Xarita yasovchi skript bog‘liqliklari
+ilova/map/node_modules/

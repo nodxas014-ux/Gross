@@ -2,11 +2,13 @@
 
 > **Daraja:** B1 · **13 ta ibora + 1 ta dialog** · Ikkala kurs uchun umumiy modul.
 > **Audio:** `audio_mashqlar/00_timezones_audio.mp3` va `dialog_21.mp3`.
-> 💻 O‘quv ilovasining **«Qo‘llanma»** bo‘limida bu modul bilan birga **jonli soatlar**, **appointment konvertori** va **shtat qidiruvi** ishlaydi.
+> 💻 O‘quv ilovasining **«Qo‘llanma»** bo‘limida bu modul bilan birga **jonli soatlar**, **interaktiv AQSh xaritasi** (soat mintaqalari, logistika hududlari, Pickup → Delivery vaqt farqi), **appointment konvertori** va **shtat qidiruvi** ishlaydi.
 
 **Nega bu muhim?** AQShda materikning o‘zida 4 ta soat mintaqasi bor, ustiga yozgi vaqt (DST) ham qo‘shiladi. Dispatcher Toshkentda o‘tirib, Central’dagi shipper va Eastern’dagi receiver o‘rtasida yuk rejalashtiradi. Bitta noto‘g‘ri hisoblangan soat — kechikkan appointment, kuygan reyting yoki jarima demak. Bu modulda mintaqalarni, istisnolarni va eng ko‘p uchraydigan xatolarni o‘rganamiz.
 
 <div class="tool" data-tool="tz-clock"></div>
+
+<div class="tool" data-tool="us-map"></div>
 
 <div class="tool" data-tool="tz-convert"></div>
 
@@ -81,6 +83,19 @@
 | Wyoming | WY | Mountain | — |
 
 **Materikdan tashqari:** Alaska (AK) — Alaska Time (Aleut orollari — Hawaii-Aleutian); Hawaii (HI) — Hawaii Time, yozgi vaqtga o‘tmaydi. Washington, D.C. — Eastern.
+
+**Logistika hududlari.** Brokerlar va recruiterlar ko‘pincha shtatlarni hududlar bo‘yicha aytadi: *"We run Midwest and Southeast"*. Bu rasmiy bo‘linish emas, lekin keng tarqalgan:
+
+| Hudud | Shtatlar |
+|---|---|
+| **West Coast** | CA, OR, WA |
+| **Mountain West** | NV, ID, MT, WY, UT, CO |
+| **Southwest / South Central** | AZ, NM, TX, OK, AR, LA |
+| **Midwest** | ND, SD, NE, KS, MN, IA, MO, WI, IL, IN, MI, OH |
+| **Southeast** | KY, TN, MS, AL, GA, FL, SC, NC, VA, WV |
+| **Northeast / Mid-Atlantic** | PA, NY, NJ, DE, MD, DC, CT, RI, MA, VT, NH, ME |
+
+> 🗺️ Ilovadagi xarita okruglar (county) darajasida bo‘yalgan: har bir okrug markazi qaysi mintaqaga tushishiga qarab. Shuning uchun ikkiga bo‘lingan shtatlarning chegarasi ham ko‘rinadi. Chegarada joylashgan ayrim okruglarning bir qismi boshqa mintaqada bo‘lishi mumkin — aniq manzilni har doim tekshiring.
 
 ## 3. Muhim istisnolar
 

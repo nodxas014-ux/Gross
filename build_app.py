@@ -21,6 +21,7 @@ markdown = ensure_package("markdown", "markdown")
 
 BASE = Path(__file__).resolve().parent
 TEMPLATE = BASE / "ilova" / "shablon.html"
+MAP_FILE = BASE / "ilova" / "us_map.json"
 OUTPUT = PROJECT / "Oquv_Ilovasi.html"
 GLOSSARY_FILE = CONFIG["glossary_file"]
 PHRASE_SET_META = {mp3: (set_id, title) for _md, mp3, set_id, title in CONFIG["phrase_jobs"]}
@@ -199,10 +200,11 @@ def main() -> None:
         rescue += r
     glossary = parse_glossary(PROJECT / GLOSSARY_FILE)
     guides = [render_guide(PROJECT / md, gid, title) for md, gid, title in CONFIG.get("guides", [])]
+    us_map = MAP_FILE.exists() and json.loads(MAP_FILE.read_text(encoding="utf-8"))  # ilova/map/build_map.mjs yasaydi
 
     meta = CONFIG["app"]
     data = {"meta": meta, "phraseSets": phrase_sets, "dialogs": sorted(dialogs, key=lambda d: d["n"]),
-            "rescue": rescue, "glossary": glossary, "guides": guides}
+            "rescue": rescue, "glossary": glossary, "guides": guides, "map": us_map or None}
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     page = TEMPLATE.read_text(encoding="utf-8")
     for key, value in (("__APP_TITLE__", meta["title"]), ("__APP_KICKER__", meta["kicker"]),
