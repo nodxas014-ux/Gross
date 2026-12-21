@@ -1,0 +1,37 @@
+{
+  "phrase_jobs": [
+    ["01_Updater_Toliq_Iboralar.md", "01_updater_audio.mp3", "updater", "Updater"],
+    ["02_Dispatcher_Toliq_Iboralar.md", "02_dispatcher_audio.mp3", "dispatcher", "Dispatcher"],
+    ["03_Recruiter_Toliq_Iboralar.md", "03_recruiter_audio.mp3", "recruiter", "Recruiter"]
+  ],
+  "dialog_files": [
+    ["04_Ish_Boshlash_Uchun_Jonli_Suhbatlar.md", "base"],
+    ["06_Qiyin_Vaziyatlar_Dialoglari.md", "hard"]
+  ],
+  "dialog_voices": {
+    "1": {"Dispatcher": "en-US-AndrewNeural", "Broker": "en-US-JennyNeural"},
+    "2": {"Dispatcher": "en-US-AndrewNeural", "Broker": "en-US-JennyNeural"},
+    "3": {"Dispatcher": "en-US-AndrewNeural", "Broker": "en-US-JennyNeural"},
+    "4": {"Dispatcher": "en-US-AndrewNeural", "Driver": "en-US-ChristopherNeural"},
+    "5": {"Updater": "en-US-AndrewNeural", "Broker": "en-US-JennyNeural"},
+    "6": {"Updater": "en-US-AndrewNeural", "Receiver": "en-US-GuyNeural", "Broker": "en-US-JennyNeural"},
+    "7": {"Recruiter": "en-US-AndrewNeural", "Driver": "en-US-GuyNeural"},
+    "8": {"Dispatcher": "en-US-AndrewNeural", "Broker": "en-US-GuyNeural"},
+    "9": {"Updater": "en-US-AndrewNeural", "Driver": "en-US-ChristopherNeural", "Broker": "en-US-AriaNeural"},
+    "10": {"Updater": "en-US-AndrewNeural", "Broker": "en-US-EmmaNeural"},
+    "11": {"Dispatcher": "en-US-AndrewNeural", "Broker": "en-US-AvaNeural"},
+    "12": {"Dispatcher": "en-US-AndrewNeural", "Broker": "en-US-BrianNeural"}
+  },
+  "glossary_file": "05_Logistika_Slang_Va_Qisqartmalar_Lugati.md",
+  "app": {
+    "title": "Check Call English",
+    "kicker": "US Trucking · Ingliz tili · B1",
+    "subtitle": "Updater · Dispatcher · Recruiter — iboralar, dialoglar va lug‘at",
+    "store_key": "cce",
+    "groups": {
+      "base": ["Asosiy suhbatlar", "Ish boshlash uchun real telefon suhbatlari. Sizning rolingiz — Alex."],
+      "hard": ["Qiyin vaziyatlar", "Broker bosim o‘tkazganda: shubha, ayblov, jarima, narxni tushirish."]
+    },
+    "rescue_title": "Qiyin vaziyatlar uchun qutqaruvchi iboralar"
+  }
+}

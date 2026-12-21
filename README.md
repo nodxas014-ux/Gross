@@ -1,1 +1,33 @@
-# Gross
+# AQSh logistikasi uchun ingliz tili (B1)
+
+Dispatcher, updater va recruiter’lar uchun inglizcha–o‘zbekcha o‘quv materiallari: iboralar, jonli dialoglar, lug‘at, audio mashqlar va telefonda ishlaydigan o‘quv ilovasi.
+
+## Loyihalar
+
+| Papka | Mazmuni |
+|---|---|
+| `/` (asosiy) | **Check Call English** — Updater (111), Dispatcher (112), Recruiter (107) iboralari, 12 dialog (7 asosiy + 5 qiyin vaziyat), 100 atamali lug‘at |
+| `Amazon_Relay/` | **Relay Ready English** — Relay Dispatch (82), Gate & Yard (84), Relay Support (82) iboralari, 10 dialog, 80 atamali lug‘at |
+
+Har bir loyihada:
+- `01`–`03` — iboralar jadvali (inglizcha | o‘zbekcha | qachon ishlatiladi)
+- `04`, `06` — dialoglar (har bir replika tagida tarjima)
+- `05` — lug‘at
+- `audio_mashqlar/` — MP3 fayllar (Microsoft Edge neural TTS)
+- `Oquv_Ilovasi.html` — o‘quv ilovasi; `audio_mashqlar/` papkasi yonida brauzerda oching
+
+## Audio va ilovani qayta yaratish
+
+Python 3.12 kerak. Kutubxonalar (`edge-tts`, `miniaudio`) birinchi ishga tushirishda avtomatik o‘rnatiladi.
+
+```bash
+python generate_audio.py               # asosiy loyiha
+python build_app.py
+
+python generate_audio.py Amazon_Relay  # Amazon loyihasi
+python build_app.py Amazon_Relay
+```
+
+Har bir loyihaning fayllari, ovozlari va ilova matnlari o‘z papkasidagi `loyiha.json` da. Ilova shabloni — `ilova/shablon.html` (ikkala loyiha uchun umumiy).
+
+> Narxlar, summalar, VRID va facility code’lar — misol uchun. Amazon Relay qoidalari o‘zgarib turadi: aniq shartlarni Relay’dagi carrier shartnomasidan tekshiring.

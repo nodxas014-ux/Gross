@@ -1,0 +1,699 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>__APP_TITLE__</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@500;600&display=swap">
+<style>
+:root{
+  --ground:#F1F4F0; --surface:#FFFFFF; --surface-2:#E6EBE5; --ink:#16201A; --ink-2:#46524B; --ink-3:#6C7871; --line:#D2D9D2;
+  --sign:#0B6B44; --on-sign:#FFFFFF;
+  --panel:#0B6B44; --panel-ink:#FFFFFF; --panel-rule:rgba(255,255,255,.92);
+  --you:#1D4F9E; --you-soft:#E5ECF8;
+  --now:#FFF0BF; --now-edge:#D49600;
+  --font:"Overpass", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono:"Overpass Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --tabs-h:56px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ground:#0F1311; --surface:#161D19; --surface-2:#202923; --ink:#E4EBE6; --ink-2:#A7B3AC; --ink-3:#78847D; --line:#2A342E;
+    --sign:#36A870; --on-sign:#05130B;
+    --panel:#0D5C3B; --panel-ink:#FFFFFF; --panel-rule:rgba(255,255,255,.85);
+    --you:#8FB0F0; --you-soft:#1A2537;
+    --now:#352D10; --now-edge:#F0C040;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ground:#0F1311; --surface:#161D19; --surface-2:#202923; --ink:#E4EBE6; --ink-2:#A7B3AC; --ink-3:#78847D; --line:#2A342E;
+  --sign:#36A870; --on-sign:#05130B;
+  --panel:#0D5C3B; --panel-ink:#FFFFFF; --panel-rule:rgba(255,255,255,.85);
+  --you:#8FB0F0; --you-soft:#1A2537;
+  --now:#352D10; --now-edge:#F0C040;
+}
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding-inline:16px;padding-block:16px 72px}
+h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance}
+p{margin:0}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--now-edge);outline-offset:2px}
+code{font-family:var(--mono);font-size:.9em}
+
+/* Masthead: yashil yo'nalish belgisi */
+.sign{background:var(--panel);color:var(--panel-ink);border-radius:16px;padding:5px}
+.sign-inner{border:2px solid var(--panel-rule);border-radius:12px;padding:14px 18px 16px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 28px}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+.sign h1{font-size:clamp(30px,7vw,44px);font-weight:800;letter-spacing:-.01em;margin-top:2px}
+.sign-sub{font-size:14px;opacity:.9;margin-top:2px}
+.progress{min-width:180px;flex:0 1 220px}
+.progress-num{font-family:var(--mono);display:flex;align-items:baseline;gap:6px}
+.progress-num b{font-size:26px;font-weight:600}
+.progress-num span{font-size:13px;opacity:.9}
+.meter{height:6px;border-radius:3px;background:rgba(255,255,255,.22);margin-top:6px;overflow:hidden}
+.meter span{display:block;height:100%;width:0;background:#F2C230;border-radius:3px;transition:width .4s ease}
+
+/* Tabs */
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;display:flex;gap:6px;padding-block:10px 8px;margin-top:6px;background:var(--ground)}
+.tab{flex:1;height:38px;border:1px solid var(--line);background:var(--surface);border-radius:999px;font-weight:600;font-size:15px}
+.tab[aria-selected="true"]{background:var(--sign);color:var(--on-sign);border-color:var(--sign)}
+
+/* Generic controls */
+.btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--sign);background:transparent;color:var(--sign);font-weight:600}
+.btn.primary{background:var(--sign);color:var(--on-sign)}
+.btn.small{height:34px;padding:0 12px;font-size:14px}
+.chip{height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font-size:14px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+.speed{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--ink-2)}
+.speed select{height:34px;border-radius:8px;border:1px solid var(--line);background:var(--surface);padding:0 6px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.i-pause{display:none}
+
+/* Phrase sets */
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.seg-btn{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 8px;text-align:left;display:flex;flex-direction:column;gap:2px}
+.seg-btn b{font-size:15px}
+.seg-btn span{font-family:var(--mono);font-size:12px;color:var(--ink-3)}
+.seg-btn[aria-pressed="true"]{border-color:var(--sign);box-shadow:inset 0 0 0 1px var(--sign)}
+.seg-btn[aria-pressed="true"] b{color:var(--sign)}
+.intro{color:var(--ink-2);margin-top:12px;max-width:68ch}
+.section-title{display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin:26px 0 4px;padding-inline:10px}
+.phrase{display:grid;grid-template-columns:42px 1fr 42px;gap:12px;align-items:start;padding:12px 10px;border-bottom:1px solid var(--line);border-radius:10px;scroll-margin-top:calc(var(--tabs-h) + 24px)}
+.phrase .play,.line-play{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--sign);background:transparent;color:var(--sign);display:grid;place-items:center}
+.phrase.is-now{background:var(--now);box-shadow:inset 4px 0 0 var(--now-edge);border-bottom-color:transparent}
+.phrase.is-now .play{background:var(--sign);color:var(--on-sign)}
+.list.is-playing .phrase.is-now .i-play{display:none}
+.list.is-playing .phrase.is-now .i-pause{display:block}
+.ph-meta{display:flex;gap:8px;align-items:center;font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-bottom:2px}
+.tag{border:1px solid var(--now-edge);border-radius:4px;padding:0 5px;font-size:11px;color:var(--ink-2)}
+.en{font-size:17px;font-weight:600;line-height:1.4}
+.uz{color:var(--ink-2);margin-top:3px}
+.note{color:var(--ink-3);font-size:13.5px;margin-top:5px}
+.learn{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink-3);display:grid;place-items:center}
+.learn[aria-pressed="true"]{background:var(--sign);border-color:var(--sign);color:var(--on-sign)}
+.list.hide-en .en:not(.shown),.list.hide-uz .uz:not(.shown){filter:blur(6px);user-select:none;cursor:pointer}
+.empty{padding:28px 10px;color:var(--ink-3);text-align:center}
+
+/* Dialogs */
+.group-title{font-size:20px;font-weight:800;margin-top:22px}
+.group-sub{color:var(--ink-2);margin-top:2px}
+.dlg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:12px}
+.dlg-card{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.dlg-card:hover{border-color:var(--sign)}
+.shield{width:34px;height:38px;flex:none}
+.shield.big{width:46px;height:51px}
+.dlg-text{display:flex;flex-direction:column;gap:3px;min-width:0}
+.dlg-topic{font-weight:600;line-height:1.3}
+.dlg-meta{font-family:var(--mono);font-size:12px;color:var(--ink-3)}
+.rescue{margin-top:22px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.rescue summary{padding:12px 14px;font-weight:600;cursor:pointer}
+.table-wrap{overflow-x:auto;padding:0 14px 12px}
+.rescue table{border-collapse:collapse;width:100%;font-size:14px}
+.rescue td{padding:8px 6px;border-top:1px solid var(--line);vertical-align:top}
+.rescue td:first-child{font-weight:600;width:52%}
+.back{background:none;border:0;color:var(--sign);font-weight:600;padding:6px 0;margin-top:8px}
+.dlg-head{display:flex;gap:12px;align-items:center;margin-top:6px}
+.dlg-head h2{font-size:clamp(20px,4.5vw,26px);font-weight:800}
+.dlg-pair{font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-bottom:2px}
+.situation{color:var(--ink-2);margin-top:12px;max-width:70ch}
+.player{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--tabs-h));z-index:20;margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;box-shadow:0 6px 18px -14px rgba(0,0,0,.5)}
+.player .big-play{width:46px;height:46px;border-radius:50%;border:0;background:var(--sign);color:var(--on-sign);display:grid;place-items:center;flex:none}
+.player.is-playing .big-play .i-play{display:none}
+.player.is-playing .big-play .i-pause{display:block}
+.seek{flex:1 1 160px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.seek input{width:100%;accent-color:var(--sign)}
+.time{font-family:var(--mono);font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.player-opts{display:flex;flex-wrap:wrap;gap:8px;flex-basis:100%}
+.hint{font-size:14px;color:var(--ink-2);background:var(--you-soft);border-radius:10px;padding:10px 12px;margin-top:10px}
+.transcript{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.line{position:relative;max-width:88%;padding:10px 54px 12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);cursor:pointer;scroll-margin-top:calc(var(--tabs-h) + 130px)}
+.line.you{align-self:flex-end;background:var(--you-soft);border-color:transparent}
+.line-play{position:absolute;top:8px;right:8px;width:34px;height:34px}
+.line.you .line-play{border-color:var(--you);color:var(--you)}
+.who{font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}
+.line.you .who{color:var(--you)}
+.line.is-now{background:var(--now);box-shadow:0 0 0 2px var(--now-edge);border-color:transparent}
+.transcript.hide-uz .uz{display:none}
+.practice .line.you .uz{display:block}
+.practice .line.you:not(.revealed) .en{filter:blur(7px);user-select:none}
+.call{align-self:center;font-family:var(--mono);font-size:12px;color:var(--ink-3);padding:4px 12px;border:1px dashed var(--line);border-radius:999px;text-align:center}
+.turn{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;cursor:default}
+.turn-bar{flex-basis:100%;height:4px;background:var(--surface-2);border-radius:2px;overflow:hidden}
+.turn-bar span{display:block;height:100%;width:0;background:var(--you)}
+.turn-label{font-weight:600;color:var(--you);margin-right:auto}
+.take{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+.take h3{font-size:16px;font-weight:800;margin-bottom:6px}
+.take ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;color:var(--ink-2)}
+.take strong,.take em{color:var(--ink)}
+.callout{margin-top:14px;border-left:3px solid var(--now-edge);background:var(--surface);padding:10px 14px;border-radius:0 10px 10px 0;color:var(--ink-2);font-size:14px}
+
+/* Glossary */
+.gl-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
+#gl-search{flex:1 1 240px;height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);padding:0 14px;font-size:16px}
+#gl-search:focus{border-color:var(--sign);outline:none}
+.gl-count{font-family:var(--mono);font-size:12px;color:var(--ink-3)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.gl-section h3{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin:24px 0 2px}
+.term{padding:12px 2px;border-bottom:1px solid var(--line)}
+.term-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.abbr{font-family:var(--mono);font-weight:600;font-size:16px;color:var(--sign)}
+.full{color:var(--ink-3);font-size:13.5px}
+.term .meaning{margin-top:3px}
+.term .ex{margin-top:5px;color:var(--ink-2);font-size:14px}
+.term .ex span{display:block;color:var(--ink-3)}
+
+footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--ink-2);font-size:14px}
+footer h2{font-size:16px;font-weight:800;color:var(--ink);margin-bottom:8px}
+footer ol{margin:0 0 12px;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+footer .fine{color:var(--ink-3);font-size:13px}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--ground);padding:10px 16px;border-radius:10px;font-size:14px;z-index:50;max-width:calc(100% - 32px);box-shadow:0 8px 24px -12px rgba(0,0,0,.6)}
+
+@media (max-width:520px){
+  .phrase{grid-template-columns:38px 1fr 38px;gap:10px;padding-inline:6px}
+  .phrase .play,.learn{width:36px;height:36px}
+  .en{font-size:16px}
+  .line{max-width:94%}
+  .seg-btn{padding:8px 6px}
+}
+@media (prefers-reduced-motion: reduce){ .meter span{transition:none} }
+</style>
+
+<div class="wrap">
+  <header class="sign">
+    <div class="sign-inner">
+      <div>
+        <div class="kicker">__APP_KICKER__</div>
+        <h1>__APP_TITLE__</h1>
+        <div class="sign-sub">__APP_SUB__</div>
+      </div>
+      <div class="progress" aria-live="polite">
+        <div class="progress-num"><b id="learned-count">0</b><span>/ <span id="learned-total">0</span> ibora yodlandi</span></div>
+        <div class="meter" aria-hidden="true"><span id="meter-fill"></span></div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Bo‘limlar">
+    <button class="tab" role="tab" id="tab-phrases" data-tab="phrases" aria-controls="view-phrases">Iboralar</button>
+    <button class="tab" role="tab" id="tab-dialogs" data-tab="dialogs" aria-controls="view-dialogs">Dialoglar</button>
+    <button class="tab" role="tab" id="tab-glossary" data-tab="glossary" aria-controls="view-glossary">Lug‘at</button>
+  </nav>
+
+  <section id="view-phrases" role="tabpanel" aria-labelledby="tab-phrases">
+    <div class="seg" id="set-switch" role="group" aria-label="Yo‘nalish"></div>
+    <p class="intro" id="set-intro"></p>
+    <div class="toolbar">
+      <button class="btn primary" id="play-all" type="button"></button>
+      <label class="speed" for="speed-phr">Tezlik <select id="speed-phr"></select></label>
+      <button class="chip" id="hide-en" type="button" aria-pressed="false">Inglizchani yashir</button>
+      <button class="chip" id="hide-uz" type="button" aria-pressed="false">Tarjimani yashir</button>
+      <button class="chip" id="only-new" type="button" aria-pressed="false">Faqat yodlanmaganlar</button>
+    </div>
+    <div class="list" id="phrase-list"></div>
+  </section>
+
+  <section id="view-dialogs" role="tabpanel" aria-labelledby="tab-dialogs" hidden>
+    <div id="dlg-list"></div>
+    <div id="dlg-detail" hidden>
+      <button class="back" id="dlg-back" type="button">← Barcha dialoglar</button>
+      <div class="dlg-head"><span id="dlg-shield"></span><div><div class="dlg-pair" id="dlg-pair"></div><h2 id="dlg-topic"></h2></div></div>
+      <p class="situation" id="dlg-sit"></p>
+      <div class="player" id="dlg-player">
+        <button class="big-play" id="dlg-play" type="button" aria-label="Ijro etish yoki to‘xtatish"></button>
+        <div class="seek">
+          <input type="range" id="dlg-seek" min="0" max="100" step="0.1" value="0" aria-label="Dialog vaqti">
+          <span class="time" id="dlg-time">0:00 / 0:00</span>
+        </div>
+        <label class="speed" for="speed-dlg">Tezlik <select id="speed-dlg"></select></label>
+        <div class="player-opts">
+          <button class="chip" id="practice" type="button" aria-pressed="false">Mashq rejimi</button>
+          <button class="chip" id="dlg-hide-uz" type="button" aria-pressed="false">Tarjimani yashir</button>
+        </div>
+      </div>
+      <p class="hint" id="practice-hint" hidden></p>
+      <ol class="transcript" id="dlg-lines"></ol>
+      <div class="take" id="dlg-take"></div>
+    </div>
+  </section>
+
+  <section id="view-glossary" role="tabpanel" aria-labelledby="tab-glossary" hidden>
+    <div class="gl-tools">
+      <input type="search" id="gl-search" placeholder="Qidiring: BOL, detention, yoqilg‘i…" aria-label="Lug‘atdan qidirish" autocomplete="off">
+      <span class="gl-count" id="gl-count"></span>
+    </div>
+    <div class="chips" id="gl-sections" role="group" aria-label="Bo‘lim"></div>
+    <div id="gl-list"></div>
+  </section>
+
+  <footer>
+    <h2>Qanday mashq qilish kerak</h2>
+    <ol>
+      <li><b>Iboralar:</b> har kuni bitta bo‘limni tinglang, keyin "Inglizchani yashir" ni yoqib, o‘zbekchasidan inglizchasini ayting. Bilganingizga ✓ belgisini qo‘ying.</li>
+      <li><b>Dialoglar:</b> avval matnga qaramay tinglang, keyin matn bilan birga, so‘ng audio bilan bir vaqtda gapiring (shadowing).</li>
+      <li><b>Mashq rejimi:</b> sizning gaplaringizda audio to‘xtaydi — inglizchasini o‘zingiz aytasiz, keyin namunani eshitasiz.</li>
+      <li><b>Lug‘at:</b> notanish qisqartma uchragan zahoti qidiring.</li>
+    </ol>
+    <p class="fine">Yodlangan iboralar faqat shu qurilmaning brauzerida saqlanadi. Ovozlar: Microsoft Edge neural TTS. Narxlar, summalar va kodlar — misol uchun.</p>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script id="app-data" type="application/json">__APP_DATA__</script>
+<script>
+(() => {
+  const DATA = JSON.parse(document.getElementById('app-data').textContent);
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const META = DATA.meta;
+  const KEY = (META.store_key || 'app') + ':';
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(KEY + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(KEY + k, JSON.stringify(v)); } catch (e) {} }
+  };
+  const ICON_PLAY = '<svg class="i-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>';
+  const ICON_PAUSE = '<svg class="i-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor"/></svg>';
+  const ICON_CHECK = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const SPEEDS = [0.75, 0.9, 1, 1.15];
+
+  const fmt = t => { t = Math.max(0, t || 0); return Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0'); };
+  function shield(n, big) {
+    const fs = n >= 10 ? 13.5 : 16;
+    return '<svg class="shield' + (big ? ' big' : '') + '" viewBox="0 0 40 44" aria-hidden="true">' +
+      '<path d="M2 3C10 .6 30 .6 38 3c2.5 14 1 25-6 32-4.5 4.5-9 6.5-12 8-3-1.5-7.5-3.5-12-8C1 28-.5 17 2 3z" fill="#fff" stroke="rgba(0,0,0,.28)" stroke-width=".8"/>' +
+      '<path d="M4.6 5.2c7.4-2 23.4-2 30.8 0 .3 2.4.5 4.6.6 6.8H4c.1-2.2.3-4.4.6-6.8z" fill="#C8102E"/>' +
+      '<path d="M4 13.5h32c-.1 8.5-2 15-6.2 19.5-3.8 4-7 5.8-9.8 7.2-2.8-1.4-6-3.2-9.8-7.2C6 28.5 4.1 22 4 13.5z" fill="#1F4E9C"/>' +
+      '<text x="20" y="31.5" text-anchor="middle" font-family="Overpass, system-ui, sans-serif" font-weight="800" font-size="' + fs + '" fill="#fff">' + n + '</text></svg>';
+  }
+
+  const state = {
+    tab: store.get('tab', 'phrases'), set: store.get('set', 'updater'), speed: store.get('speed', 1),
+    hideEn: false, hideUz: false, onlyNew: false, dialog: null, practice: false, dlgHideUz: false,
+    glSection: 'all', glQuery: ''
+  };
+  if (!SPEEDS.includes(state.speed)) state.speed = 1;
+  const learned = new Set(store.get('learned', []));
+  const allIds = new Set(DATA.phraseSets.flatMap(s => s.sections.flatMap(sec => sec.items.map(it => it.id))));
+
+  const toastEl = $('#toast'); let toastTimer;
+  function toast(msg, ms = 2800) { toastEl.textContent = msg; toastEl.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { toastEl.hidden = true; }, ms); }
+
+  /* ---------- Audio ---------- */
+  const audio = new Audio(); audio.preload = 'auto';
+  const blobCache = {}, pending = {};
+  let loadedFile = null, unlocked = false, pendingSeek = null;
+  function prefetch(file) {
+    if (blobCache[file]) return Promise.resolve();
+    if (pending[file]) return pending[file];
+    const url = 'audio_mashqlar/' + file;
+    pending[file] = fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); })
+      .then(b => { blobCache[file] = URL.createObjectURL(b); })
+      .catch(() => { blobCache[file] = url; })
+      .finally(() => { delete pending[file]; });
+    return pending[file];
+  }
+  function unlock() {
+    if (unlocked) return; unlocked = true;
+    try {
+      const f = 144, n = 4, b = new Uint8Array(f * n);
+      for (let i = 0; i < n; i++) b.set([0xFF, 0xF3, 0x64, 0xC4], i * f);
+      audio.src = URL.createObjectURL(new Blob([b], { type: 'audio/mpeg' })); loadedFile = null;
+      const p = audio.play(); if (p) p.then(() => audio.pause()).catch(() => {});
+    } catch (e) {}
+  }
+  function setSrc(file) {
+    audio.src = blobCache[file]; loadedFile = file;
+    audio.defaultPlaybackRate = state.speed; audio.playbackRate = state.speed;
+  }
+  function seekPlay(t) {
+    pendingSeek = t;
+    try { audio.currentTime = t; } catch (e) {}
+    audio.playbackRate = state.speed;
+    const p = audio.play();
+    if (p) p.then(() => { unlocked = true; }).catch(err => {
+      if (err && err.name === 'NotAllowedError') toast('Brauzer ovozni to‘xtatdi — ▶ tugmasini yana bir bor bosing.');
+      else if (err && err.name !== 'AbortError') toast('Audio ochilmadi. Internet aloqasini tekshiring.');
+    });
+  }
+  audio.addEventListener('loadedmetadata', () => {
+    if (pendingSeek != null && Math.abs(audio.currentTime - pendingSeek) > 0.3) { try { audio.currentTime = pendingSeek; } catch (e) {} }
+  });
+  audio.addEventListener('seeked', () => { pendingSeek = null; });
+  function startPlayback(file, t) {
+    if (loadedFile !== file) {
+      if (blobCache[file]) setSrc(file);
+      else {
+        unlock(); toast('Audio yuklanmoqda…', 1800);
+        prefetch(file).then(() => { setSrc(file); seekPlay(t); });
+        return;
+      }
+    }
+    seekPlay(t);
+  }
+
+  const pb = { mode: null, segs: [], idx: -1, stopAt: null, onIdx: null, onTick: null };
+  let raf = 0;
+  function setMode(mode, segs, h) { pb.mode = mode; pb.segs = segs; pb.idx = -1; pb.stopAt = null; pb.onIdx = h.onIdx || null; pb.onTick = h.onTick || null; }
+  function findIdx(segs, t) { let lo = 0, hi = segs.length - 1, ans = -1; while (lo <= hi) { const m = (lo + hi) >> 1; if (segs[m][0] <= t + 0.01) { ans = m; lo = m + 1; } else hi = m - 1; } return ans; }
+  function tick() {
+    if (audio.seeking || pendingSeek != null && Math.abs(audio.currentTime - pendingSeek) > 0.3) return;
+    const t = audio.currentTime;
+    if (pb.stopAt != null && t >= pb.stopAt) { pb.stopAt = null; audio.pause(); return; }
+    const i = findIdx(pb.segs, t);
+    if (i !== pb.idx) { pb.idx = i; if (pb.onIdx) pb.onIdx(i); }
+    if (pb.onTick) pb.onTick(t, i);
+  }
+  function loop() { cancelAnimationFrame(raf); const step = () => { tick(); if (!audio.paused) raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step); }
+  audio.addEventListener('play', () => { loop(); syncButtons(); });
+  audio.addEventListener('pause', () => { cancelAnimationFrame(raf); syncButtons(); });
+  audio.addEventListener('ended', syncButtons);
+  function stopAll() { audio.pause(); pb.stopAt = null; clearTurn(); }
+
+  function syncButtons() {
+    const playing = !audio.paused;
+    $('#phrase-list').classList.toggle('is-playing', playing && (pb.mode === 'single' || pb.mode === 'seq'));
+    $('#play-all').innerHTML = playing && pb.mode === 'seq'
+      ? ICON_PAUSE.replace('i-pause', '') + ' To‘xtatish'
+      : ICON_PLAY.replace('i-play', '') + ' Ketma-ket tinglash';
+    $('#dlg-player').classList.toggle('is-playing', playing && pb.mode === 'dialog');
+  }
+
+  /* ---------- Speed ---------- */
+  function setSpeed(v) {
+    state.speed = v; store.set('speed', v);
+    audio.defaultPlaybackRate = v; audio.playbackRate = v;
+    ['#speed-phr', '#speed-dlg'].forEach(s => { $(s).value = String(v); });
+  }
+  ['#speed-phr', '#speed-dlg'].forEach(s => {
+    $(s).innerHTML = SPEEDS.map(v => '<option value="' + v + '">' + v + '×</option>').join('');
+    $(s).value = String(state.speed);
+    $(s).addEventListener('change', e => setSpeed(Number(e.target.value)));
+  });
+
+  /* ---------- Progress ---------- */
+  function updateProgress() {
+    let n = 0; learned.forEach(id => { if (allIds.has(id)) n++; });
+    $('#learned-count').textContent = n;
+    $('#learned-total').textContent = allIds.size;
+    $('#meter-fill').style.width = (allIds.size ? n / allIds.size * 100 : 0) + '%';
+    DATA.phraseSets.forEach(s => {
+      const btn = $('#set-switch [data-set="' + s.id + '"] span'); if (!btn) return;
+      const done = s.sections.reduce((a, sec) => a + sec.items.filter(it => learned.has(it.id)).length, 0);
+      btn.textContent = done + ' / ' + s.count + ' yodlandi';
+    });
+  }
+
+  /* ---------- Phrases ---------- */
+  let phraseItems = [];
+  const currentSet = () => DATA.phraseSets.find(s => s.id === state.set) || DATA.phraseSets[0];
+  function renderSetSwitch() {
+    $('#set-switch').innerHTML = DATA.phraseSets.map(s =>
+      '<button class="seg-btn" type="button" data-set="' + s.id + '" aria-pressed="' + (s.id === state.set) + '"><b>' + s.title + '</b><span></span></button>').join('');
+  }
+  function renderPhrases() {
+    const set = currentSet();
+    phraseItems = set.sections.flatMap(s => s.items);
+    $('#set-intro').innerHTML = set.intro;
+    let idx = 0;
+    $('#phrase-list').innerHTML = set.sections.map(sec => {
+      const rows = sec.items.map(it => {
+        const i = idx++, isL = learned.has(it.id);
+        return '<article class="phrase" data-i="' + i + '"' + (state.onlyNew && isL ? ' hidden' : '') + '>' +
+          '<button class="play" type="button" data-act="play" aria-label="' + it.n + '-iborani tinglash">' + ICON_PLAY + ICON_PAUSE + '</button>' +
+          '<div><div class="ph-meta"><span>' + it.n + '</span>' + (it.orig ? '<span class="tag">asl fayldan</span>' : '') + '</div>' +
+          '<p class="en" data-act="reveal">' + it.en + '</p><p class="uz" data-act="reveal">' + it.uz + '</p>' +
+          (it.note ? '<p class="note">' + it.note + '</p>' : '') + '</div>' +
+          '<button class="learn" type="button" data-act="learn" aria-pressed="' + isL + '" aria-label="Yodladim">' + ICON_CHECK + '</button></article>';
+      }).join('');
+      return '<section><h3 class="section-title"><span>' + sec.title + '</span><span>' + sec.items.length + '</span></h3>' + rows + '</section>';
+    }).join('') + '<p class="empty" id="phr-empty" hidden>Bu bo‘limdagi barcha iboralar yodlangan. Barakalla! "Faqat yodlanmaganlar" ni o‘chirib, takrorlashingiz mumkin.</p>';
+    applyPhraseView();
+    prefetch(set.file);
+  }
+  function applyPhraseView() {
+    const list = $('#phrase-list');
+    list.classList.toggle('hide-en', state.hideEn);
+    list.classList.toggle('hide-uz', state.hideUz);
+    $$('.phrase', list).forEach(row => { row.hidden = state.onlyNew && learned.has(phraseItems[+row.dataset.i].id); });
+    $('#phr-empty').hidden = !state.onlyNew || $$('.phrase:not([hidden])', list).length > 0;
+    $('#hide-en').setAttribute('aria-pressed', state.hideEn);
+    $('#hide-uz').setAttribute('aria-pressed', state.hideUz);
+    $('#only-new').setAttribute('aria-pressed', state.onlyNew);
+  }
+  function rowEl(i) { return $('#phrase-list .phrase[data-i="' + i + '"]'); }
+  function highlightPhrase(i, scroll) {
+    $$('#phrase-list .phrase.is-now').forEach(r => r.classList.remove('is-now'));
+    const row = i >= 0 ? rowEl(i) : null; if (!row) return;
+    row.classList.add('is-now');
+    if (scroll) {
+      const r = row.getBoundingClientRect();
+      if (r.top < 110 || r.bottom > window.innerHeight - 20) row.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
+  }
+  const skippable = k => state.onlyNew && learned.has(phraseItems[k].id);
+  function nextPlayable(k) { for (let j = k; j < phraseItems.length; j++) if (!skippable(j)) return j; return -1; }
+  function playPhrase(i, seq) {
+    const set = currentSet(), segs = phraseItems.map(it => it.t);
+    if (seq) { i = nextPlayable(i); if (i < 0) { toast('Tinglanadigan ibora qolmadi.'); return; } }
+    setMode(seq ? 'seq' : 'single', segs, {
+      onIdx: k => highlightPhrase(k, seq),
+      onTick: seq ? (t, k) => {
+        if (k >= 0 && skippable(k)) { const j = nextPlayable(k); if (j < 0) audio.pause(); else audio.currentTime = segs[j][0]; }
+      } : null
+    });
+    pb.stopAt = seq ? segs[segs.length - 1][1] + 0.2 : segs[i][1] + 0.12;
+    pb.idx = i; highlightPhrase(i, seq);
+    startPlayback(set.file, segs[i][0]);
+  }
+  $('#set-switch').addEventListener('click', e => {
+    const b = e.target.closest('[data-set]'); if (!b || b.dataset.set === state.set) return;
+    stopAll(); setMode(null, [], {});
+    state.set = b.dataset.set; store.set('set', state.set);
+    $$('#set-switch .seg-btn').forEach(x => x.setAttribute('aria-pressed', x.dataset.set === state.set));
+    renderPhrases(); updateProgress(); syncButtons();
+  });
+  $('#phrase-list').addEventListener('click', e => {
+    const el = e.target.closest('[data-act]'); if (!el) return;
+    const row = el.closest('.phrase'); const i = +row.dataset.i;
+    if (el.dataset.act === 'play') {
+      if ((pb.mode === 'single' || pb.mode === 'seq') && pb.idx === i && !audio.paused) audio.pause();
+      else playPhrase(i, false);
+    } else if (el.dataset.act === 'learn') {
+      const id = phraseItems[i].id;
+      if (learned.has(id)) learned.delete(id); else learned.add(id);
+      store.set('learned', Array.from(learned));
+      el.setAttribute('aria-pressed', learned.has(id));
+      updateProgress();
+      if (state.onlyNew && learned.has(id)) applyPhraseView();
+    } else if (el.dataset.act === 'reveal') {
+      el.classList.toggle('shown');
+    }
+  });
+  $('#play-all').addEventListener('click', () => {
+    if (pb.mode === 'seq' && !audio.paused) { audio.pause(); return; }
+    const set = currentSet();
+    if (pb.mode === 'seq' && loadedFile === set.file && pb.idx >= 0) { audio.play().catch(() => {}); return; }
+    playPhrase(pb.idx >= 0 && (pb.mode === 'single') ? pb.idx : 0, true);
+  });
+  $('#hide-en').addEventListener('click', () => { state.hideEn = !state.hideEn; $$('#phrase-list .shown').forEach(x => x.classList.remove('shown')); applyPhraseView(); });
+  $('#hide-uz').addEventListener('click', () => { state.hideUz = !state.hideUz; $$('#phrase-list .shown').forEach(x => x.classList.remove('shown')); applyPhraseView(); });
+  $('#only-new').addEventListener('click', () => { state.onlyNew = !state.onlyNew; applyPhraseView(); });
+
+  /* ---------- Dialogs ---------- */
+  let dlgLines = [], handledTurn = -1;
+  const turn = { active: null, timer: 0 };
+  function renderDialogList() {
+    const card = d => '<button class="dlg-card" type="button" data-n="' + d.n + '">' + shield(d.n) +
+      '<span class="dlg-text"><span class="dlg-topic">' + d.topic + '</span><span class="dlg-meta">' + d.pair + ' · ' + fmt(d.duration) + '</span></span></button>';
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    $('#dlg-list').innerHTML = Object.entries(META.groups).map(([group, [title, sub]]) => {
+      const list = DATA.dialogs.filter(d => d.group === group);
+      return list.length ? '<h2 class="group-title">' + esc(title) + '</h2><p class="group-sub">' + esc(sub) + '</p>' +
+        '<div class="dlg-grid">' + list.map(card).join('') + '</div>' : '';
+    }).join('') +
+      (DATA.rescue.length ? '<details class="rescue"><summary>' + esc(META.rescue_title) + ' (' + DATA.rescue.length + ')</summary><div class="table-wrap"><table><tbody>' +
+        DATA.rescue.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>').join('') + '</tbody></table></div></details>' : '');
+  }
+  function lineEl(k) { return $('#dlg-lines .line[data-k="' + k + '"]'); }
+  function openDialog(n) {
+    stopAll();
+    const d = DATA.dialogs.find(x => x.n === n); if (!d) return;
+    state.dialog = d; handledTurn = -1;
+    $('#dlg-list').hidden = true; $('#dlg-detail').hidden = false;
+    $('#dlg-shield').innerHTML = shield(d.n, true);
+    $('#dlg-pair').textContent = 'Dialog ' + d.n + ' · ' + d.pair.replace(/<[^>]+>/g, '');
+    $('#dlg-topic').innerHTML = d.topic;
+    $('#dlg-sit').innerHTML = d.situation;
+    let k = 0;
+    $('#dlg-lines').innerHTML = d.items.map(it => {
+      if (it.type === 'call') return '<li class="call">' + it.text + '</li>';
+      const i = k++;
+      return '<li class="line ' + (it.user ? 'you' : 'them') + '" data-k="' + i + '">' +
+        '<div class="who">' + (it.user ? 'Siz · ' : '') + it.sp + '</div>' +
+        '<button class="line-play" type="button" data-act="line" aria-label="Shu gapdan tinglash">' + ICON_PLAY + '</button>' +
+        '<p class="en">' + it.en + '</p><p class="uz">' + it.uz + '</p><div class="turn" hidden></div></li>';
+    }).join('');
+    dlgLines = d.items.filter(it => it.type === 'line');
+    const take = [];
+    if (d.strategy.length) take.push('<div><h3>Qo‘llangan strategiya</h3><ul>' + d.strategy.map(s => '<li>' + s + '</li>').join('') + '</ul></div>');
+    if (d.keys.length) take.push('<div><h3>Eslab qoling</h3><ul>' + d.keys.map(s => '<li>' + s + '</li>').join('') + '</ul></div>');
+    $('#dlg-take').innerHTML = take.join('') + d.notes.map(nt => '<p class="callout">' + nt + '</p>').join('');
+    $('#dlg-take').hidden = !take.length && !d.notes.length;
+    const seek = $('#dlg-seek'); seek.max = d.duration; seek.value = 0;
+    $('#dlg-time').textContent = '0:00 / ' + fmt(d.duration);
+    $('#practice').textContent = 'Mashq rejimi: men ' + d.user + 'man';
+    applyDialogView();
+    prefetch(d.file);
+    window.scrollTo({ top: $('#view-dialogs').offsetTop - 70, behavior: 'auto' });
+  }
+  function ensureDialogMode() {
+    if (pb.mode === 'dialog') return;
+    setMode('dialog', dlgLines.map(l => l.t), { onIdx: highlightLine, onTick: dialogTick });
+  }
+  function highlightLine(k) {
+    $$('#dlg-lines .line.is-now').forEach(l => l.classList.remove('is-now'));
+    const el = k >= 0 ? lineEl(k) : null; if (!el) return;
+    el.classList.add('is-now');
+    const r = el.getBoundingClientRect();
+    if (r.top < 200 || r.bottom > window.innerHeight - 20) el.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
+  }
+  function dialogTick(t, k) {
+    const d = state.dialog; if (!d) return;
+    $('#dlg-seek').value = Math.min(t, d.duration);
+    $('#dlg-time').textContent = fmt(t) + ' / ' + fmt(d.duration);
+    if (state.practice && k >= 0 && dlgLines[k].user && handledTurn !== k && turn.active === null && t >= dlgLines[k].t[0]) beginTurn(k);
+  }
+  function beginTurn(k) {
+    audio.pause(); turn.active = k;
+    const l = dlgLines[k], el = lineEl(k), box = el.querySelector('.turn');
+    const dur = Math.min(14, Math.max(3, (l.t[1] - l.t[0]) * 1.6 + 1.2));
+    box.hidden = false;
+    box.innerHTML = '<div class="turn-bar"><span></span></div><span class="turn-label">Sizning navbatingiz — inglizcha ayting</span>' +
+      '<button class="btn small" type="button" data-act="model">Namunani eshitish</button><button class="btn small primary" type="button" data-act="done">Tayyor →</button>';
+    const bar = box.querySelector('.turn-bar span');
+    requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.transition = 'width ' + dur + 's linear'; bar.style.width = '100%'; }));
+    turn.timer = setTimeout(() => finishTurn(false), dur * 1000);
+    highlightLine(k);
+  }
+  function finishTurn(playModel) {
+    if (turn.active === null) return;
+    const k = turn.active; clearTimeout(turn.timer); turn.active = null;
+    const el = lineEl(k); el.querySelector('.turn').hidden = true; el.classList.add('revealed');
+    handledTurn = k;
+    seekPlay(playModel ? dlgLines[k].t[0] : dlgLines[k].t[1]);
+  }
+  function clearTurn() {
+    if (turn.active === null) return;
+    clearTimeout(turn.timer);
+    const el = lineEl(turn.active); if (el) el.querySelector('.turn').hidden = true;
+    turn.active = null;
+  }
+  function resetPractice() { handledTurn = -1; $$('#dlg-lines .revealed').forEach(l => l.classList.remove('revealed')); }
+  function applyDialogView() {
+    const detail = $('#dlg-detail');
+    detail.classList.toggle('practice', state.practice);
+    $('#dlg-lines').classList.toggle('hide-uz', state.dlgHideUz);
+    $('#practice').setAttribute('aria-pressed', state.practice);
+    $('#dlg-hide-uz').setAttribute('aria-pressed', state.dlgHideUz);
+    const hint = $('#practice-hint');
+    hint.hidden = !state.practice;
+    if (state.dialog) hint.textContent = 'Mashq rejimi: ' + state.dialog.user + ' gaplarida audio to‘xtaydi. O‘zbekchasini o‘qib, inglizchasini ovoz chiqarib ayting, keyin "Namunani eshitish" bilan o‘zingizni tekshiring.';
+  }
+  $('#dlg-list').addEventListener('click', e => { const c = e.target.closest('.dlg-card'); if (c) openDialog(+c.dataset.n); });
+  $('#dlg-back').addEventListener('click', () => {
+    stopAll(); setMode(null, [], {}); state.dialog = null;
+    $('#dlg-detail').hidden = true; $('#dlg-list').hidden = false; syncButtons();
+    window.scrollTo({ top: $('#view-dialogs').offsetTop - 70, behavior: 'auto' });
+  });
+  $('#dlg-play').addEventListener('click', () => {
+    const d = state.dialog; if (!d) return;
+    if (turn.active !== null) { finishTurn(false); return; }
+    if (pb.mode === 'dialog' && loadedFile === d.file && !audio.paused) { audio.pause(); return; }
+    ensureDialogMode();
+    let t = loadedFile === d.file && pb.mode === 'dialog' ? audio.currentTime : 0;
+    if (t >= d.duration - 0.3) t = 0;
+    if (t === 0) resetPractice();
+    startPlayback(d.file, t);
+  });
+  $('#dlg-lines').addEventListener('click', e => {
+    const act = e.target.closest('[data-act]');
+    if (act && act.dataset.act === 'model') { finishTurn(true); return; }
+    if (act && act.dataset.act === 'done') { finishTurn(false); return; }
+    const line = e.target.closest('.line'); if (!line || e.target.closest('.turn')) return;
+    const k = +line.dataset.k, d = state.dialog;
+    clearTurn(); ensureDialogMode();
+    handledTurn = state.practice && dlgLines[k].user ? k : -1;
+    if (handledTurn === k) line.classList.add('revealed');
+    startPlayback(d.file, dlgLines[k].t[0]);
+  });
+  $('#dlg-seek').addEventListener('input', e => {
+    const d = state.dialog; if (!d) return;
+    const t = Number(e.target.value);
+    clearTurn(); handledTurn = -1;
+    $('#dlg-time').textContent = fmt(t) + ' / ' + fmt(d.duration);
+    if (loadedFile === d.file && pb.mode === 'dialog') { try { audio.currentTime = t; } catch (err) {} }
+  });
+  $('#practice').addEventListener('click', () => {
+    state.practice = !state.practice;
+    if (!state.practice) { clearTurn(); resetPractice(); }
+    applyDialogView(); syncButtons();
+  });
+  $('#dlg-hide-uz').addEventListener('click', () => { state.dlgHideUz = !state.dlgHideUz; applyDialogView(); });
+
+  /* ---------- Glossary ---------- */
+  const norm = s => s.toLowerCase().replace(/[‘’'ʻʼ`]/g, '').normalize('NFKD').replace(/[̀-ͯ]/g, '');
+  function renderGlossary() {
+    $('#gl-sections').innerHTML = '<button class="chip" type="button" data-sec="all" aria-pressed="true">Hammasi</button>' +
+      DATA.glossary.map((s, i) => '<button class="chip" type="button" data-sec="' + i + '" aria-pressed="false">' + s.title.replace(/^[A-Z]\.\s*/, '') + '</button>').join('');
+    $('#gl-list').innerHTML = DATA.glossary.map((s, i) =>
+      '<section class="gl-section" data-sec="' + i + '"><h3>' + s.title + '</h3>' + s.items.map(it =>
+        '<article class="term"><div class="term-head"><span class="abbr">' + it.term + '</span>' + (it.full ? '<span class="full">' + it.full + '</span>' : '') + '</div>' +
+        '<p class="meaning">' + it.uz + '</p>' + (it.exEn ? '<p class="ex">' + it.exEn + '<span>' + it.exUz + '</span></p>' : '') + '</article>').join('') + '</section>').join('') +
+      '<p class="empty" id="gl-empty" hidden>Hech narsa topilmadi. Boshqa so‘z bilan qidirib ko‘ring.</p>';
+    $$('#gl-list .term').forEach(t => { t.dataset.hay = norm(t.textContent); });
+    filterGlossary();
+  }
+  function filterGlossary() {
+    const q = norm(state.glQuery.trim()); let shown = 0;
+    $$('#gl-list .gl-section').forEach(sec => {
+      const secOk = state.glSection === 'all' || sec.dataset.sec === state.glSection; let n = 0;
+      $$('.term', sec).forEach(t => { const ok = secOk && (!q || t.dataset.hay.includes(q)); t.hidden = !ok; if (ok) n++; });
+      sec.hidden = n === 0; shown += n;
+    });
+    const total = DATA.glossary.reduce((a, s) => a + s.items.length, 0);
+    $('#gl-count').textContent = shown === total ? total + ' ta atama' : shown + ' / ' + total + ' ta topildi';
+    $('#gl-empty').hidden = shown > 0;
+  }
+  $('#gl-search').addEventListener('input', e => { state.glQuery = e.target.value; filterGlossary(); });
+  $('#gl-sections').addEventListener('click', e => {
+    const b = e.target.closest('[data-sec]'); if (!b) return;
+    state.glSection = b.dataset.sec;
+    $$('#gl-sections .chip').forEach(c => c.setAttribute('aria-pressed', c === b));
+    filterGlossary();
+  });
+
+  /* ---------- Tabs ---------- */
+  const HASH = { phrases: 'iboralar', dialogs: 'dialoglar', glossary: 'lugat' };
+  function showTab(tab, fromHash) {
+    if (!HASH[tab]) tab = 'phrases';
+    if (state.tab !== tab) stopAll();
+    state.tab = tab; store.set('tab', tab);
+    $$('.tab').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab));
+    $('#view-phrases').hidden = tab !== 'phrases';
+    $('#view-dialogs').hidden = tab !== 'dialogs';
+    $('#view-glossary').hidden = tab !== 'glossary';
+    if (!fromHash) { try { history.replaceState(null, '', '#' + HASH[tab]); } catch (e) {} }
+    syncButtons();
+  }
+  $$('.tab').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+
+  /* ---------- Init ---------- */
+  renderSetSwitch(); renderPhrases(); renderDialogList(); renderGlossary(); updateProgress(); syncButtons();
+  const fromHash = Object.keys(HASH).find(k => '#' + HASH[k] === location.hash);
+  showTab(fromHash || state.tab, !!fromHash);
+})();
+</script>

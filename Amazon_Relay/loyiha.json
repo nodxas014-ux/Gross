@@ -1,0 +1,36 @@
+{
+  "phrase_jobs": [
+    ["01_Relay_Dispatch_Iboralar.md", "01_dispatch_audio.mp3", "dispatch", "Relay Dispatch"],
+    ["02_Gate_va_Yard_Iboralar.md", "02_gate_yard_audio.mp3", "yard", "Gate & Yard"],
+    ["03_Relay_Support_Iboralar.md", "03_support_audio.mp3", "support", "Relay Support"]
+  ],
+  "dialog_files": [
+    ["04_Amazon_Jonli_Suhbatlar.md", "base"],
+    ["06_Amazon_Qiyin_Vaziyatlar.md", "hard"]
+  ],
+  "dialog_voices": {
+    "1": {"Dispatcher": "en-US-AndrewNeural", "Driver": "en-US-ChristopherNeural"},
+    "2": {"Driver": "en-US-AndrewNeural", "Security": "en-US-GuyNeural"},
+    "3": {"Driver": "en-US-AndrewNeural", "Marshal": "en-US-AriaNeural"},
+    "4": {"Dispatcher": "en-US-AndrewNeural", "Support": "en-US-JennyNeural"},
+    "5": {"Driver": "en-US-AndrewNeural", "Associate": "en-US-EmmaNeural"},
+    "6": {"Dispatcher": "en-US-AndrewNeural", "Driver": "en-US-ChristopherNeural", "Support": "en-US-JennyNeural"},
+    "7": {"Dispatcher": "en-US-AndrewNeural", "Support": "en-US-BrianNeural"},
+    "8": {"Dispatcher": "en-US-AndrewNeural", "Support": "en-US-AvaNeural"},
+    "9": {"Driver": "en-US-AndrewNeural", "Safety": "en-US-ChristopherNeural"},
+    "10": {"Dispatcher": "en-US-AndrewNeural", "Support": "en-US-EmmaNeural"}
+  },
+  "spell_out": ["QR", "SCAC", "SRTK", "DVIR", "FC", "SC", "DS", "IXD"],
+  "glossary_file": "05_Amazon_Relay_Lugati.md",
+  "app": {
+    "title": "Relay Ready English",
+    "kicker": "Amazon Relay · Ingliz tili · B1",
+    "subtitle": "Relay Dispatch · Gate & Yard · Relay Support — iboralar, dialoglar va lug‘at",
+    "store_key": "amz",
+    "groups": {
+      "base": ["Asosiy suhbatlar", "Amazon Relay’da ish boshlash uchun 5 ta real suhbat. Sizning rolingiz har dialogda «Siz» deb belgilangan."],
+      "hard": ["Qiyin vaziyatlar", "Buzuq treyler, bekor qilingan yuk, to‘lov bahsi, xavfsizlik ogohlantirishi va noto‘g‘ri late belgisi."]
+    },
+    "rescue_title": "Relay Support bilan qiyin qo‘ng‘iroqlar uchun iboralar"
+  }
+}

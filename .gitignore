@@ -1,0 +1,8 @@
+# TTS keshi — generate_audio.py qayta yaratadi
+.audio_cache/
+*.part
+__pycache__/
+
+# Asl manba fayllar (Telegram'dan olingan) va ulardan chiqarilgan matn
+manba_fayllar/
+manba_matn/
