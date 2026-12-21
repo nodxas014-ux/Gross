@@ -414,7 +414,7 @@ footer .fine{color:var(--ink-3);font-size:13px}
   function renderSetSwitch() {
     const n = DATA.phraseSets.length, sw = $('#set-switch');
     sw.style.setProperty('--cols', n);
-    sw.style.setProperty('--cols-sm', n > 3 ? 2 : n);
+    sw.style.setProperty('--cols-sm', n <= 3 ? n : n === 4 ? 2 : 3);
     sw.innerHTML = DATA.phraseSets.map(s =>
       '<button class="seg-btn" type="button" data-set="' + s.id + '" aria-pressed="' + (s.id === state.set) + '"><b>' + s.title + '</b><span></span></button>').join('');
   }

@@ -2,7 +2,8 @@
   "phrase_jobs": [
     ["01_Updater_Toliq_Iboralar.md", "01_updater_audio.mp3", "updater", "Updater"],
     ["02_Dispatcher_Toliq_Iboralar.md", "02_dispatcher_audio.mp3", "dispatcher", "Dispatcher"],
-    ["03_Recruiter_Toliq_Iboralar.md", "03_recruiter_audio.mp3", "recruiter", "Recruiter"]
+    ["03_Recruiter_Toliq_Iboralar.md", "03_recruiter_audio.mp3", "recruiter", "Recruiter"],
+    ["00_Fonetik_Alifbo.md", "00_alphabet_audio.mp3", "alphabet", "Alifbo (A–Z)"]
   ],
   "dialog_files": [
     ["04_Ish_Boshlash_Uchun_Jonli_Suhbatlar.md", "base"],

@@ -3,7 +3,8 @@
     ["01_Relay_Dispatch_Iboralar.md", "01_dispatch_audio.mp3", "dispatch", "Relay Dispatch"],
     ["02_Gate_va_Yard_Iboralar.md", "02_gate_yard_audio.mp3", "yard", "Gate & Yard"],
     ["03_Relay_Support_Iboralar.md", "03_support_audio.mp3", "support", "Relay Support"],
-    ["07_ROC_Iboralar.md", "04_roc_audio.mp3", "roc", "ROC"]
+    ["07_ROC_Iboralar.md", "04_roc_audio.mp3", "roc", "ROC"],
+    ["../00_Fonetik_Alifbo.md", "00_alphabet_audio.mp3", "alphabet", "Alifbo (A–Z)"]
   ],
   "dialog_files": [
     ["04_Amazon_Jonli_Suhbatlar.md", "base"],

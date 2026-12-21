@@ -68,9 +68,16 @@ CONCURRENCY = 6
 SPELL_OUT = [
     "BOL", "POD", "ETA", "TONU", "FCFS", "HOS", "ELD", "MVR", "PSP", "CDL", "OTR", "MC",
     "DOT", "DAT", "EFS", "NOA", "COI", "PO", "PPE", "RPM", "CPM", "VRID", "TQL", "SLC",
-    "CSA", "OOS", "IRP", "LTL", "FTL", "FSC", "DUI", "FMCSA", "ID",
+    "CSA", "OOS", "IRP", "LTL", "FTL", "FSC", "DUI", "FMCSA", "ID", "SCAC",
 ] + CONFIG.get("spell_out", [])
+# Yolg'iz harf TTS'da artikl ("a") bo'lib o'qilmasligi uchun — fonetik alifbo qatorlarida
+LETTER_NAMES = dict(zip("ABCDEFGHIJKLMNOPQRSTUVWXYZ", [
+    "ay", "bee", "see", "dee", "ee", "ef", "jee", "aitch", "eye", "jay", "kay", "el", "em",
+    "en", "oh", "pee", "cue", "ar", "ess", "tee", "you", "vee", "double-u", "ex", "why", "zee",
+]))
 REPLACEMENTS = [
+    (r"^([A-Z]) — ", lambda m: LETTER_NAMES[m.group(1)] + ". "),          # "A — Alpha"
+    (r"\b([A-Z]) as in\b", lambda m: LETTER_NAMES[m.group(1)] + " as in"),  # "B as in Bravo"
     (r"\bOS&D\b", "O S and D"),
     (r"\bDUIs\b", "D U I's"),
     (r"\b1099\b", "ten ninety-nine"),
