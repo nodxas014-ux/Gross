@@ -14,8 +14,8 @@
 | # | 🇺🇸 Inglizcha gap | 🇺🇿 O‘zbekcha tarjimasi | 💡 Qachon ishlatiladi |
 |---|---|---|---|
 | 1 | Hi, this is Alex, a dispatcher with Silk Road Trucking. | Salom, men Alex, Silk Road Trucking’da dispatcherman. | Qo‘ng‘iroq boshlanishi. |
-| 2 | I'm calling about a load. The VRID is 1A7KR29X. | Bir yuk bo‘yicha qo‘ng‘iroq qilyapman. VRID — 1A7KR29X. | Har doim avval VRID. |
-| 3 | Our carrier name is Silk Road Trucking, and our SCAC is SRTK. | Carrier nomimiz — Silk Road Trucking, SCAC kodimiz — SRTK. | Kompaniyani tasdiqlash. |
+| 2 | I'm calling about a load. The VRID is 1, Alpha, 7, Kilo, Romeo, 2, 9, X-ray. | Bir yuk bo‘yicha qo‘ng‘iroq qilyapman. VRID — 1A7KR29X. | Har doim avval VRID. |
+| 3 | Our carrier name is Silk Road Trucking, and our SCAC is Sierra, Romeo, Tango, Kilo. | Carrier nomimiz — Silk Road Trucking, SCAC kodimiz — SRTK. | Kompaniyani tasdiqlash. |
 | 4 | The driver's name is Bek. He is on the load right now. | Haydovchining ismi Bek. U hozir shu yukda. | Haydovchini tanishtirish. |
 | 5 | Can you please check the status of this load? | Iltimos, bu yukning holatini tekshira olasizmi? | Umumiy savol. |
 | 6 | Could you please spell that for me? | Iltimos, buni harfma-harf aytib bera olasizmi? | Kod yoki ism tushunilmasa. |

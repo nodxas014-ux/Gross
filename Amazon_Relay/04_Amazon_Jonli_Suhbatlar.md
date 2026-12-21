@@ -58,7 +58,7 @@
 **Dispatcher:** I assigned you to the load. Open your Relay app and check that you see the trip and the VRID.
 > Sizni yukka biriktirdim. Relay ilovangizni ochib, trip va VRID ko‘rinishini tekshiring.
 
-**Driver:** Yes, I see it. The VRID starts with 1, A, 7.
+**Driver:** Yes, I see it. The VRID starts with 1, Alpha, 7.
 > Ha, ko‘ryapman. VRID 1, A, 7 bilan boshlanadi.
 
 **Dispatcher:** Perfect. Use the QR code in the app at the gate. Keep the app open and your location on the whole time.
@@ -120,7 +120,7 @@
 **Security:** No problem. I can check you in manually. What's your VRID?
 > Muammo yo‘q. Sizni qo‘lda ro‘yxatdan o‘tkaza olaman. VRID’ingiz qanday?
 
-**Driver:** My VRID is 1A7KR29X.
+**Driver:** My VRID is 1, Alpha, 7, Kilo, Romeo, 2, 9, X-ray.
 > VRID’im — 1A7KR29X.
 
 **Security:** Let me find it. Okay, I see it. Silk Road Trucking?
@@ -176,7 +176,7 @@
 
 ### 🔑 Eslab qoling
 - *The QR code isn't scanning. Can you check me in manually?*
-- *My VRID is ...* — VRID’ni harfma-harf, sekin o‘qing.
+- *My VRID is 1, Alpha, 7, Kilo, Romeo, 2, 9, X-ray.* — harflarni NATO alifbosi bilan, raqamlarni bittalab, sekin ayting.
 - *Can you please write down my check-in time?* — on-time e’tirozi uchun dalil.
 - *Do I need to stop here on the way out?*
 
@@ -202,7 +202,7 @@
 **Marshal:** Let me check. What's your VRID?
 > Tekshirib ko‘ray. VRID’ingiz qanday?
 
-**Driver:** It's 1A7KR29X.
+**Driver:** It's 1, Alpha, 7, Kilo, Romeo, 2, 9, X-ray.
 > 1A7KR29X.
 
 **Marshal:** Okay. The trailer was moved. It's at door 31, and they're finishing the load now.
@@ -263,7 +263,7 @@
 
 **Vaziyat:** I-35 magistralida katta avariya bo‘ldi, yo‘l yopildi. Bek SAT2 dagi 4:30 appointmentga ulgurmaydi. Siz Relay Support’ga oldindan xabar berasiz.
 
-**Dispatcher:** Hi, this is Alex, a dispatcher with Silk Road Trucking. I'm calling about VRID 3K9TQ41M.
+**Dispatcher:** Hi, this is Alex, a dispatcher with Silk Road Trucking. I'm calling about VRID 3, Kilo, 9, Tango, Quebec, 4, 1, Mike.
 > Salom, men Alex, Silk Road Trucking’da dispatcherman. VRID 3K9TQ41M bo‘yicha qo‘ng‘iroq qilyapman.
 
 **Support:** Hi, Alex. Thank you for calling Relay Support. How can I help you?

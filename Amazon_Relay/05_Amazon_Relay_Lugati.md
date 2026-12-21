@@ -35,10 +35,10 @@
 
 | # | Atama | To‘liq inglizcha nomi | O‘zbekcha ma’nosi | Hayotiy misol |
 |---|---|---|---|---|
-| 19 | **VRID** | Vehicle Run ID | Amazon’da reys (yuk) identifikatori — darvozada va Support’da so‘raladi | *The guard asked for my VRID.*<br>Qorovul VRID’imni so‘radi. |
+| 19 | **VRID** | Vehicle Run ID | Amazon’da reys (yuk) identifikatori — darvozada va Support’da so‘raladi; harflari NATO alifbosi bilan aytiladi (`00_Fonetik_Alifbo.md`) | *My VRID is 1, Alpha, 7, Kilo, Romeo, 2, 9, X-ray.*<br>VRID’im — 1A7KR29X. |
 | 20 | **Trip** | — | Ilovadagi bitta reys (bir yoki bir necha stop) | *Do you see the trip in your app?*<br>Ilovangizda trip ko‘rinyaptimi? |
 | 21 | **Facility code** | — | Amazon binosining kodi: aeroport kodi + raqam (masalan, DFW7) | *Your pickup is at DFW7.*<br>Pickup’ingiz DFW7 da. |
-| 22 | **SCAC** | Standard Carrier Alpha Code | Carrier’ning 2–4 harfli identifikatsiya kodi | *Our SCAC is SRTK.*<br>SCAC kodimiz — SRTK. |
+| 22 | **SCAC** | Standard Carrier Alpha Code | Carrier’ning 2–4 harfli identifikatsiya kodi | *Our SCAC is Sierra, Romeo, Tango, Kilo.*<br>SCAC kodimiz — SRTK. |
 | 23 | **Case number** | — | Support murojaatining raqami — barcha e’tirozlar uchun kerak | *Can I have a case number?*<br>Case raqamini bera olasizmi? |
 | 24 | **Truck number / Plate** | License plate | Tyagachning ichki raqami / davlat raqami | *The truck number in Relay must match.*<br>Relay’dagi mashina raqami mos bo‘lishi kerak. |
 | 25 | **Trailer number** | — | Treyler raqami (ilovada ko‘rsatiladi) | *Your trailer number is 84213.*<br>Treyler raqamingiz — 84213. |

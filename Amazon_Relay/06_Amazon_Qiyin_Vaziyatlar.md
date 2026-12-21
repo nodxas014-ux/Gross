@@ -45,7 +45,7 @@
 
 *📞 2-qo‘ng‘iroq — Relay Support bilan*
 
-**Dispatcher:** Hi, this is Alex, a dispatcher with Silk Road Trucking. I'm calling about VRID 1A7KR29X at DFW7. My driver found a damaged trailer.
+**Dispatcher:** Hi, this is Alex, a dispatcher with Silk Road Trucking. I'm calling about VRID 1, Alpha, 7, Kilo, Romeo, 2, 9, X-ray at DFW7. My driver found a damaged trailer.
 > Salom, men Alex, Silk Road Trucking dispatcheri. DFW7 dagi VRID 1A7KR29X bo‘yicha qo‘ng‘iroq qilyapman. Haydovchim shikastlangan treyler topdi.
 
 **Support:** Thanks for calling, Alex. What's wrong with it?
@@ -121,7 +121,7 @@
 
 **Vaziyat:** Bek FTW1 ga 60 mil bo‘sh yurib keldi, lekin darvozada yuk bekor qilinganini aytishdi. Amazon uni pickupdan atigi 30 daqiqa oldin bekor qilgan. Siz kompensatsiya so‘raysiz, acceptance ballini himoya qilasiz va bir haftadan keyin to‘lovni tekshirasiz.
 
-**Dispatcher:** Hi, this is Alex, a dispatcher with Silk Road Trucking. I'm calling about VRID 6PW3N8KQ.
+**Dispatcher:** Hi, this is Alex, a dispatcher with Silk Road Trucking. I'm calling about VRID 6, Papa, Whiskey, 3, November, 8, Kilo, Quebec.
 > Salom, men Alex, Silk Road Trucking dispatcheri. VRID 6PW3N8KQ bo‘yicha qo‘ng‘iroq qilyapman.
 
 **Support:** Hi, Alex. What's going on with the load?
@@ -214,7 +214,7 @@
 **Support:** Sure, Alex. Let's go one by one. What's the first one?
 > Albatta, Alex. Birma-bir ko‘raylik. Birinchisi qanday?
 
-**Dispatcher:** VRID 4ZT8M2LP. We booked it at $1,250, but the invoice shows $1,100.
+**Dispatcher:** VRID 4, Zulu, Tango, 8, Mike, 2, Lima, Papa. We booked it at $1,250, but the invoice shows $1,100.
 > VRID 4ZT8M2LP. Biz uni $1,250 ga band qilgandik, lekin invoysda $1,100 ko‘rsatilgan.
 
 **Support:** Let me check. You're right. The booking price was $1,250. I'll submit a correction for the $150.
@@ -376,7 +376,7 @@
 **Support:** Hi, Alex. Which load is it?
 > Salom, Alex. Qaysi yuk?
 
-**Dispatcher:** VRID 8HC5V2WN, at DFW7 on Monday. The appointment was at 3 AM.
+**Dispatcher:** VRID 8, Hotel, Charlie, 5, Victor, 2, Whiskey, November, at DFW7 on Monday. The appointment was at 3 AM.
 > VRID 8HC5V2WN, dushanba kuni DFW7 da. Appointment tungi 3:00 da edi.
 
 **Support:** Okay. I see the check-in time was 3:24 AM, so it was marked late.

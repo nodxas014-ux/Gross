@@ -36,7 +36,7 @@
 
 | # | 🇺🇸 Inglizcha gap | 🇺🇿 O‘zbekcha tarjimasi | 💡 Qachon ishlatiladi |
 |---|---|---|---|
-| 11 | This is the Relay Operations Center calling about VRID 1A7KR29X. | Bu Relay Operations Center, VRID 1A7KR29X bo‘yicha qo‘ng‘iroq qilyapmiz. | 🎧 ROC gapi: qo‘ng‘iroq boshi. |
+| 11 | This is the Relay Operations Center calling about VRID 1, Alpha, 7, Kilo, Romeo, 2, 9, X-ray. | Bu Relay Operations Center, VRID 1A7KR29X bo‘yicha qo‘ng‘iroq qilyapmiz. | 🎧 ROC gapi: qo‘ng‘iroq boshi. |
 | 12 | Your truck is showing late for the appointment. | Mashinangiz appointmentga kechikayotganini ko‘rsatyapti. | 🎧 ROC gapi: kechikish. |
 | 13 | We lost the GPS signal on your driver. | Haydovchingizning GPS signalini yo‘qotdik. | 🎧 ROC gapi: tracking. |
 | 14 | Your driver is off route. | Haydovchingiz marshrutdan chiqib ketgan. | 🎧 ROC gapi: marshrut. |

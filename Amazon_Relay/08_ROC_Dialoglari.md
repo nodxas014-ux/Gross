@@ -31,7 +31,7 @@
 **Dispatcher:** Yes, this is Alex. How can I help you?
 > Ha, men Alex. Qanday yordam bera olaman?
 
-**ROC:** I'm calling about VRID 3K9TQ41M. Your truck is showing late for the 4:30 appointment at SAT2.
+**ROC:** I'm calling about VRID 3, Kilo, 9, Tango, Quebec, 4, 1, Mike. Your truck is showing late for the 4:30 appointment at SAT2.
 > VRID 3K9TQ41M bo‘yicha qo‘ng‘iroq qilyapman. Mashinangiz SAT2 dagi 4:30 appointmentga kechikayotganini ko‘rsatyapti.
 
 **Dispatcher:** Thank you for calling. Give me one second. I'm pulling up the load. Yes, I see him about 30 miles from the site.
@@ -120,7 +120,7 @@
 
 *📞 1-qo‘ng‘iroq — ROC sizga qo‘ng‘iroq qiladi*
 
-**ROC:** Hello, this is the Relay Operations Center. We lost the GPS signal on your driver about 40 minutes ago. The VRID is 6PW3N8KQ.
+**ROC:** Hello, this is the Relay Operations Center. We lost the GPS signal on your driver about 40 minutes ago. The VRID is 6, Papa, Whiskey, 3, November, 8, Kilo, Quebec.
 > Salom, bu Relay Operations Center. Taxminan 40 daqiqa oldin haydovchingizning GPS signalini yo‘qotdik. VRID — 6PW3N8KQ.
 
 **Dispatcher:** Thanks for letting me know. Let me check our ELD. Okay, I can see the truck on the ELD. He's moving on I-20, near Abilene.
@@ -154,7 +154,7 @@
 
 *📞 3-qo‘ng‘iroq — ROC’ga qayta qo‘ng‘iroq*
 
-**Dispatcher:** Hi, this is Alex with Silk Road Trucking, about VRID 6PW3N8KQ. The driver's phone died, and he's charging it now. The app should be back.
+**Dispatcher:** Hi, this is Alex with Silk Road Trucking, about VRID 6, Papa, Whiskey, 3, November, 8, Kilo, Quebec. The driver's phone died, and he's charging it now. The app should be back.
 > Salom, men Silk Road Trucking’dan Alex, VRID 6PW3N8KQ bo‘yicha. Haydovchining telefoni o‘chib qolgan, hozir quvvatlayapti. Ilova qayta ishlashi kerak.
 
 **ROC:** Yes, I can see him again. What about the route?
@@ -198,7 +198,7 @@
 
 **Vaziyat:** DFW7 dagi 6:00 pickupga 4 soat qoldi, lekin mashina buzildi. Bekor qilish acceptance ballini tushiradi. Siz ROC bilan eng yaxshi variantni tanlaysiz.
 
-**Dispatcher:** Hi, this is Alex with Silk Road Trucking. I'm calling about VRID 9MD2X7RA. We have a problem with the pickup.
+**Dispatcher:** Hi, this is Alex with Silk Road Trucking. I'm calling about VRID 9, Mike, Delta, 2, X-ray, 7, Romeo, Alpha. We have a problem with the pickup.
 > Salom, men Silk Road Trucking’dan Alex. VRID 9MD2X7RA bo‘yicha qo‘ng‘iroq qilyapman. Pickup bilan muammo bor.
 
 **ROC:** Hi, Alex. What's the problem?
@@ -279,7 +279,7 @@
 
 *📞 2-qo‘ng‘iroq — ROC bilan*
 
-**Dispatcher:** Hi, this is Alex with Silk Road Trucking, about VRID 7TB4K9WE. The site at SAT2 rejected our trailer because the driver arrived late.
+**Dispatcher:** Hi, this is Alex with Silk Road Trucking, about VRID 7, Tango, Bravo, 4, Kilo, 9, Whiskey, Echo. The site at SAT2 rejected our trailer because the driver arrived late.
 > Salom, men Silk Road Trucking’dan Alex, VRID 7TB4K9WE bo‘yicha. SAT2 binosi haydovchi kech kelgani uchun treylerimizni rad etdi.
 
 **ROC:** Hi, Alex. I see the load. The appointment was at 5 AM, and he checked in at 7:20.
@@ -354,7 +354,7 @@
 
 **Vaziyat:** Bek Houstonga 60 mil qolganda I-45 da to‘xtab qoldi — motor quvvat yo‘qotdi. Yetkazish 14:00 da, yo‘l xizmati 90 daqiqada keladi. ROC treylerni boshqa mashina bilan olib ketishni (recovery) rejalashtiradi.
 
-**Dispatcher:** Hi, this is Alex with Silk Road Trucking. I'm calling about VRID 2HX6P8NT. My driver broke down on I-45, about 60 miles from Houston.
+**Dispatcher:** Hi, this is Alex with Silk Road Trucking. I'm calling about VRID 2, Hotel, X-ray, 6, Papa, 8, November, Tango. My driver broke down on I-45, about 60 miles from Houston.
 > Salom, men Silk Road Trucking’dan Alex. VRID 2HX6P8NT bo‘yicha qo‘ng‘iroq qilyapman. Haydovchimning mashinasi I-45 da, Houstondan taxminan 60 mil narida buzildi.
 
 **ROC:** Hi, Alex. Is the driver safe?
@@ -459,7 +459,7 @@
 
 *📞 2-qo‘ng‘iroq — ROC bilan*
 
-**Dispatcher:** Hi, this is Alex with Silk Road Trucking, about VRID 5QN3D8LS. My driver was in a minor accident. No one was hurt.
+**Dispatcher:** Hi, this is Alex with Silk Road Trucking, about VRID 5, Quebec, November, 3, Delta, 8, Lima, Sierra. My driver was in a minor accident. No one was hurt.
 > Salom, men Silk Road Trucking’dan Alex, VRID 5QN3D8LS bo‘yicha. Haydovchim yengil avariyaga uchradi. Hech kim jarohatlanmadi.
 
 **ROC:** Thank you for calling right away. Where did it happen?
@@ -530,7 +530,7 @@
 **Dispatcher:** I'm sorry to hear that. Can you give me the VRID? I want to check what happened.
 > Buni eshitib afsuslandim. VRID’ni bera olasizmi? Nima bo‘lganini tekshirmoqchiman.
 
-**ROC:** It's 1F8RD3KW.
+**ROC:** It's 1, Foxtrot, 8, Romeo, Delta, 3, Kilo, Whiskey.
 > 1F8RD3KW.
 
 **Dispatcher:** Thank you. I see it. The driver got sick, and our night dispatcher didn't call you. That was our mistake.
@@ -542,7 +542,7 @@
 **Dispatcher:** I understand. It won't happen again. What's the second problem?
 > Tushunaman. Boshqa takrorlanmaydi. Ikkinchi muammo qanday?
 
-**ROC:** On Thursday, on VRID 8HC5V2WN, the driver arrived late, and there was no delay report.
+**ROC:** On Thursday, on VRID 8, Hotel, Charlie, 5, Victor, 2, Whiskey, November, the driver arrived late, and there was no delay report.
 > Payshanba kuni, VRID 8HC5V2WN da, haydovchi kech keldi va kechikish xabari bo‘lmadi.
 
 **Dispatcher:** For that one, I respectfully disagree. The driver was at the gate at 2:38, but the scanner was down. We already have a case open for it: 50244762.
@@ -586,7 +586,7 @@
 
 **Vaziyat:** Bino uchun muhim (high-priority) treyler yo‘lda. Haydovchi manzilga 120 mil qolganda HOS soatlari tugaydi. ROC appointmentga ulgurish yo‘lini so‘raydi. Siz qonunni buzmasdan yechim topasiz.
 
-**ROC:** Hi, Alex. This is ROC, about VRID 7WE2Q5HN. This trailer is high priority for the site, and your driver is still 120 miles away. Is there any way he can make the 6 AM appointment?
+**ROC:** Hi, Alex. This is ROC, about VRID 7, Whiskey, Echo, 2, Quebec, 5, Hotel, November. This trailer is high priority for the site, and your driver is still 120 miles away. Is there any way he can make the 6 AM appointment?
 > Salom, Alex. Bu ROC, VRID 7WE2Q5HN bo‘yicha. Bu treyler bino uchun juda muhim, haydovchingiz esa hali 120 mil uzoqlikda. U 6:00 dagi appointmentga ulgurishining biror yo‘li bormi?
 
 **Dispatcher:** Only if he drives over his hours, and we won't do that. He's out of hours and has to take his 10-hour break now.
