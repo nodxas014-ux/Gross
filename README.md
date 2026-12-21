@@ -2,6 +2,8 @@
 
 Dispatcher, updater va recruiter’lar uchun inglizcha–o‘zbekcha o‘quv materiallari: iboralar, jonli dialoglar, lug‘at, audio mashqlar va telefonda ishlaydigan o‘quv ilovasi.
 
+**Sayt:** https://gross-indol.vercel.app — `main` branch’ga har bir push Vercel’da avtomatik deploy bo‘ladi.
+
 ## Loyihalar
 
 | Papka | Mazmuni |
@@ -14,7 +16,8 @@ Har bir loyihada:
 - `04`, `06` (Amazon’da `08` ham) — dialoglar (har bir replika tagida tarjima)
 - `05` — lug‘at
 - `audio_mashqlar/` — MP3 fayllar (Microsoft Edge neural TTS)
-- `Oquv_Ilovasi.html` — o‘quv ilovasi; `audio_mashqlar/` papkasi yonida brauzerda oching
+- `check-call.html` / `Amazon_Relay/relay-ready.html` — o‘quv ilovasi (sayt va oflayn foydalanish uchun); `audio_mashqlar/` papkasi yonida brauzerda oching
+- `Oquv_Ilovasi.html` — xuddi shu ilovaning Claude artifact formatidagi nusxasi
 
 ## Audio va ilovani qayta yaratish
 
