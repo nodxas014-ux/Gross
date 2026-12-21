@@ -242,9 +242,25 @@ code{font-family:var(--mono);font-size:.9em}
 .hos-notes{margin:0;padding-left:18px;font-size:13.5px;color:var(--ink-2)}
 
 /* AQSh xaritasi */
-.map-modes{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.map-search{position:relative;margin-bottom:10px}
+.map-results{list-style:none;margin:6px 0 0;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--surface);max-height:340px;overflow-y:auto}
+.map-results li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;padding:8px 10px;border-bottom:1px solid var(--line)}
+.map-results li:last-child{border-bottom:0}
+.res-main{display:flex;flex-direction:column;gap:2px;min-width:0}
+.res-zone{font-size:13px;color:var(--ink-2)}
+.res-act{display:flex;gap:4px;flex-wrap:wrap}
+.res-act .chip{height:30px;padding:0 10px;font-size:13px}
+.zone-dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.map-bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.map-modes{display:flex;flex-wrap:wrap;gap:6px}
+.map-lbl{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-2)}
+.map-lbl select{height:34px;border-radius:8px;border:1px solid var(--line);background:var(--surface);padding:0 6px;color:var(--ink)}
+.map-zoom{display:flex;gap:4px}
+.map-zoom .chip{width:36px;padding:0;font-size:17px;font-weight:700}
 .map-wrap{border:1px solid var(--line);border-radius:12px;background:var(--ground);overflow-x:auto}
-.us-map{display:block;width:100%;height:auto;min-width:620px}
+.us-map{display:block;width:100%;height:auto;min-width:620px;--k:1;user-select:none}
+.us-map.zoomed{touch-action:none;cursor:grab}
+.us-map.zoomed:active{cursor:grabbing}
 .us-map .z-p{fill:var(--z-p)} .us-map .z-m{fill:var(--z-m)} .us-map .z-az{fill:var(--z-az)} .us-map .z-c{fill:var(--z-c)}
 .us-map .z-e{fill:var(--z-e)} .us-map .z-ak{fill:var(--z-ak)} .us-map .z-h{fill:var(--z-h)}
 .us-map .z{transition:opacity .15s}
@@ -261,16 +277,23 @@ code{font-family:var(--mono);font-size:.9em}
 .us-map.mode-regions .st[data-region="northeast"]{fill:var(--r-northeast)}
 .us-map.mode-regions .st[data-region="other"]{fill:var(--r-other)}
 .us-map.mode-regions .st:hover{filter:brightness(.92)}
+.us-map .st,.map-borders,.map-zone-lines,.map-nation,.map-leader{vector-effect:non-scaling-stroke}
 .us-map .st.is-sel{stroke:var(--ink);stroke-width:2.4}
 .us-map .st.is-pu{stroke:var(--you);stroke-width:3}
 .us-map .st.is-del{stroke:var(--warn);stroke-width:3}
 .map-borders{fill:none;stroke:var(--ground);stroke-width:1;pointer-events:none}
 .map-zone-lines{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-opacity:.8;stroke-linejoin:round;pointer-events:none}
 .map-nation{fill:none;stroke:var(--ink-3);stroke-width:.8;pointer-events:none}
-.map-label{font-family:var(--mono);font-size:13px;font-weight:600;fill:var(--ink);text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:var(--ground);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.map-label{font-family:var(--mono);font-size:calc(13px * var(--k));font-weight:600;fill:var(--ink);text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:var(--ground);stroke-width:calc(3.5px * var(--k));stroke-linejoin:round;pointer-events:none}
+.labels-name .map-label{font-family:var(--font);font-size:calc(10.5px * var(--k));font-weight:700}
 .map-label.side{text-anchor:start;pointer-events:auto;cursor:pointer}
 .map-label.split{fill:var(--warn)}
 .map-leader{stroke:var(--ink-3);stroke-width:.8}
+.pin circle{stroke:#fff;stroke-width:2;vector-effect:non-scaling-stroke}
+.pin text{font-family:var(--font);font-size:13px;font-weight:700;fill:var(--ink);dominant-baseline:central;paint-order:stroke;stroke:var(--ground);stroke-width:4px;stroke-linejoin:round}
+.pin-sel circle{fill:var(--ink)}
+.pin-pu circle{fill:var(--you)}
+.pin-del circle{fill:var(--warn)}
 .map-note{margin:8px 0 0}
 .map-legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .legend-chip{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--ground);font-size:13px;color:var(--ink)}
@@ -279,14 +302,32 @@ button.legend-chip{cursor:pointer}
 .legend-chip b{font-family:var(--mono);font-weight:600;font-variant-numeric:tabular-nums}
 .legend-chip span{font-family:var(--mono);font-size:11.5px;color:var(--ink-3)}
 .legend-chip[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.map-trip{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:end;margin-top:14px}
-.map-trip label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--ink-2)}
-.map-trip select{height:42px;border-radius:10px;border:1.5px solid var(--line);background:var(--ground);padding:0 8px;font-size:15px;color:var(--ink);width:100%}
-.map-arrow{padding-bottom:9px;font-size:18px;color:var(--ink-3)}
+.map-slots{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.slot-chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 6px 4px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--ground);font-size:14px}
+.slot-chip > span{font-size:12px;color:var(--ink-3)}
+.slot-pu{border-color:var(--you)}
+.slot-del{border-color:var(--warn)}
+.slot-chip em{color:var(--ink-3);font-style:normal;padding-right:6px}
+.slot-clear{width:26px;height:26px;border-radius:50%;border:0;background:var(--surface-2);color:var(--ink-2);font-size:15px;line-height:1}
+.map-arrow{font-size:18px;color:var(--ink-3)}
 .map-slot{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:13px;color:var(--ink-3)}
 .trip-out{margin-top:10px}
 .trip-verdict{font-weight:700;margin:0 0 4px}
 .map-info .state-card{margin-top:10px}
+.all-states{margin-top:14px;border:1px solid var(--line);border-radius:12px;background:var(--ground)}
+.all-states summary{padding:10px 12px;font-weight:700;cursor:pointer}
+.all-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:2px 14px;padding:0 12px 12px}
+.all-row{display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:baseline;padding:4px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.all-row b{font-family:var(--mono);color:var(--sign)}
+.all-row.split b{color:var(--warn)}
+.all-times{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+.all-times small{color:var(--ink-3)}
+/* Soat kartalari mintaqa rangida */
+.clock-card.zc-e{background:var(--z-e);border-color:transparent}
+.clock-card.zc-c{background:var(--z-c);border-color:transparent}
+.clock-card.zc-m{background:var(--z-m);border-color:transparent}
+.clock-card.zc-p{background:var(--z-p);border-color:transparent}
+.clock-modes{display:flex;gap:6px;margin-bottom:10px}
 
 footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--ink-2);font-size:14px}
 footer h2{font-size:16px;font-weight:800;color:var(--ink);margin-bottom:8px}
@@ -886,10 +927,19 @@ footer .fine{color:var(--ink-3);font-size:13px}
   function mountClock(el) {
     const zones = [TASHKENT].concat(US_ZONES);
     el.innerHTML = '<div class="tool-head"><h3>Jonli soatlar</h3><span class="tool-sub">Har soniyada yangilanadi · yozgi/qishki vaqt avtomatik</span></div>' +
-      '<div class="clock-grid">' + zones.map(z => '<div class="clock-card' + (z === TASHKENT ? ' home' : '') + '" data-tz="' + z.tz + '">' +
+      '<div class="clock-modes" role="group" aria-label="Soat formati"><button class="chip" type="button" data-h12="0" aria-pressed="' + !state.h12 + '">24 soat</button>' +
+      '<button class="chip" type="button" data-h12="1" aria-pressed="' + state.h12 + '">12 soat (AM/PM)</button></div>' +
+      '<div class="clock-grid">' + zones.map(z => '<div class="clock-card' + (z === TASHKENT ? ' home' : ' zc-' + z.key[0]) + '" data-tz="' + z.tz + '">' +
         '<div class="clock-name">' + z.name + '<span class="clock-abbr"></span></div><div class="clock-time"></div>' +
         '<div class="clock-12"></div><div class="clock-date"></div><div class="clock-diff"></div></div>').join('') + '</div>' +
       '<p class="az-badge"><span class="badge">AZ</span> <span class="az-text"></span></p>';
+    el.querySelector('.clock-modes').addEventListener('click', e => {
+      const b = e.target.closest('[data-h12]');
+      if (!b) return;
+      state.h12 = b.dataset.h12 === '1'; store.set('h12', state.h12);
+      $$('[data-h12]', el).forEach(x => x.setAttribute('aria-pressed', x === b));
+      liveTickers.forEach(t => { if (t.el.isConnected) t.fn(); });
+    });
     addTicker(el, () => updateClock(el));
     updateClock(el);
   }
@@ -898,14 +948,14 @@ footer .fine{color:var(--ink-3);font-size:13px}
     $$('.clock-card', el).forEach(card => {
       const tz = card.dataset.tz, p = zoneParts(tz, now);
       card.querySelector('.clock-abbr').textContent = zoneAbbr(tz, now);
-      card.querySelector('.clock-time').textContent = t24(p) + ':' + pad(p.s);
-      card.querySelector('.clock-12').textContent = t12(p);
+      card.querySelector('.clock-time').textContent = state.h12 ? ((p.h % 12) || 12) + ':' + pad(p.mi) + ':' + pad(p.s) + (p.h < 12 ? ' AM' : ' PM') : t24(p) + ':' + pad(p.s);
+      card.querySelector('.clock-12').textContent = state.h12 ? t24(p) : t12(p);
       card.querySelector('.clock-date').textContent = uzDate(p);
       card.querySelector('.clock-diff').textContent = tz === TASHKENT.tz ? 'UTC+5 · yozgi vaqt yo‘q' : 'Toshkentdan ' + signedHours(zoneOffset(tz, now) - homeOff);
     });
     const az = zoneParts(ARIZONA.tz, now), azOff = zoneOffset(ARIZONA.tz, now);
     const same = azOff === zoneOffset('America/Los_Angeles', now) ? 'Pacific' : azOff === zoneOffset('America/Denver', now) ? 'Mountain' : '';
-    el.querySelector('.az-text').textContent = 'Arizona (Phoenix): ' + t24(az) + ' · ' + t12(az) + ' · MST — yozgi vaqtga o‘tmaydi' +
+    el.querySelector('.az-text').textContent = 'Arizona (Phoenix): ' + tFmt(az) + ' · MST — yozgi vaqtga o‘tmaydi' +
       (same ? '; hozir ' + same + ' bilan bir xil.' : '.');
   }
 
@@ -996,7 +1046,7 @@ footer .fine{color:var(--ink-3);font-size:13px}
     const zones = s[2].split(','), split = zones.length > 1, az = s[3] === 'az';
     const chips = zones.map(z => {
       const tz = az ? ARIZONA.tz : ZONE_TZ[z], p = zoneParts(tz, now);
-      return '<span class="zone-chip">' + ZONE_NAMES[z] + ' · ' + zoneAbbr(tz, now) + ' · hozir ' + t24(p) + '</span>';
+      return '<span class="zone-chip">' + ZONE_NAMES[z] + ' · ' + zoneAbbr(tz, now) + ' · hozir ' + tFmt(p) + '</span>';
     }).join('');
     const note = az ? '⭐ Arizona yozgi vaqtga o‘tmaydi: qishda Mountain, yozda Pacific bilan bir xil. Navajo Nation hududi esa yozgi vaqtga o‘tadi.' : (s[3] || '');
     return '<div class="state-card' + (split ? ' split' : '') + '"><div class="state-head"><b>' + s[0] + '</b>' + s[1] + '</div>' +
@@ -1061,10 +1111,11 @@ footer .fine{color:var(--ink-3);font-size:13px}
       '<ul class="hos-notes">' + notes.map(n => '<li>' + n + '</li>').join('') + '</ul>';
   }
 
-  /* AQSh xaritasi: soat mintaqalari, logistika hududlari, shtat tanlash va Pickup → Delivery */
+  /* AQSh xaritasi: mintaqalar, hududlar, shahar/shtat qidiruvi, pin, zoom va Pickup → Delivery */
   const MAP = DATA.map || null;
   const MAP_ZONES = [['P', 'Pacific', 'America/Los_Angeles'], ['M', 'Mountain', 'America/Denver'], ['AZ', 'Arizona (DST yo‘q)', 'America/Phoenix'],
     ['C', 'Central', 'America/Chicago'], ['E', 'Eastern', 'America/New_York'], ['AK', 'Alaska', 'America/Anchorage'], ['H', 'Hawaii-Aleutian', 'Pacific/Honolulu']];
+  const ZONE_LABEL = { P: 'Pacific', M: 'Mountain', AZ: 'Arizona (Mountain, DST yo‘q)', C: 'Central', E: 'Eastern', AK: 'Alaska', H: 'Hawaii-Aleutian' };
   const REGIONS = [
     ['west', 'West Coast', ['CA', 'OR', 'WA']],
     ['mountain', 'Mountain West', ['NV', 'ID', 'MT', 'WY', 'UT', 'CO']],
@@ -1079,104 +1130,250 @@ footer .fine{color:var(--ink-3);font-size:13px}
   const stateByCode = {};
   STATES.forEach(s => { stateByCode[s[0]] = s; });
   const primaryTz = code => { const s = stateByCode[code]; return s[3] === 'az' ? ARIZONA.tz : ZONE_TZ[s[2].split(',')[0]]; };
-  const isSplit = code => stateByCode[code] && stateByCode[code][2].includes(',');
+  const isSplit = code => !!stateByCode[code] && stateByCode[code][2].includes(',');
+  function zoneKeyOf(tz) {
+    if (tz === 'America/Phoenix') return 'AZ';
+    if (tz === 'Pacific/Honolulu' || tz === 'America/Adak') return 'H';
+    if (/^America\/(Anchorage|Juneau|Sitka|Nome|Yakutat|Metlakatla)$/.test(tz)) return 'AK';
+    if (tz === 'America/Los_Angeles') return 'P';
+    if (tz === 'America/Denver' || tz === 'America/Boise') return 'M';
+    if (/^America\/(Chicago|Menominee|North_Dakota\/|Indiana\/(Knox|Tell_City))/.test(tz)) return 'C';
+    return 'E';
+  }
+  const CITIES = MAP ? MAP.cities.map(([name, st, x, y, ti]) => ({ kind: 'city', name, st, x, y, tz: MAP.tzList[ti] })) : [];
+  const STATE_XY = {};
+  if (MAP) MAP.states.forEach(s => { STATE_XY[s.code] = [s.x, s.y]; });
+  const statePlace = code => ({ kind: 'state', code, st: code, name: stateByCode[code][1], tz: primaryTz(code), x: (STATE_XY[code] || [0])[0], y: (STATE_XY[code] || [0, 0])[1] });
+  const placeName = p => p.kind === 'city' ? p.name + ', ' + p.st : p.name;
+  const fold = t => t.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[‘’'ʻ`.]/g, '');
+  const tFmt = p => state.h12 ? t12(p) : t24(p);
+
+  function placeLine(p, now) {
+    const pp = zoneParts(p.tz, now), k = zoneKeyOf(p.tz);
+    return '<i class="zone-dot" style="background:var(--z-' + k.toLowerCase() + ')"></i>' + ZONE_LABEL[k] + ' · ' + zoneAbbr(p.tz, now) + ' · hozir <b>' + tFmt(pp) + '</b>';
+  }
+  function placeCard(p, now) {
+    if (p.kind === 'state') return stateCard(stateByCode[p.code], now);
+    const s = stateByCode[p.st];
+    return '<div class="state-card"><div class="state-head"><b>' + p.st + '</b>' + p.name + '</div>' +
+      '<div class="zone-chips"><span class="zone-chip">' + placeLine(p, now) + '</span><span class="zone-chip">Toshkentdan ' +
+      signedHours(zoneOffset(p.tz, now) - zoneOffset(TASHKENT.tz, now)) + '</span></div>' +
+      (s && isSplit(p.st) ? '<p class="muted">⚠️ ' + s[1] + ' ikki mintaqaga bo‘lingan — bu shahar aynan <b>' + ZONE_LABEL[zoneKeyOf(p.tz)] + '</b> vaqtida. Shahar koordinatasi bo‘yicha aniqlangan.</p>' : '') + '</div>';
+  }
 
   function mountMap(el) {
     if (!MAP) { el.hidden = true; return; }
-    const options = STATES.map(s => '<option value="' + s[0] + '">' + s[0] + ' — ' + s[1] + '</option>').join('');
-    const labels = MAP.states.map(s => {
-      const lx = s.lx || s.x, ly = s.ly || s.y;
-      return (s.lx ? '<line class="map-leader" x1="' + s.x + '" y1="' + s.y + '" x2="' + (lx - 4) + '" y2="' + ly + '"/>' : '') +
-        '<text class="map-label' + (isSplit(s.code) ? ' split' : '') + (s.lx ? ' side' : '') + '" x="' + lx + '" y="' + ly + '" data-code="' + s.code + '">' +
-        s.code + (isSplit(s.code) ? '*' : '') + '</text>';
-    }).join('');
-    el.innerHTML = '<div class="tool-head"><h3>AQSh xaritasi</h3><span class="tool-sub">Shtatni bosing — mintaqasi, hozirgi vaqti va bo‘linishi</span></div>' +
-      '<div class="map-modes" role="group" aria-label="Xarita rejimi"><button class="chip" type="button" data-mode="zones" aria-pressed="true">Soat mintaqalari</button>' +
+    const [, , W, H] = MAP.viewBox.split(' ').map(Number);
+    let mode = 'zones', labelMode = store.get('mapLabels', 'code'), slot = 'view', selected = null, pu = null, del = null;
+    let vb = { x: 0, y: 0, w: W, h: H };
+    el.innerHTML = '<div class="tool-head"><h3>AQSh xaritasi</h3><span class="tool-sub">Shtatni bosing yoki shahar qidiring</span></div>' +
+      '<div class="map-search"><input class="tool-search" type="search" placeholder="Shahar yoki shtat: El Paso, Pensacola, TX..." autocomplete="off" aria-label="Shahar yoki shtat qidirish">' +
+      '<ul class="map-results" hidden></ul></div>' +
+      '<div class="map-bar"><div class="map-modes" role="group" aria-label="Xarita rejimi">' +
+      '<button class="chip" type="button" data-mode="zones" aria-pressed="true">Soat mintaqalari</button>' +
       '<button class="chip" type="button" data-mode="regions" aria-pressed="false">Logistika hududlari</button></div>' +
+      '<label class="map-lbl">Yozuvlar <select data-labels><option value="code">Kod (TX)</option><option value="name">To‘liq nom</option><option value="none">Yo‘q</option></select></label>' +
+      '<div class="map-zoom" role="group" aria-label="Masshtab"><button class="chip" type="button" data-zoom="in" aria-label="Kattalashtirish">+</button>' +
+      '<button class="chip" type="button" data-zoom="out" aria-label="Kichiklashtirish">−</button><button class="chip" type="button" data-zoom="reset" aria-label="Asl holat">⟲</button></div></div>' +
       '<div class="map-wrap"><svg class="us-map mode-zones" viewBox="' + MAP.viewBox + '" role="img" aria-label="AQSh shtatlari va soat mintaqalari xaritasi">' +
-      '<g class="map-zones">' + MAP.zones.map(z => '<path class="z z-' + z.key + '" data-zone="' + z.key + '" d="' + z.d + '"/>').join('') + '</g>' +
+      '<g class="map-zones">' + MAP.zones.map(z => '<path class="z z-' + z.key.toLowerCase() + '" data-zone="' + z.key + '" d="' + z.d + '"/>').join('') + '</g>' +
       '<g class="map-states">' + MAP.states.map(s => '<path class="st" data-code="' + s.code + '" data-region="' + regionOf[s.code] + '" d="' + s.d + '"><title>' +
         (stateByCode[s.code] ? stateByCode[s.code][1] : s.code) + '</title></path>').join('') + '</g>' +
       '<path class="map-borders" d="' + MAP.borders + '"/><path class="map-zone-lines" d="' + MAP.zoneLines + '"/><path class="map-nation" d="' + MAP.nation + '"/>' +
-      '<g class="map-labels">' + labels + '</g></svg></div>' +
-      '<p class="muted map-note">* — ikki mintaqaga bo‘lingan shtat. Qalin chiziq — soat mintaqasi chegarasi (okruglar bo‘yicha, taxminiy). Kichik shtatlar yozuvi o‘ng tomonda.</p>' +
+      '<g class="map-labels"></g><g class="map-pins"></g></svg></div>' +
+      '<p class="muted map-note">* — ikki mintaqaga bo‘lingan shtat. Qalin chiziq — soat mintaqasi chegarasi (okruglar bo‘yicha, taxminiy). Kattalashtirgach, xaritani sichqoncha yoki barmoq bilan suring. ' +
+      'Shaharlar: GeoNames (CC BY 4.0), aholisi 25 000+.</p>' +
       '<div class="map-legend"></div>' +
-      '<div class="map-trip"><label>Pickup shtati<select data-trip="pu"><option value="">— tanlang —</option>' + options + '</select></label>' +
-      '<span class="map-arrow" aria-hidden="true">→</span>' +
-      '<label>Delivery shtati<select data-trip="del"><option value="">— tanlang —</option>' + options + '</select></label></div>' +
+      '<div class="map-slots"><span class="slot-chip slot-pu"></span><span class="map-arrow" aria-hidden="true">→</span><span class="slot-chip slot-del"></span></div>' +
       '<div class="map-slot" role="group" aria-label="Xaritani bosganda"><span>Xaritani bosganda:</span>' +
       '<button class="chip" type="button" data-slot="view" aria-pressed="true">Faqat ko‘rish</button>' +
       '<button class="chip" type="button" data-slot="pu" aria-pressed="false">Pickup tanlash</button>' +
       '<button class="chip" type="button" data-slot="del" aria-pressed="false">Delivery tanlash</button></div>' +
-      '<div class="trip-out"></div><div class="map-info"></div>';
+      '<div class="trip-out"></div><div class="map-info"></div>' +
+      '<details class="all-states"><summary>Hozir AQShda: barcha shtatlar vaqti</summary><div class="all-grid"></div></details>';
 
-    const svg = el.querySelector('svg'), pu = el.querySelector('[data-trip="pu"]'), del = el.querySelector('[data-trip="del"]');
-    let mode = 'zones', slot = 'view', selected = '';
+    const svg = el.querySelector('svg'), q = sel => el.querySelector(sel);
+    const labelSel = q('[data-labels]');
+    labelSel.value = labelMode;
     const setSlot = s => { slot = s; $$('[data-slot]', el).forEach(b => b.setAttribute('aria-pressed', b.dataset.slot === s)); };
-    const mark = () => $$('.st', svg).forEach(p => {
-      p.classList.toggle('is-sel', p.dataset.code === selected);
-      p.classList.toggle('is-pu', p.dataset.code === pu.value);
-      p.classList.toggle('is-del', p.dataset.code === del.value);
-    });
-    const renderLegend = () => {
+
+    function renderLabels() {
+      svg.classList.toggle('labels-name', labelMode === 'name');
+      q('.map-labels').innerHTML = labelMode === 'none' ? '' : MAP.states.map(s => {
+        const side = !!s.lx, lx = side ? s.lx : s.x, ly = side ? s.ly : s.y;
+        const text = (labelMode === 'name' && stateByCode[s.code] ? stateByCode[s.code][1] : s.code) + (isSplit(s.code) ? '*' : '');
+        return (side ? '<line class="map-leader" x1="' + s.x + '" y1="' + s.y + '" x2="' + (lx - 4) + '" y2="' + ly + '"/>' : '') +
+          '<text class="map-label' + (isSplit(s.code) ? ' split' : '') + (side ? ' side' : '') + '" x="' + lx + '" y="' + ly + '" data-code="' + s.code + '">' + text + '</text>';
+      }).join('');
+    }
+    function renderPins() {
+      const k = vb.w / W, pins = [];
+      if (selected && selected.kind === 'city' && selected !== pu && selected !== del) pins.push([selected, 'sel', '']);
+      if (pu && pu.kind === 'city') pins.push([pu, 'pu', 'Pickup: ']);
+      if (del && del.kind === 'city') pins.push([del, 'del', 'Delivery: ']);
+      q('.map-pins').innerHTML = pins.map(([p, cls, pre]) => '<g class="pin pin-' + cls + '" transform="translate(' + p.x + ' ' + p.y + ') scale(' + k + ')">' +
+        '<circle r="6"/><text x="9" y="0">' + pre + p.name + '</text></g>').join('');
+    }
+    function mark() {
+      $$('.st', svg).forEach(p => {
+        p.classList.toggle('is-sel', !!selected && selected.kind === 'state' && p.dataset.code === selected.code);
+        p.classList.toggle('is-pu', !!pu && p.dataset.code === pu.st);
+        p.classList.toggle('is-del', !!del && p.dataset.code === del.st);
+      });
+      renderPins();
+    }
+    function applyVB() {
+      svg.setAttribute('viewBox', vb.x + ' ' + vb.y + ' ' + vb.w + ' ' + vb.h);
+      svg.style.setProperty('--k', vb.w / W);
+      svg.classList.toggle('zoomed', vb.w < W - 1);
+      renderPins();
+    }
+    function zoomBy(f, cx, cy) {
+      const w = Math.min(W, Math.max(W / 8, vb.w * f)), h = w * H / W;
+      cx = cx == null ? vb.x + vb.w / 2 : cx; cy = cy == null ? vb.y + vb.h / 2 : cy;
+      vb = { x: Math.min(W - w, Math.max(0, cx - (cx - vb.x) * w / vb.w)), y: Math.min(H - h, Math.max(0, cy - (cy - vb.y) * h / vb.h)), w, h };
+      applyVB();
+    }
+    function focusOn(p) {
+      if (!p) return;
+      const w = W / 3, h = H / 3;
+      vb = { x: Math.min(W - w, Math.max(0, p.x - w / 2)), y: Math.min(H - h, Math.max(0, p.y - h / 2)), w, h };
+      applyVB();
+    }
+    function renderLegend() {
       const now = new Date(), focus = svg.dataset.focus || '';
-      el.querySelector('.map-legend').innerHTML = mode === 'zones'
+      q('.map-legend').innerHTML = mode === 'zones'
         ? MAP_ZONES.map(([k, name, tz]) => '<button class="legend-chip" type="button" data-focus="' + k + '" aria-pressed="' + (focus === k) + '"><i style="background:var(--z-' + k.toLowerCase() + ')"></i>' +
-            name + ' <b data-tz="' + tz + '">' + t24(zoneParts(tz, now)) + '</b> <span data-abbr="' + tz + '">' + zoneAbbr(tz, now) + '</span></button>').join('')
+            name + ' <b data-tz="' + tz + '">' + tFmt(zoneParts(tz, now)) + '</b> <span data-abbr="' + tz + '">' + zoneAbbr(tz, now) + '</span></button>').join('')
         : REGIONS.map(([k, name, list]) => '<span class="legend-chip"><i style="background:var(--r-' + k + ')"></i>' + name + ' <span>' + list.length + ' ta</span></span>').join('');
-    };
-    const renderTrip = () => {
-      const out = el.querySelector('.trip-out');
-      if (!pu.value || !del.value) { out.innerHTML = '<p class="muted">Pickup va delivery shtatlarini tanlang — vaqt farqini va haydovchi soat yutishi yoki yo‘qotishini ko‘rsataman.</p>'; return; }
-      const now = new Date(), a = primaryTz(pu.value), b = primaryTz(del.value);
-      const diff = zoneOffset(b, now) - zoneOffset(a, now), h = Math.abs(diff / 60);
+    }
+    function renderSlots() {
+      const chip = (p, cls, label) => { const c = q('.slot-' + cls); c.innerHTML = '<span>' + label + '</span> ' + (p ? '<b>' + placeName(p) + '</b> <button type="button" class="slot-clear" data-clear="' + cls + '" aria-label="' + label + ' ni tozalash">×</button>' : '<em>tanlanmagan</em>'); };
+      chip(pu, 'pu', 'Pickup'); chip(del, 'del', 'Delivery');
+    }
+    function renderTrip() {
+      const out = q('.trip-out');
+      if (!pu || !del) { out.innerHTML = '<p class="muted">Pickup va delivery’ni xaritadan yoki qidiruvdan tanlang — vaqt farqini va haydovchi soat yutishi yoki yo‘qotishini ko‘rsataman.</p>'; return; }
+      const now = new Date(), diff = zoneOffset(del.tz, now) - zoneOffset(pu.tz, now), h = Math.abs(diff / 60);
       const verdict = diff > 0 ? '➡️ Sharqqa: delivery ' + h + ' soat oldinda — haydovchi ' + h + ' soat "yo‘qotadi". ETA’ni delivery vaqtida hisoblang.'
         : diff < 0 ? '⬅️ G‘arbga: delivery ' + h + ' soat orqada — haydovchi ' + h + ' soat "yutadi".'
         : '✅ Hozir bir xil vaqt: mintaqa farqi yo‘q.';
-      const warn = [pu.value, del.value].filter(isSplit).map(c => '⚠️ ' + c + ' ikki mintaqaga bo‘lingan — hisob asosiy mintaqa bo‘yicha, aniq shahar yoki ZIP-kodni tekshiring.');
-      if ([pu.value, del.value].includes('AZ')) warn.push('⭐ Arizona yozgi vaqtga o‘tmaydi — yozda va qishda farq o‘zgaradi.');
-      const pa = zoneParts(a, now), pb = zoneParts(b, now), home = zoneParts(TASHKENT.tz, now);
-      out.innerHTML = '<p class="trip-verdict">' + verdict + '</p><p class="muted">Hozir: ' + pu.value + ' ' + t24(pa) + ' ' + zoneAbbr(a, now) + ' · ' +
-        del.value + ' ' + t24(pb) + ' ' + zoneAbbr(b, now) + ' · Toshkent ' + t24(home) + '</p>' + warn.map(w => '<p class="muted">' + w + '</p>').join('');
-    };
-    const showState = code => {
-      selected = code;
-      el.querySelector('.map-info').innerHTML = stateByCode[code] ? stateCard(stateByCode[code], new Date()) : '';
-      mark();
-    };
-    svg.addEventListener('click', e => {
-      const t = e.target.closest('[data-code]');
-      if (!t) return;
-      const code = t.dataset.code;
-      if (slot === 'pu') { pu.value = code; setSlot(del.value ? 'view' : 'del'); }
-      else if (slot === 'del') { del.value = code; setSlot('view'); }
-      showState(code); renderTrip();
+      const warn = [pu, del].filter(p => p.kind === 'state' && isSplit(p.code)).map(p => '⚠️ ' + p.name + ' ikki mintaqaga bo‘lingan — hisob asosiy mintaqa bo‘yicha. Aniqroq bo‘lishi uchun shaharni qidiruvdan tanlang.');
+      if ([pu, del].some(p => p.tz === ARIZONA.tz)) warn.push('⭐ Arizona yozgi vaqtga o‘tmaydi — yozda va qishda farq o‘zgaradi.');
+      out.innerHTML = '<p class="trip-verdict">' + verdict + '</p><p class="muted">Hozir: ' + placeName(pu) + ' ' + tFmt(zoneParts(pu.tz, now)) + ' ' + zoneAbbr(pu.tz, now) + ' · ' +
+        placeName(del) + ' ' + tFmt(zoneParts(del.tz, now)) + ' ' + zoneAbbr(del.tz, now) + ' · Toshkent ' + tFmt(zoneParts(TASHKENT.tz, now)) + '</p>' +
+        warn.map(w => '<p class="muted">' + w + '</p>').join('');
+    }
+    function renderAll() {
+      const now = new Date();
+      q('.all-grid').innerHTML = STATES.map(s => {
+        const zones = s[2].split(','), az = s[3] === 'az';
+        return '<div class="all-row' + (zones.length > 1 ? ' split' : '') + '"><b>' + s[0] + '</b><span>' + s[1] + '</span><span class="all-times">' +
+          zones.map(z => { const tz = az ? ARIZONA.tz : ZONE_TZ[z]; return tFmt(zoneParts(tz, now)) + ' <small>' + zoneAbbr(tz, now) + '</small>'; }).join(' / ') + '</span></div>';
+      }).join('');
+    }
+    function choose(p, target) {
+      if (target === 'pu') { pu = p; setSlot(del ? 'view' : 'del'); }
+      else if (target === 'del') { del = p; setSlot('view'); }
+      selected = p;
+      q('.map-info').innerHTML = placeCard(p, new Date());
+      mark(); renderSlots(); renderTrip();
+    }
+    function search() {
+      const raw = q('.tool-search').value.trim(), list = q('.map-results');
+      if (raw.length < 2) { list.hidden = true; list.innerHTML = ''; return; }
+      const parts = raw.split(','), name = fold(parts[0].trim()), stFilter = (parts[1] || '').trim().toUpperCase();
+      const found = [];
+      STATES.forEach(s => { if (!stFilter && (s[0].toLowerCase() === name || fold(s[1]).startsWith(name))) found.push(statePlace(s[0])); });
+      const cityMatch = (c, starts) => (!stFilter || c.st === stFilter) && (starts ? fold(c.name).startsWith(name) : fold(c.name).includes(name));
+      CITIES.filter(c => cityMatch(c, true)).slice(0, 8).forEach(c => found.push(c));
+      if (found.length < 8) CITIES.filter(c => cityMatch(c, false) && !found.includes(c)).slice(0, 8 - found.length).forEach(c => found.push(c));
+      const now = new Date();
+      list._items = found.slice(0, 8);
+      list.innerHTML = list._items.length ? list._items.map((p, i) => '<li><div class="res-main"><b>' + placeName(p) + '</b>' +
+          (p.kind === 'state' && isSplit(p.code) ? ' <span class="badge">2 mintaqa</span>' : '') + '<span class="res-zone">' + placeLine(p, now) + '</span></div>' +
+          '<div class="res-act"><button class="chip" type="button" data-pick="view" data-i="' + i + '">Ko‘rish</button>' +
+          '<button class="chip" type="button" data-pick="pu" data-i="' + i + '">Pickup</button>' +
+          '<button class="chip" type="button" data-pick="del" data-i="' + i + '">Delivery</button></div></li>').join('')
+        : '<li class="muted">Topilmadi. Inglizcha yozing: <i>Dallas</i>, <i>El Paso, TX</i>, <i>Ohio</i>.</li>';
+      list.hidden = false;
+    }
+
+    q('.tool-search').addEventListener('input', search);
+    q('.map-results').addEventListener('click', e => {
+      const b = e.target.closest('[data-pick]');
+      if (!b) return;
+      const p = q('.map-results')._items[+b.dataset.i];
+      choose(p, b.dataset.pick);
+      if (p.kind === 'city') focusOn(p);
+      q('.map-results').hidden = true;
     });
-    [pu, del].forEach(s => s.addEventListener('change', () => { if (s.value) showState(s.value); else mark(); renderTrip(); }));
-    el.querySelector('.map-slot').addEventListener('click', e => { const b = e.target.closest('[data-slot]'); if (b) setSlot(b.dataset.slot); });
-    el.querySelector('.map-modes').addEventListener('click', e => {
+    let drag = null, moved = false;
+    svg.addEventListener('pointerdown', e => {
+      if (!svg.classList.contains('zoomed')) return;
+      drag = { x: e.clientX, y: e.clientY, vb: Object.assign({}, vb) }; moved = false;
+      svg.setPointerCapture(e.pointerId);
+    });
+    svg.addEventListener('pointermove', e => {
+      if (!drag) return;
+      const sx = vb.w / svg.clientWidth, dx = (e.clientX - drag.x) * sx, dy = (e.clientY - drag.y) * sx;
+      if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) > 4) moved = true;
+      vb.x = Math.min(W - vb.w, Math.max(0, drag.vb.x - dx));
+      vb.y = Math.min(H - vb.h, Math.max(0, drag.vb.y - dy));
+      applyVB();
+    });
+    const endDrag = () => { drag = null; };
+    svg.addEventListener('pointerup', endDrag);
+    svg.addEventListener('pointercancel', endDrag);
+    svg.addEventListener('dblclick', e => {
+      const r = svg.getBoundingClientRect();
+      zoomBy(0.5, vb.x + (e.clientX - r.left) / r.width * vb.w, vb.y + (e.clientY - r.top) / r.height * vb.h);
+    });
+    svg.addEventListener('click', e => {
+      if (moved) { moved = false; return; }
+      const t = e.target.closest('[data-code]');
+      if (t) choose(statePlace(t.dataset.code), slot);
+    });
+    q('.map-zoom').addEventListener('click', e => {
+      const b = e.target.closest('[data-zoom]');
+      if (!b) return;
+      if (b.dataset.zoom === 'reset') { vb = { x: 0, y: 0, w: W, h: H }; applyVB(); } else zoomBy(b.dataset.zoom === 'in' ? 0.6 : 1 / 0.6);
+    });
+    labelSel.addEventListener('change', () => { labelMode = labelSel.value; store.set('mapLabels', labelMode); renderLabels(); });
+    q('.map-slot').addEventListener('click', e => { const b = e.target.closest('[data-slot]'); if (b) setSlot(b.dataset.slot); });
+    q('.map-slots').addEventListener('click', e => {
+      const b = e.target.closest('[data-clear]');
+      if (!b) return;
+      if (b.dataset.clear === 'pu') pu = null; else del = null;
+      mark(); renderSlots(); renderTrip();
+    });
+    q('.map-modes').addEventListener('click', e => {
       const b = e.target.closest('[data-mode]');
       if (!b) return;
       mode = b.dataset.mode;
       svg.classList.toggle('mode-zones', mode === 'zones');
       svg.classList.toggle('mode-regions', mode === 'regions');
       delete svg.dataset.focus;
+      $$('.z', svg).forEach(z => z.classList.remove('focus'));
       $$('[data-mode]', el).forEach(x => x.setAttribute('aria-pressed', x === b));
       renderLegend();
     });
-    el.querySelector('.map-legend').addEventListener('click', e => {
+    q('.map-legend').addEventListener('click', e => {
       const b = e.target.closest('[data-focus]');
       if (!b) return;
       if (svg.dataset.focus === b.dataset.focus) delete svg.dataset.focus; else svg.dataset.focus = b.dataset.focus;
       $$('.z', svg).forEach(z => z.classList.toggle('focus', z.dataset.zone === svg.dataset.focus));
       renderLegend();
     });
-    renderLegend(); renderTrip();
+    q('.all-states').addEventListener('toggle', () => { if (q('.all-states').open) renderAll(); });
+
+    renderLabels(); renderLegend(); renderSlots(); renderTrip(); applyVB();
     addTicker(el, () => {
-      const now = new Date(), legend = el.querySelector('.map-legend');
-      $$('[data-tz]', legend).forEach(b => { b.textContent = t24(zoneParts(b.dataset.tz, now)); });
+      const now = new Date(), legend = q('.map-legend');
+      $$('[data-tz]', legend).forEach(b => { b.textContent = tFmt(zoneParts(b.dataset.tz, now)); });
       $$('[data-abbr]', legend).forEach(x => { x.textContent = zoneAbbr(x.dataset.abbr, now); });
-      if (pu.value && del.value) renderTrip();
+      if (pu && del) renderTrip();
+      if (q('.all-states').open && now.getSeconds() === 0) renderAll();
     });
   }
 
@@ -1184,6 +1381,7 @@ footer .fine{color:var(--ink-3);font-size:13px}
   const TOOLS = { 'us-map': mountMap, 'tz-clock': mountClock, 'tz-convert': mountConverter, 'tz-lookup': mountLookup, 'hos-estimator': mountHos };
   const GUIDES = DATA.guides || [];
   state.guide = store.get('guide', GUIDES[0] ? GUIDES[0].id : '');
+  state.h12 = store.get('h12', false);
   function renderGuideSwitch() {
     $('#guide-switch').innerHTML = GUIDES.map(g => '<button class="seg-btn" type="button" data-guide="' + g.id + '" aria-pressed="' + (g.id === state.guide) + '"><b>' + g.title + '</b><span>interaktiv vositalar bilan</span></button>').join('');
   }

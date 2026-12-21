@@ -4,7 +4,7 @@
 // Ishga tushirish:  cd ilova/map && npm install && npm run build
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { geoCentroid, geoPath } from 'd3-geo';
+import { geoAlbersUsa, geoCentroid, geoPath } from 'd3-geo';
 import { feature, merge, mesh } from 'topojson-client';
 import { presimplify, simplify } from 'topojson-simplify';
 import { find as findTz } from 'geo-tz';
@@ -81,10 +81,32 @@ const states = feature(topo, topo.objects.states).features.filter(f => FIPS[f.id
   return state;
 });
 
-const out = { viewBox: '0 0 975 610', zones, zoneLines, borders, nation, states };
+// 4) Shaharlar (qidiruv va xaritadagi belgi uchun): GeoNames, aholisi 25 000+, mahalla (PPLX) emas.
+// us-atlas'ning albers fayllari aynan shu proyeksiyada: scale 1300, translate [487.5, 305].
+const project = geoAlbersUsa().scale(1300).translate([487.5, 305]);
+const best = new Map();
+for (const c of require('all-the-cities')) {
+  if (c.country !== 'US' || c.population < 25000 || c.featureCode === 'PPLX' || !PRIMARY[c.adminCode]) continue;
+  const key = c.name + '|' + c.adminCode;
+  if (!best.has(key) || best.get(key).population < c.population) best.set(key, c);
+}
+const tzList = [];
+const cities = [...best.values()].sort((a, b) => b.population - a.population).flatMap(c => {
+  const [lon, lat] = c.loc.coordinates;
+  const xy = project([lon, lat]);
+  const tz = findTz(lat, lon)[0];
+  if (!xy || !zoneOfIana(tz)) return [];
+  if (!tzList.includes(tz)) tzList.push(tz);
+  return [[c.name, c.adminCode, Math.round(xy[0] * 10) / 10, Math.round(xy[1] * 10) / 10, tzList.indexOf(tz)]];
+});
+
+// O'ng tomonda kichik shtatlarning to'liq nomlari uchun joy qoldiramiz (975 → 1070)
+const out = { viewBox: '0 0 1070 610', zones, zoneLines, borders, nation, states, tzList, cities };
 writeFileSync(new URL('../us_map.json', import.meta.url), JSON.stringify(out));
 const size = JSON.stringify(out).length;
-console.log(`✓ ilova/us_map.json: ${zones.length} mintaqa, ${states.length} shtat, ${(size / 1024).toFixed(0)} KB`);
+console.log(`✓ ilova/us_map.json: ${zones.length} mintaqa, ${states.length} shtat, ${cities.length} shahar, ${(size / 1024).toFixed(0)} KB`);
+const check = ['El Paso|TX', 'Dallas|TX', 'Pensacola|FL', 'Tallahassee|FL', 'Knoxville|TN', 'Nashville|TN', 'Boise|ID', "Coeur d'Alene|ID", 'Evansville|IN', 'Gary|IN', 'Rapid City|SD', 'Phoenix|AZ'];
+console.log('  Tekshiruv:', check.map(k => { const c = cities.find(x => x[0] + '|' + x[1] === k); return c ? k.split('|')[0] + '=' + tzList[c[4]].split('/').pop() : k + '=YO‘Q'; }).join(', '));
 console.log(`  geo-tz aniqlay olmagan okruglar (shtat bo'yicha olindi): ${unknown.length}`);
 const splitCounts = {};
 for (const [id, z] of zoneById) { const s = FIPS[id.slice(0, 2)]; if (z !== PRIMARY[s]) splitCounts[s] = (splitCounts[s] || 0) + 1; }

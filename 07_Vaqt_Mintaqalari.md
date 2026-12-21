@@ -96,6 +96,8 @@
 | **Northeast / Mid-Atlantic** | PA, NY, NJ, DE, MD, DC, CT, RI, MA, VT, NH, ME |
 
 > 🗺️ Ilovadagi xarita okruglar (county) darajasida bo‘yalgan: har bir okrug markazi qaysi mintaqaga tushishiga qarab. Shuning uchun ikkiga bo‘lingan shtatlarning chegarasi ham ko‘rinadi. Chegarada joylashgan ayrim okruglarning bir qismi boshqa mintaqada bo‘lishi mumkin — aniq manzilni har doim tekshiring.
+>
+> 🔎 Xaritadagi qidiruvda ~1 900 ta AQSh shahri bor (aholisi 25 000+, GeoNames). Shahar uning koordinatasi bo‘yicha aniq mintaqani ko‘rsatadi — masalan, *El Paso, TX* → Mountain, *Pensacola, FL* → Central. Pickup va delivery’ni shahar bo‘yicha tanlasangiz, vaqt farqi aniq hisoblanadi.
 
 ## 3. Muhim istisnolar
 
