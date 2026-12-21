@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trucking English Desk</title>
+<meta name="description" content="AQSh logistikasi uchun ingliz tili: dispatcher, updater, recruiter va Amazon Relay iboralari, ovozli dialoglar va lug‘at.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@500;600&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --ground:#F1F4F0; --surface:#FFFFFF; --ink:#16201A; --ink-2:#46524B; --ink-3:#6C7871; --line:#D2D9D2;
+  --sign:#0B6B44; --panel:#0B6B44; --panel-ink:#FFFFFF; --panel-rule:rgba(255,255,255,.92);
+  --amber:#D49600;
+  --font:"Overpass", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono:"Overpass Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme:dark;
+    --ground:#0F1311; --surface:#161D19; --ink:#E4EBE6; --ink-2:#A7B3AC; --ink-3:#78847D; --line:#2A342E;
+    --sign:#36A870; --panel:#0D5C3B; --panel-rule:rgba(255,255,255,.85); --amber:#F0C040;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding-inline:16px;padding-block:calc(20px + env(safe-area-inset-top,0px)) calc(56px + env(safe-area-inset-bottom,0px))}
+h1,h2{margin:0;line-height:1.15;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.sign{background:var(--panel);color:var(--panel-ink);border-radius:16px;padding:5px}
+.sign-inner{border:2px solid var(--panel-rule);border-radius:12px;padding:18px 20px 20px}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+.sign h1{font-size:clamp(32px,7.5vw,50px);font-weight:800;letter-spacing:-.01em;margin-top:4px}
+.sign p{margin-top:6px;opacity:.92;max-width:56ch}
+.routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:22px}
+.route{display:flex;flex-direction:column;gap:10px;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-decoration:none;transition:border-color .15s ease, transform .15s ease}
+.route:hover{border-color:var(--sign);transform:translateY(-2px)}
+.route-top{display:flex;align-items:center;gap:12px}
+.shield{width:42px;height:46px;flex:none}
+.route h2{font-size:22px;font-weight:800}
+.route .roles{font-family:var(--mono);font-size:12px;color:var(--ink-3);letter-spacing:.04em}
+.route .desc{color:var(--ink-2)}
+.stats{display:flex;flex-wrap:wrap;gap:6px 14px;font-family:var(--mono);font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.stats b{color:var(--ink);font-weight:600}
+.go{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--sign)}
+.notes{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;color:var(--ink-2);font-size:15px}
+.notes h3{margin:0 0 4px;font-size:15px;color:var(--ink)}
+footer{margin-top:28px;font-size:13px;color:var(--ink-3)}
+@media (prefers-reduced-motion: reduce){.route{transition:none}.route:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="sign">
+    <div class="sign-inner">
+      <div class="kicker">US Trucking · Ingliz tili · B1</div>
+      <h1>Trucking English Desk</h1>
+      <p>AQSh logistikasida telefonda ishlash uchun inglizcha iboralar, ovozli dialoglar va lug‘at — o‘zbekcha tarjimasi bilan.</p>
+    </div>
+  </header>
+
+  <main class="routes">
+    <a class="route" href="check-call.html">
+      <div class="route-top">
+        <svg class="shield" viewBox="0 0 40 44" aria-hidden="true"><path d="M2 3C10 .6 30 .6 38 3c2.5 14 1 25-6 32-4.5 4.5-9 6.5-12 8-3-1.5-7.5-3.5-12-8C1 28-.5 17 2 3z" fill="#fff" stroke="rgba(0,0,0,.28)" stroke-width=".8"/><path d="M4.6 5.2c7.4-2 23.4-2 30.8 0 .3 2.4.5 4.6.6 6.8H4c.1-2.2.3-4.4.6-6.8z" fill="#C8102E"/><path d="M4 13.5h32c-.1 8.5-2 15-6.2 19.5-3.8 4-7 5.8-9.8 7.2-2.8-1.4-6-3.2-9.8-7.2C6 28.5 4.1 22 4 13.5z" fill="#1F4E9C"/><text x="20" y="31.5" text-anchor="middle" font-family="Overpass, system-ui, sans-serif" font-weight="800" font-size="16" fill="#fff">1</text></svg>
+        <div>
+          <div class="roles">Updater · Dispatcher · Recruiter</div>
+          <h2>Check Call English</h2>
+        </div>
+      </div>
+      <p class="desc">Broker bilan narx savdolashish, check call, detention, lumper, TONU va haydovchilarni ishga olish.</p>
+      <div class="stats"><span><b>330</b> ibora</span><span><b>12</b> dialog</span><span><b>100</b> atama</span></div>
+      <span class="go">Ochish →</span>
+    </a>
+
+    <a class="route" href="Amazon_Relay/relay-ready.html">
+      <div class="route-top">
+        <svg class="shield" viewBox="0 0 40 44" aria-hidden="true"><path d="M2 3C10 .6 30 .6 38 3c2.5 14 1 25-6 32-4.5 4.5-9 6.5-12 8-3-1.5-7.5-3.5-12-8C1 28-.5 17 2 3z" fill="#fff" stroke="rgba(0,0,0,.28)" stroke-width=".8"/><path d="M4.6 5.2c7.4-2 23.4-2 30.8 0 .3 2.4.5 4.6.6 6.8H4c.1-2.2.3-4.4.6-6.8z" fill="#C8102E"/><path d="M4 13.5h32c-.1 8.5-2 15-6.2 19.5-3.8 4-7 5.8-9.8 7.2-2.8-1.4-6-3.2-9.8-7.2C6 28.5 4.1 22 4 13.5z" fill="#1F4E9C"/><text x="20" y="31.5" text-anchor="middle" font-family="Overpass, system-ui, sans-serif" font-weight="800" font-size="16" fill="#fff">2</text></svg>
+        <div>
+          <div class="roles">Relay Dispatch · Gate &amp; Yard · Support · ROC</div>
+          <h2>Relay Ready English</h2>
+        </div>
+      </div>
+      <p class="desc">Amazon Relay: load board, darvoza va yard, Relay Support, ROC bilan kechikish, bekor qilish, rad etilish va yo‘ldagi holatlar.</p>
+      <div class="stats"><span><b>320</b> ibora</span><span><b>18</b> dialog</span><span><b>92</b> atama</span></div>
+      <span class="go">Ochish →</span>
+    </a>
+  </main>
+
+  <section class="notes" aria-label="Maslahatlar">
+    <div>
+      <h3>Telefonda ilova kabi</h3>
+      <p>Brauzer menyusidan "Bosh ekranga qo‘shish" (Add to Home Screen) ni tanlang — kurs ilova kabi ochiladi.</p>
+    </div>
+    <div>
+      <h3>Qanday mashq qilish kerak</h3>
+      <p>Iborani bosib tinglang, keyin "Inglizchani yashir" bilan o‘zingizni tekshiring. Dialoglarda "Mashq rejimi" sizning gaplaringizda to‘xtaydi.</p>
+    </div>
+    <div>
+      <h3>Yutuqlaringiz</h3>
+      <p>✓ belgilari shu qurilma brauzerida saqlanadi. Boshqa telefonda yoki kompyuterda alohida hisoblanadi.</p>
+    </div>
+  </section>
+
+  <footer>
+    Ovozlar: Microsoft Edge neural TTS. Narxlar, summalar va kodlar — misol uchun. Manba kod: <a href="https://github.com/nodxas014-ux/Gross">github.com/nodxas014-ux/Gross</a>
+  </footer>
+</div>
+</body>
+</html>

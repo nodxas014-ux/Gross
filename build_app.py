@@ -171,7 +171,17 @@ def main() -> None:
     for key, value in (("__APP_TITLE__", meta["title"]), ("__APP_KICKER__", meta["kicker"]),
                        ("__APP_SUB__", meta["subtitle"])):
         page = page.replace(key, html.escape(value))
-    OUTPUT.write_text(page.replace("__APP_DATA__", payload), encoding="utf-8")
+    page = page.replace("__APP_DATA__", payload)
+    OUTPUT.write_text(page, encoding="utf-8")  # Claude artifact uchun (skelet artifact tomonidan qo'shiladi)
+
+    # Oddiy veb-server (Vercel) va oflayn foydalanish uchun to'liq HTML hujjat
+    web_file = CONFIG.get("web_file")
+    if web_file:
+        head, wrap, body = page.partition('<div class="wrap">')
+        document = (f'<!doctype html>\n<html lang="uz">\n<head>\n{head.strip()}\n</head>\n'
+                    f'<body>\n{wrap}{body.rstrip()}\n</body>\n</html>\n')
+        (PROJECT / web_file).write_text(document, encoding="utf-8")
+        print(f"✓ {(PROJECT / web_file).relative_to(BASE).as_posix()} (veb sayt uchun)")
 
     phrases = sum(s["count"] for s in phrase_sets)
     terms = sum(len(s["items"]) for s in glossary)
