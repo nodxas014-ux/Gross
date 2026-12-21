@@ -74,7 +74,7 @@ code{font-family:var(--mono);font-size:.9em}
 .i-pause{display:none}
 
 /* Phrase sets */
-.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.seg{display:grid;grid-template-columns:repeat(var(--cols,3),1fr);gap:6px;margin-top:6px}
 .seg-btn{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 8px;text-align:left;display:flex;flex-direction:column;gap:2px}
 .seg-btn b{font-size:15px}
 .seg-btn span{font-family:var(--mono);font-size:12px;color:var(--ink-3)}
@@ -178,6 +178,7 @@ footer .fine{color:var(--ink-3);font-size:13px}
   .en{font-size:16px}
   .line{max-width:94%}
   .seg-btn{padding:8px 6px}
+  .seg{grid-template-columns:repeat(var(--cols-sm,3),1fr)}
 }
 @media (prefers-reduced-motion: reduce){ .meter span{transition:none} }
 </style>
@@ -411,7 +412,10 @@ footer .fine{color:var(--ink-3);font-size:13px}
   let phraseItems = [];
   const currentSet = () => DATA.phraseSets.find(s => s.id === state.set) || DATA.phraseSets[0];
   function renderSetSwitch() {
-    $('#set-switch').innerHTML = DATA.phraseSets.map(s =>
+    const n = DATA.phraseSets.length, sw = $('#set-switch');
+    sw.style.setProperty('--cols', n);
+    sw.style.setProperty('--cols-sm', n > 3 ? 2 : n);
+    sw.innerHTML = DATA.phraseSets.map(s =>
       '<button class="seg-btn" type="button" data-set="' + s.id + '" aria-pressed="' + (s.id === state.set) + '"><b>' + s.title + '</b><span></span></button>').join('');
   }
   function renderPhrases() {

@@ -400,3 +400,4 @@
 ---
 
 ➡️ **Davomi:** qiyin vaziyatlar — buzuq treyler, Amazon bekor qilgan yuk, to‘lov bahsi, xavfsizlik ogohlantirishi va noto‘g‘ri late belgisi — `06_Amazon_Qiyin_Vaziyatlar.md` (Dialog 6–10).
+➡️ **ROC bilan suhbatlar:** kechikish, GPS va marshrut, bekor qilish, rad etilish, buzilish va recovery, avariya, ogohlantirish, HOS — `08_ROC_Dialoglari.md` (Dialog 11–18).

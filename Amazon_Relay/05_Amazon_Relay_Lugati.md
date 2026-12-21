@@ -1,6 +1,6 @@
 # 📚 Amazon Relay lug‘ati: atamalar va qisqartmalar
 
-> **Daraja:** B1 · **Jami:** 80 ta atama, 7 ta bo‘limda
+> **Daraja:** B1 · **Jami:** 92 ta atama, 8 ta bo‘limda
 > Har bir atama: inglizcha to‘liq nomi → o‘zbekcha ma’nosi → hayotiy misol (tarjimasi bilan).
 > Umumiy logistika atamalari (BOL, HOS, ELD, deadhead va boshqalar) asosiy loyihadagi `05_Logistika_Slang_Va_Qisqartmalar_Lugati.md` da.
 
@@ -122,6 +122,23 @@
 | 78 | **Cancellation payment** | — | Amazon yukni kech bekor qilganda carrier’ga to‘lov (shartnomaga ko‘ra) | *We asked for a cancellation payment.*<br>Bekor qilish to‘lovini so‘radik. |
 | 79 | **Pickup window** | — | Yuklash uchun ruxsat etilgan vaqt oralig‘i | *The pickup window is 2 to 4 AM.*<br>Pickup oralig‘i tungi 2 dan 4 gacha. |
 | 80 | **Peak season** | — | Yuk eng ko‘p bo‘ladigan davr (Prime Day, noyabr–dekabr bayramlari) | *Peak season starts after Thanksgiving.*<br>Peak season Shukrona kunidan keyin boshlanadi. |
+
+## H. ROC va yo‘ldagi holatlar
+
+| # | Atama | To‘liq inglizcha nomi | O‘zbekcha ma’nosi | Hayotiy misol |
+|---|---|---|---|---|
+| 81 | **ROC** | Relay Operations Center | Amazon’ning 24/7 transport nazorat markazi — yo‘ldagi yuklarni kuzatadi va muammoda qo‘ng‘iroq qiladi | *ROC called about a late truck.*<br>ROC kechikayotgan mashina haqida qo‘ng‘iroq qildi. |
+| 82 | **Delay report / Delay reason** | — | Ilovada kechikishni sababi bilan qayd etish (traffic, weather, breakdown...) | *Report the delay with the reason in the app.*<br>Kechikishni sababi bilan ilovada qayd eting. |
+| 83 | **Carrier-controllable / Amazon-controllable** | — | Kechikish yoki muammo kimning nazoratida: carrier (buzilish, kech chiqish) yoki Amazon (treyler tayyor emas, darvoza ishlamayapti) | *The trailer wasn't ready, so it's Amazon-controllable.*<br>Treyler tayyor emasdi, demak bu Amazon tomonidagi sabab. |
+| 84 | **NCNS** | No Call, No Show | Yukka bormaslik va hech kimga xabar bermaslik — eng og‘ir xato | *A no-call, no-show is worse than a late cancellation.*<br>NCNS kech bekor qilishdan ham yomonroq. |
+| 85 | **Redirection** | — | Yukni boshqa binoga yo‘naltirish (case orqali tasdiqlanadi) | *ROC confirmed the redirection to SAT4.*<br>ROC SAT4 ga yo‘naltirishni tasdiqladi. |
+| 86 | **Recovery** | Load recovery | Buzilgan mashinadagi treylerni boshqa mashina olib ketishi | *Amazon sent a truck to recover the trailer.*<br>Amazon treylerni olib ketish uchun mashina yubordi. |
+| 87 | **Driver swap** | — | Yukda haydovchini (va mashinani) almashtirish | *We did a driver swap instead of cancelling.*<br>Bekor qilish o‘rniga haydovchini almashtirdik. |
+| 88 | **Off route** | — | Rejadagi marshrutdan chiqish | *He went off route because of a road closure.*<br>U yo‘l yopilgani uchun marshrutdan chiqdi. |
+| 89 | **GPS loss** | — | Ilovadagi joylashuv signalining yo‘qolishi (app usage’ga ta’sir qiladi) | *GPS loss can hurt our app usage score.*<br>GPS yo‘qolishi app usage ballimizga zarar qilishi mumkin. |
+| 90 | **Turned away / Rejected at the site** | — | Bino haydovchini yoki treylerni qabul qilmasligi | *The driver was turned away at the gate.*<br>Haydovchini darvozadan qaytarishdi. |
+| 91 | **Hold the driver** | — | Haydovchini joyida ushlab turish (ko‘rsatma kutish) | *Please hold the driver until we confirm.*<br>Tasdiqlaguncha haydovchini ushlab turing. |
+| 92 | **Heads-up** | — | Oldindan ogohlantirish | *Thanks for the heads-up.*<br>Oldindan aytganingiz uchun rahmat. |
 
 ---
 

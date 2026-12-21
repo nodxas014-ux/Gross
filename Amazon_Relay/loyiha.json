@@ -2,11 +2,13 @@
   "phrase_jobs": [
     ["01_Relay_Dispatch_Iboralar.md", "01_dispatch_audio.mp3", "dispatch", "Relay Dispatch"],
     ["02_Gate_va_Yard_Iboralar.md", "02_gate_yard_audio.mp3", "yard", "Gate & Yard"],
-    ["03_Relay_Support_Iboralar.md", "03_support_audio.mp3", "support", "Relay Support"]
+    ["03_Relay_Support_Iboralar.md", "03_support_audio.mp3", "support", "Relay Support"],
+    ["07_ROC_Iboralar.md", "04_roc_audio.mp3", "roc", "ROC"]
   ],
   "dialog_files": [
     ["04_Amazon_Jonli_Suhbatlar.md", "base"],
-    ["06_Amazon_Qiyin_Vaziyatlar.md", "hard"]
+    ["06_Amazon_Qiyin_Vaziyatlar.md", "hard"],
+    ["08_ROC_Dialoglari.md", "roc"]
   ],
   "dialog_voices": {
     "1": {"Dispatcher": "en-US-AndrewNeural", "Driver": "en-US-ChristopherNeural"},
@@ -18,19 +20,28 @@
     "7": {"Dispatcher": "en-US-AndrewNeural", "Support": "en-US-BrianNeural"},
     "8": {"Dispatcher": "en-US-AndrewNeural", "Support": "en-US-AvaNeural"},
     "9": {"Driver": "en-US-AndrewNeural", "Safety": "en-US-ChristopherNeural"},
-    "10": {"Dispatcher": "en-US-AndrewNeural", "Support": "en-US-EmmaNeural"}
+    "10": {"Dispatcher": "en-US-AndrewNeural", "Support": "en-US-EmmaNeural"},
+    "11": {"Dispatcher": "en-US-AndrewNeural", "ROC": "en-US-AriaNeural", "Driver": "en-US-ChristopherNeural"},
+    "12": {"Dispatcher": "en-US-AndrewNeural", "ROC": "en-US-GuyNeural", "Driver": "en-US-ChristopherNeural"},
+    "13": {"Dispatcher": "en-US-AndrewNeural", "ROC": "en-US-JennyNeural"},
+    "14": {"Dispatcher": "en-US-AndrewNeural", "Driver": "en-US-ChristopherNeural", "ROC": "en-US-BrianNeural"},
+    "15": {"Dispatcher": "en-US-AndrewNeural", "ROC": "en-US-EmmaNeural"},
+    "16": {"Dispatcher": "en-US-AndrewNeural", "Driver": "en-US-ChristopherNeural", "ROC": "en-US-AvaNeural"},
+    "17": {"Dispatcher": "en-US-AndrewNeural", "ROC": "en-US-GuyNeural"},
+    "18": {"Dispatcher": "en-US-AndrewNeural", "ROC": "en-US-AriaNeural"}
   },
-  "spell_out": ["QR", "SCAC", "SRTK", "DVIR", "FC", "SC", "DS", "IXD"],
+  "spell_out": ["QR", "SCAC", "SRTK", "DVIR", "FC", "SC", "DS", "IXD", "ROC"],
   "glossary_file": "05_Amazon_Relay_Lugati.md",
   "app": {
     "title": "Relay Ready English",
     "kicker": "Amazon Relay · Ingliz tili · B1",
-    "subtitle": "Relay Dispatch · Gate & Yard · Relay Support — iboralar, dialoglar va lug‘at",
+    "subtitle": "Relay Dispatch · Gate & Yard · Relay Support · ROC — iboralar, dialoglar va lug‘at",
     "store_key": "amz",
     "groups": {
       "base": ["Asosiy suhbatlar", "Amazon Relay’da ish boshlash uchun 5 ta real suhbat. Sizning rolingiz har dialogda «Siz» deb belgilangan."],
-      "hard": ["Qiyin vaziyatlar", "Buzuq treyler, bekor qilingan yuk, to‘lov bahsi, xavfsizlik ogohlantirishi va noto‘g‘ri late belgisi."]
+      "hard": ["Qiyin vaziyatlar", "Buzuq treyler, bekor qilingan yuk, to‘lov bahsi, xavfsizlik ogohlantirishi va noto‘g‘ri late belgisi."],
+      "roc": ["ROC bilan suhbatlar", "Relay Operations Center yo‘ldagi yukni kuzatadi: kechikish, GPS, marshrutdan chiqish, bekor qilish, rad etilish, buzilish, avariya va ogohlantirishlar."]
     },
-    "rescue_title": "Relay Support bilan qiyin qo‘ng‘iroqlar uchun iboralar"
+    "rescue_title": "Relay Support va ROC bilan qiyin qo‘ng‘iroqlar uchun iboralar"
   }
 }
