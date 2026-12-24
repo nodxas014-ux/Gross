@@ -211,12 +211,17 @@ def main() -> None:
                        ("__APP_SUB__", meta["subtitle"])):
         page = page.replace(key, html.escape(value))
     page = page.replace("__APP_DATA__", payload)
+    template = page
+    page = template.replace("__APP_HOME__", "")  # artifactda bosh sahifa yo'q
     OUTPUT.write_text(page, encoding="utf-8")  # Claude artifact uchun (skelet artifact tomonidan qo'shiladi)
 
     # Oddiy veb-server (Vercel) va oflayn foydalanish uchun to'liq HTML hujjat
     web_file = CONFIG.get("web_file")
     if web_file:
-        head, wrap, body = page.partition('<div class="wrap">')
+        home = (f'    <a class="home" href="{CONFIG["home"]}" aria-label="Bosh sahifa" title="Bosh sahifa">'
+                '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 11.5 12 4.5l8 7M6.5 10v9.5h11V10" '
+                'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>\n')
+        head, wrap, body = template.replace("__APP_HOME__", home).partition('<div class="wrap">')
         document = (f'<!doctype html>\n<html lang="uz">\n<head>\n{head.strip()}\n</head>\n'
                     f'<body>\n{wrap}{body.rstrip()}\n</body>\n</html>\n')
         (PROJECT / web_file).write_text(document, encoding="utf-8")

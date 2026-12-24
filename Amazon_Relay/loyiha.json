@@ -55,6 +55,7 @@
   "spell_out": ["QR", "SCAC", "SRTK", "DVIR", "FC", "SC", "DS", "IXD", "ROC"],
   "glossary_file": "05_Amazon_Relay_Lugati.md",
   "web_file": "relay-ready.html",
+  "home": "../index.html",
   "app": {
     "title": "Relay Ready English",
     "kicker": "Amazon Relay · Ingliz tili · B1",
