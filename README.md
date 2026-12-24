@@ -16,6 +16,7 @@ Dispatcher, updater va recruiter’lar uchun inglizcha–o‘zbekcha o‘quv mat
 | `04_Ish_Boshlash_Uchun_Jonli_Suhbatlar.md` | Asosiy dialoglar | Dialog 1–7 |
 | `05_Logistika_Slang_Va_Qisqartmalar_Lugati.md` | Lug‘at | 100 atama |
 | `06_Qiyin_Vaziyatlar_Dialoglari.md` | Broker bosim o‘tkazganda | Dialog 8–12 |
+| `09_Broker_Va_Driver_Kundalik_Dialoglar.md` | Narxni yopish, haydovchini ko‘ndirish | Dialog 24–25 |
 
 ### Kurs 2 — Relay Ready English (`Amazon_Relay/`)
 
@@ -29,6 +30,7 @@ Dispatcher, updater va recruiter’lar uchun inglizcha–o‘zbekcha o‘quv mat
 | `06_Amazon_Qiyin_Vaziyatlar.md` | Qiyin vaziyatlar | Dialog 6–10 |
 | `07_ROC_Iboralar.md` | ROC (Relay Operations Center) | 72 ibora |
 | `08_ROC_Dialoglari.md` | ROC bilan suhbatlar | Dialog 11–18 |
+| `09_ROC_Kundalik_Dialoglar.md` | ROC’ga kundalik qo‘ng‘iroqlar | Dialog 24–32 |
 
 ### Ikkala kurs uchun umumiy modullar
 

@@ -10,6 +10,7 @@ Natija (loyiha papkasidagi audio_mashqlar/ ichida):
 Ishga tushirish:
   python generate_audio.py                  # asosiy loyiha (shu papka)
   python generate_audio.py Amazon_Relay     # boshqa loyiha papkasi
+  python generate_audio.py Amazon_Relay --dialog 24 25   # faqat shu dialoglar, qolgan MP3 lar o'zgarmaydi
 .md fayllarni o'zgartirsangiz, skriptni qayta ishga tushiring — faqat o'zgargan gaplar
 qayta yuklanadi (qolganlari .audio_cache/ papkasidan olinadi).
 ffmpeg kerak emas: MP3 segmentlar to'g'ridan-to'g'ri ulanadi, pauzalar jim MP3 freymlardan yasaladi.
@@ -40,7 +41,12 @@ edge_tts = ensure_package("edge_tts", "edge-tts")
 miniaudio = ensure_package("miniaudio", "miniaudio")
 
 BASE = Path(__file__).resolve().parent
-PROJECT = (BASE / sys.argv[1]).resolve() if len(sys.argv) > 1 else BASE
+ARGS = sys.argv[1:]
+ONLY_DIALOGS = set()  # bo'sh — hammasi
+if "--dialog" in ARGS:
+    ONLY_DIALOGS = {int(n) for n in ARGS[ARGS.index("--dialog") + 1:]}
+    ARGS = ARGS[:ARGS.index("--dialog")]
+PROJECT = (BASE / ARGS[0]).resolve() if ARGS else BASE
 CONFIG = json.loads((PROJECT / "loyiha.json").read_text(encoding="utf-8"))
 OUT_DIR = PROJECT / "audio_mashqlar"
 CACHE_DIR = BASE / ".audio_cache"     # barcha loyihalar uchun umumiy
@@ -285,7 +291,7 @@ async def main() -> None:
     CACHE_DIR.mkdir(exist_ok=True)
 
     jobs: list[tuple[str, list]] = []
-    for md_name, out_name in PHRASE_JOBS:
+    for md_name, out_name in [] if ONLY_DIALOGS else PHRASE_JOBS:
         phrases = parse_phrases(PROJECT / md_name)
         items: list = []
         for phrase in phrases:
@@ -296,7 +302,7 @@ async def main() -> None:
     dialogs: dict[int, list] = {}
     for md_name in DIALOG_FILES:
         dialogs.update(parse_dialogs(PROJECT / md_name))
-    for num in sorted(DIALOG_VOICES):
+    for num in sorted(ONLY_DIALOGS or DIALOG_VOICES):
         lines = dialogs.get(num, [])
         items = []
         for entry in lines:
@@ -327,7 +333,7 @@ async def main() -> None:
     audio = dict(await asyncio.gather(*(run(it) for it in unique)))
 
     print("\nYaratilgan fayllar:")
-    timings = {}
+    timings = json.loads(TIMINGS_FILE.read_text(encoding="utf-8")) if ONLY_DIALOGS else {}
     for out_name, items in jobs:
         seconds, timings[out_name] = assemble(OUT_DIR / out_name, items, audio)
         size_kb = (OUT_DIR / out_name).stat().st_size / 1024
