@@ -72,12 +72,12 @@
 > Rahmat. Ertaga Janubiy Kaliforniyada ham mashinam bor, meni yodda tuting.
 
 ### 🛡️ Qo‘llangan strategiya
-- **Yuqoridan boshladi, keyin so'radi:** *How close can you get?* — raqamni broker aytdi.
+- **Yuqoridan boshladi, keyin so‘radi:** *How close can you get?* — raqamni broker aytdi.
 - **Dalil bilan savdo:** masofa, boshqa taklif, qulay vaqt.
-- **Oxirgi farqni kichraytirib ko'rsatdi:** *We’re only $200 apart.*
-- **Narxni ovoz chiqarib takrorladi va rate con'ni tekshirdi.**
+- **Oxirgi farqni kichraytirib ko‘rsatdi:** *We're only $200 apart.*
+- **Narxni ovoz chiqarib takrorladi va rate con’ni tekshirdi.**
 
-> ⚠️ **Ko'p uchraydigan xatolar:** *Can you send it for 7K?* emas — *Can you do 7K?* *Let’s shake it* emas — *Let’s book it*. Boshqa taklif haqida faqat u haqiqatan bor bo‘lsa gapiring.
+> ⚠️ **Ko‘p uchraydigan xatolar:** *Can you send it for 7K?* emas — *Can you do 7K?* *Let's shake it* emas — *Let's book it*. Boshqa taklif haqida faqat u haqiqatan bor bo‘lsa gapiring.
 
 ### 🔑 Eslab qoling
 - *What's the best you can do on the rate?*
@@ -151,12 +151,12 @@
 > Arzimaydi. 15 daqiqada qayta qo‘ng‘iroq qilaman.
 
 ### 🛡️ Qo‘llangan strategiya
-- **RPM'ni to'g'ri hisobladi:** $725 ÷ 290 mil = $2.50. Haydovchi buni baribir o'zi hisoblab chiqadi.
+- **RPM’ni to‘g‘ri hisobladi:** $725 ÷ 290 mil = $2.50. Haydovchi buni baribir o‘zi hisoblab chiqadi.
 - **Shu yuk va keyingi yuk narxini aralashtirmadi:** hozir $2.50, keyin taxminan $3.
-- **Va'da bermadi, dalil ko'rsatdi.**
-- **Bosim qilmadi:** haydovchining eng past narxini so'radi va reja aytdi.
+- **Va’da bermadi, dalil ko‘rsatdi.**
+- **Bosim qilmadi:** haydovchining eng past narxini so‘radi va reja aytdi.
 
-> ⚠️ **Bunday demang:** *You’re not understanding me.* — *Let me explain why I’m offering it.* *I promise you* — bozor haqida va’da bermang.
+> ⚠️ **Bunday demang:** *You're not understanding me.* — *Let me explain why I'm offering it.* *I promise you* — bozor haqida va’da bermang.
 
 ### 🔑 Eslab qoling
 - *It pays $725, so that's $2.50 a mile.*

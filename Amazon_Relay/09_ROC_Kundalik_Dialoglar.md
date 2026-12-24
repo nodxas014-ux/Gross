@@ -68,11 +68,11 @@ Bu yerda **siz ROC’ga qo‘ng‘iroq qilasiz**: konteyner yo‘q, VRID topilma
 > Ajoyib. Hech narsa o‘zgarmasa, 15:30 da qayta qo‘ng‘iroq qilaman. Yaxshi kun tilayman.
 
 ### 🛡️ Qo‘llangan strategiya
-- **"Okay" deb qo'yib qo'ymadi:** keyingi qadamni darhol so'radi.
-- **Izoh qoldirtirdi:** haydovchi vaqtida kelgan, konteyner yo'q — ayb carrierda emas.
-- **Izohni qayta o'qitib tekshirdi.**
+- **"Okay" deb qo‘yib qo‘ymadi:** keyingi qadamni darhol so‘radi.
+- **Izoh qoldirtirdi:** haydovchi vaqtida kelgan, konteyner yo‘q — ayb carrierda emas.
+- **Izohni qayta o‘qitib tekshirdi.**
 
-> ⚠️ **Ko'p uchraydigan xato:** ROC "kuting" desa, izohsiz go'shakni qo'yish. Keyin kutish sababini isbotlash qiyin bo'ladi.
+> ⚠️ **Ko‘p uchraydigan xato:** ROC "kuting" desa, izohsiz go‘shakni qo‘yish. Keyin kutish sababini isbotlash qiyin bo‘ladi.
 
 ### 🔑 Eslab qoling
 - *There is no container number on the load.*
@@ -143,11 +143,11 @@ Bu yerda **siz ROC’ga qo‘ng‘iroq qilasiz**: konteyner yo‘q, VRID topilma
 > Yordamingiz uchun rahmat. Xayrli kech.
 
 ### 🛡️ Qo‘llangan strategiya
-- **Birinchi gapda asosiy fikr:** *My driver is running late, and I’d like to report the delay.*
+- **Birinchi gapda asosiy fikr:** *My driver is running late, and I'd like to report the delay.*
 - **Sabab + masofa + yangi ETA** bitta javobda.
-- **Keyingi stop'larni ham tekshirdi:** bitta kechikish butun marshrutga ta'sir qiladi.
+- **Keyingi stop’larni ham tekshirdi:** bitta kechikish butun marshrutga ta’sir qiladi.
 
-> ⚠️ **Ko'p uchraydigan xatolar:** *report the late* emas — *report the delay*. *A long lane* (yo'l qatori) emas — *a long line* (navbat).
+> ⚠️ **Ko‘p uchraydigan xatolar:** *report the late* emas — *report the delay*. *A long lane* (yo‘l qatori) emas — *a long line* (navbat).
 
 ### 🔑 Eslab qoling
 - *My driver is running late to DFW7.*
@@ -215,11 +215,11 @@ Bu yerda **siz ROC’ga qo‘ng‘iroq qilasiz**: konteyner yo‘q, VRID topilma
 > Tushunarli. Yordamingiz uchun rahmat.
 
 ### 🛡️ Qo‘llangan strategiya
-- **Avval case, keyin qo'ng'iroq:** raqam va skrinshotlar tayyor.
-- **Haydovchi to'xtab qolmadi:** o'z GPS'i bilan yuryapti, Relay esa tracking uchun ochiq.
+- **Avval case, keyin qo‘ng‘iroq:** raqam va skrinshotlar tayyor.
+- **Haydovchi to‘xtab qolmadi:** o‘z GPS’i bilan yuryapti, Relay esa tracking uchun ochiq.
 - **Case raqami izohga yozildi** — keyin dispute uchun dalil.
 
-> ⚠️ **Ko'p uchraydigan xatolar:** *It’s out of work* emas (bu "ishsiz" degani) — *It’s not working*. *Unable to navigation* emas — *unable to navigate*.
+> ⚠️ **Ko‘p uchraydigan xatolar:** *It's out of work* emas (bu "ishsiz" degani) — *It's not working*. *Unable to navigation* emas — *unable to navigate*.
 
 ### 🔑 Eslab qoling
 - *The app gave my driver the wrong route.*
@@ -287,11 +287,11 @@ Bu yerda **siz ROC’ga qo‘ng‘iroq qilasiz**: konteyner yo‘q, VRID topilma
 > Ajoyib. Endi ilovada bobtail ko‘rinyapti. Rahmat.
 
 ### 🛡️ Qo‘llangan strategiya
-- **Muammoni aniq aytdi:** guard shack VRID'ni topa olmayapti.
-- **So'rov + sabab:** bobtail kerak, chunki keyingi pickup xavf ostida.
-- **Tasdiqsiz jo'natmadi:** o'zgarishni ilovada ko'rgandan keyin haydovchini yubordi.
+- **Muammoni aniq aytdi:** guard shack VRID’ni topa olmayapti.
+- **So‘rov + sabab:** bobtail kerak, chunki keyingi pickup xavf ostida.
+- **Tasdiqsiz jo‘natmadi:** o‘zgarishni ilovada ko‘rgandan keyin haydovchini yubordi.
 
-> ⚠️ **Ko'p uchraydigan xatolar:** *The VRID is broken* tushunarsiz — *They can’t find the VRID in their system*. *You get it?* qo'pol eshitiladi — *Does that make sense?*
+> ⚠️ **Ko‘p uchraydigan xatolar:** *The VRID is broken* tushunarsiz — *They can't find the VRID in their system*. *You get it?* qo‘pol eshitiladi — *Does that make sense?*
 
 ### 🔑 Eslab qoling
 - *The guard shack can't find our VRID.*
@@ -366,7 +366,7 @@ Bu yerda **siz ROC’ga qo‘ng‘iroq qilasiz**: konteyner yo‘q, VRID topilma
 
 ### 🛡️ Qo‘llangan strategiya
 - **Tushunmasa — boshqacha tushuntirdi:** *Let me explain it one more time.* Ovozini ko‘tarmadi.
-- **Variantlarni ketma-ket so'radi:** bino bilan gaplashish → yaqin treyler → yangi vaqt.
+- **Variantlarni ketma-ket so‘radi:** bino bilan gaplashish → yaqin treyler → yangi vaqt.
 - **"Manager" talab qilmadi:** *Could you please escalate it to a supervisor?*
 - **Kelajak uchun:** vendor yukini olishdan oldin eshik turini (swing yoki roll-up) tekshiring.
 
@@ -440,9 +440,9 @@ Bu yerda **siz ROC’ga qo‘ng‘iroq qilasiz**: konteyner yo‘q, VRID topilma
 ### 🛡️ Qo‘llangan strategiya
 - **Oldingi xodimning gapiga tayandi:** *Your coworker told us to wait...*
 - **Dalil:** aniq check-in vaqti.
-- **TONU'ni og'zaki va'da bilan qoldirmadi:** case raqamini oldi va qaytarib o'qidi.
+- **TONU’ni og‘zaki va’da bilan qoldirmadi:** case raqamini oldi va qaytarib o‘qidi.
 
-> ⚠️ **Ko'p uchraydigan xatolar:** *Make it cancel* emas — *Could you please cancel the load?* *How many time* emas — *How long will it take?* *Pay TONU, okay?* emas — *Could you request TONU?*
+> ⚠️ **Ko‘p uchraydigan xatolar:** *Make it cancel* emas — *Could you please cancel the load?* *How many time* emas — *How long will it take?* *Pay TONU, okay?* emas — *Could you request TONU?*
 
 ### 🔑 Eslab qoling
 - *There is no load for him in the system.*
@@ -511,10 +511,10 @@ Bu yerda **siz ROC’ga qo‘ng‘iroq qilasiz**: konteyner yo‘q, VRID topilma
 
 ### 🛡️ Qo‘llangan strategiya
 - **Eng kuchli dalil boshida:** havo chiqyapti, haydash xavfli.
-- **"Buni qilib ko'rdik":** bir xil maslahatni ikkinchi marta bajarmaslik uchun natijani aytdi.
-- **Ikkita tayyor variant berdi** — ROC'ga qaror qilish oson bo'ldi.
+- **"Buni qilib ko‘rdik":** bir xil maslahatni ikkinchi marta bajarmaslik uchun natijani aytdi.
+- **Ikkita tayyor variant berdi** — ROC’ga qaror qilish oson bo‘ldi.
 
-> ⚠️ **Hech qachon** havo chiqayotgan treylerni haydashga rozi bo'lmang: tormoz ishlamay qolishi mumkin. *Listen, sir!* o'rniga: *We already tried that.*
+> ⚠️ **Hech qachon** havo chiqayotgan treylerni haydashga rozi bo‘lmang: tormoz ishlamay qolishi mumkin. *Listen, sir!* o‘rniga: *We already tried that.*
 
 ### 🔑 Eslab qoling
 - *It has an air leak, so it's not safe to move.*
@@ -583,11 +583,11 @@ Bu yerda **siz ROC’ga qo‘ng‘iroq qilasiz**: konteyner yo‘q, VRID topilma
 > Ha, bemalol.
 
 ### 🛡️ Qo‘llangan strategiya
-- **Muammo bilan emas, yechim bilan qo'ng'iroq qildi:** soz konteyner raqami tayyor.
-- **Haydovchini to'xtatib turdi:** noto'g'ri konteynerni olib ketish — jiddiy xato.
-- **Jo'nashdan oldin ilovada yangi raqamni ko'rdi.**
+- **Muammo bilan emas, yechim bilan qo‘ng‘iroq qildi:** soz konteyner raqami tayyor.
+- **Haydovchini to‘xtatib turdi:** noto‘g‘ri konteynerni olib ketish — jiddiy xato.
+- **Jo‘nashdan oldin ilovada yangi raqamni ko‘rdi.**
 
-> ⚠️ **Ko'p uchraydigan xato:** *Can we good to go?* emas — *Are we good to go?* Yangi raqam ilovada chiqmaguncha haydovchi jo‘namasin.
+> ⚠️ **Ko‘p uchraydigan xato:** *Can we good to go?* emas — *Are we good to go?* Yangi raqam ilovada chiqmaguncha haydovchi jo‘namasin.
 
 ### 🔑 Eslab qoling
 - *The landing gear is damaged.*
@@ -660,9 +660,9 @@ Bu yerda **siz ROC’ga qo‘ng‘iroq qilasiz**: konteyner yo‘q, VRID topilma
 ### 🛡️ Qo‘llangan strategiya
 - **Sababini aytdi:** raqam yaroqsiz — shunchaki "boshqa raqam kerak" emas.
 - **Raqamlarni oddiy ketma-ketlikda aytdi:** *2, 7, 7, 4* yoki *double 7*.
-- **Qaytarib o'qidi va go'shakni qo'yishdan oldin sinab ko'rdi.**
+- **Qaytarib o‘qidi va go‘shakni qo‘yishdan oldin sinab ko‘rdi.**
 
-> ⚠️ **Ko'p uchraydigan xato:** *starting with 2, number 7, number 7...* — ortiqcha so‘zlar chalg‘itadi. Faqat harf va raqamlarni ayting.
+> ⚠️ **Ko‘p uchraydigan xato:** *starting with 2, number 7, number 7...* — ortiqcha so‘zlar chalg‘itadi. Faqat harf va raqamlarni ayting.
 
 ### 🔑 Eslab qoling
 - *The site says our pickup number is not valid.*
