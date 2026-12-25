@@ -152,7 +152,7 @@ def parse_glossary(md_path: Path) -> list[dict]:
     return [s for s in sections if s["items"]]
 
 
-def render_guide(md_path: Path, guide_id: str, title: str) -> dict:
+def render_guide(md_path: Path, guide_id: str, title: str, sub: str = "interaktiv vositalar bilan") -> dict:
     """Qo'llanma modulini HTML ga aylantiradi.
 
     Iboralar jadvali va dialoglar ilovaning o'z bo'limlarida audio bilan bor, shuning uchun
@@ -184,7 +184,7 @@ def render_guide(md_path: Path, guide_id: str, title: str) -> dict:
             continue
         out.append("\n".join(chunk))
     body = markdown.markdown("\n\n".join(out), extensions=["tables"])
-    return {"id": guide_id, "title": title, "html": body}
+    return {"id": guide_id, "title": title, "sub": sub, "html": body}
 
 
 def main() -> None:
@@ -199,7 +199,7 @@ def main() -> None:
         dialogs += d
         rescue += r
     glossary = parse_glossary(PROJECT / GLOSSARY_FILE)
-    guides = [render_guide(PROJECT / md, gid, title) for md, gid, title in CONFIG.get("guides", [])]
+    guides = [render_guide(PROJECT / md, *rest) for md, *rest in CONFIG.get("guides", [])]
     us_map = MAP_FILE.exists() and json.loads(MAP_FILE.read_text(encoding="utf-8"))  # ilova/map/build_map.mjs yasaydi
 
     meta = CONFIG["app"]

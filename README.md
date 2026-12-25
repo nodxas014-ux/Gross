@@ -30,7 +30,8 @@ Dispatcher, updater va recruiter’lar uchun inglizcha–o‘zbekcha o‘quv mat
 | `06_Amazon_Qiyin_Vaziyatlar.md` | Qiyin vaziyatlar | Dialog 6–10 |
 | `07_ROC_Iboralar.md` | ROC (Relay Operations Center) | 72 ibora |
 | `08_ROC_Dialoglari.md` | ROC bilan suhbatlar | Dialog 11–18 |
-| `09_ROC_Kundalik_Dialoglar.md` | ROC’ga kundalik qo‘ng‘iroqlar | Dialog 24–32 |
+| `09_ROC_Kundalik_Dialoglar.md` | ROC bilan kundalik qo‘ng‘iroqlar (callback) | Dialog 24–33 |
+| `10_ROC_Qoidalari.md` | ROC qoidalari: bobtail/cancel, delay report, buzuq treyler | Qo‘llanma |
 
 ### Ikkala kurs uchun umumiy modullar
 

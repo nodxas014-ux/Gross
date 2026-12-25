@@ -1416,7 +1416,7 @@ __APP_HOME__    <button class="tab" id="tab-phrases" data-tab="phrases" aria-con
   state.guide = store.get('guide', GUIDES[0] ? GUIDES[0].id : '');
   state.h12 = store.get('h12', false);
   function renderGuideSwitch() {
-    $('#guide-switch').innerHTML = GUIDES.map(g => '<button class="seg-btn" type="button" data-guide="' + g.id + '" aria-pressed="' + (g.id === state.guide) + '"><b>' + g.title + '</b><span>interaktiv vositalar bilan</span></button>').join('');
+    $('#guide-switch').innerHTML = GUIDES.map(g => '<button class="seg-btn" type="button" data-guide="' + g.id + '" aria-pressed="' + (g.id === state.guide) + '"><b>' + g.title + '</b><span>' + g.sub + '</span></button>').join('');
   }
   function renderGuide() {
     const g = GUIDES.find(x => x.id === state.guide) || GUIDES[0];

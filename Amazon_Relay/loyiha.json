@@ -17,6 +17,7 @@
     ["../08_ELD_HOS_Qoidalari.md", "time"]
   ],
   "guides": [
+    ["10_ROC_Qoidalari.md", "rocrules", "ROC qoidalari", "bobtail, delay, work order"],
     ["../07_Vaqt_Mintaqalari.md", "timezones", "Vaqt mintaqalari"],
     ["../08_ELD_HOS_Qoidalari.md", "hos", "ELD va HOS"]
   ],
@@ -50,7 +51,8 @@
     "29": {"Dispatcher": "en-US-AndrewNeural", "ROC": "en-US-AvaNeural"},
     "30": {"Dispatcher": "en-US-AndrewNeural", "ROC": "en-US-GuyNeural"},
     "31": {"Dispatcher": "en-US-AndrewNeural", "ROC": "en-US-JennyNeural", "Driver": "en-US-ChristopherNeural"},
-    "32": {"Dispatcher": "en-US-AndrewNeural", "ROC": "en-US-AriaNeural"}
+    "32": {"Dispatcher": "en-US-AndrewNeural", "ROC": "en-US-AriaNeural"},
+    "33": {"Dispatcher": "en-US-AndrewNeural", "ROC": "en-US-BrianNeural", "Driver": "en-US-ChristopherNeural"}
   },
   "spell_out": ["QR", "SCAC", "SRTK", "DVIR", "FC", "SC", "DS", "IXD", "ROC"],
   "glossary_file": "05_Amazon_Relay_Lugati.md",
@@ -65,7 +67,7 @@
       "base": ["Asosiy suhbatlar", "Amazon Relay’da ish boshlash uchun 5 ta real suhbat. Sizning rolingiz har dialogda «Siz» deb belgilangan."],
       "hard": ["Qiyin vaziyatlar", "Buzuq treyler, bekor qilingan yuk, to‘lov bahsi, xavfsizlik ogohlantirishi va noto‘g‘ri late belgisi."],
       "roc": ["ROC bilan suhbatlar", "Relay Operations Center yo‘ldagi yukni kuzatadi: kechikish, GPS, marshrutdan chiqish, bekor qilish, rad etilish, buzilish, avariya va ogohlantirishlar."],
-      "rocday": ["ROC: kundalik qo‘ng‘iroqlar", "Siz ROC’ga qo‘ng‘iroq qilasiz: konteyner yo‘q, VRID topilmayapti, eshik turi to‘g‘ri kelmaydi, bekor qilish va TONU, buzuq treyler, noto‘g‘ri raqam."],
+      "rocday": ["ROC: kundalik qo‘ng‘iroqlar", "Siz callback so‘raysiz, ROC qo‘ng‘iroq qiladi: bo‘sh konteyner, bobtail yoki cancel, kechikish, buzuq treyler va work order."],
       "time": ["Vaqt va HOS", "Vaqt mintaqasi chalkashligi, haydovchi soatlarini tekshirish va detention tufayli 14 soat tugashi."]
     },
     "rescue_title": "Relay Support va ROC bilan qiyin qo‘ng‘iroqlar uchun iboralar"

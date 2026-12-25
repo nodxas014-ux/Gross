@@ -4,12 +4,12 @@
 > **Audio:** `audio_mashqlar/dialog_11.mp3` … `dialog_18.mp3`.
 > Iboralar: `07_ROC_Iboralar.md`.
 
-**ROC qanday ishlaydi?** Relay Operations Center yo‘ldagi har bir Amazon yukini kuzatadi. Muammo ko‘rsa — kechikish, GPS yo‘qolishi, marshrutdan chiqish, check-in yo‘qligi — **o‘zi qo‘ng‘iroq qiladi**, ko‘pincha tunda. Sizning vazifangiz: tez javob berish, haydovchidan faktni bilish, va’da qilingan vaqtda qayta qo‘ng‘iroq qilish, muammoni yechim bilan birga tushuntirish.
+**ROC qanday ishlaydi?** Relay Operations Center yo‘ldagi har bir Amazon yukini kuzatadi. Muammo ko‘rsa — kechikish, GPS yo‘qolishi, marshrutdan chiqish, check-in yo‘qligi — **o‘zi qo‘ng‘iroq qiladi**, ko‘pincha tunda. Sizning vazifangiz: tez javob berish, haydovchidan faktni bilish, keyin callback so‘rash, muammoni yechim bilan birga tushuntirish.
 
 ## 🛡️ ROC bilan ishlashning 6 ta qoidasi
 
 1. **Tez javob bering.** ROC qo‘ng‘irog‘ini o‘tkazib yuborish muammoni kattalashtiradi.
-2. **Taxmin qilmang.** *"Let me call the driver and call you right back"* — va aynan o‘sha vaqtda qayta qo‘ng‘iroq qiling.
+2. **Taxmin qilmang.** *"Let me call the driver"* — keyin callback so‘rang: ROC sizga qayta qo‘ng‘iroq qiladi va load ID’ni aytadi, siz tasdiqlaysiz.
 3. **Har doim 3 narsa ayting:** sabab + yangi ETA + haydovchi xavfsizmi.
 4. **Yechim taklif qiling:** yangi appointment, haydovchini almashtirish, recovery.
 5. **Haydovchi ko‘rsatmasiz joyidan qimirlamasin** — ayniqsa bino rad etganda yoki buzilganda.
@@ -21,7 +21,7 @@
 
 🎧 **Audio:** `audio_mashqlar/dialog_11.mp3` · 🗣 **Ovozlar:** Dispatcher (siz) — Andrew · ROC — Aria · Driver — Christopher
 
-**Vaziyat:** Tungi 4:00. ROC sizga qo‘ng‘iroq qilib, Bek SAT2 dagi 4:30 appointmentga kechikayotganini aytadi. Siz haydovchidan sababni bilib, ROC’ga qayta qo‘ng‘iroq qilasiz.
+**Vaziyat:** Tungi 4:00. ROC sizga qo‘ng‘iroq qilib, Bek SAT2 dagi 4:30 appointmentga kechikayotganini aytadi. Siz haydovchidan sababni bilib, ROC’dan callback so‘raysiz.
 
 *📞 1-qo‘ng‘iroq — ROC sizga qo‘ng‘iroq qiladi*
 
@@ -40,14 +40,14 @@
 **ROC:** Our system shows he will arrive around 5:05. Do you know why he's late?
 > Tizimimiz u taxminan 5:05 da yetib kelishini ko‘rsatyapti. Nega kechikayotganini bilasizmi?
 
-**Dispatcher:** Not yet. Let me call the driver and call you right back. What's the best way to reach you?
-> Hozircha yo‘q. Haydovchiga qo‘ng‘iroq qilib, darhol sizga qayta qo‘ng‘iroq qilaman. Siz bilan qanday bog‘lansam bo‘ladi?
+**Dispatcher:** Not yet. Let me call the driver. Can you call me back in five minutes?
+> Hozircha yo‘q. Haydovchiga qo‘ng‘iroq qilaman. Besh daqiqadan keyin menga qayta qo‘ng‘iroq qila olasizmi?
 
-**ROC:** Call the ROC line and give this case number: 50251130.
-> ROC liniyasiga qo‘ng‘iroq qilib, shu case raqamini ayting: 50251130.
+**ROC:** Sure. When you're ready, request a callback, and we'll call you.
+> Albatta. Tayyor bo‘lganingizda callback so‘rang, biz sizga qo‘ng‘iroq qilamiz.
 
-**Dispatcher:** Got it. I'll call you back in five minutes.
-> Tushundim. Besh daqiqada qayta qo‘ng‘iroq qilaman.
+**Dispatcher:** Got it. I'll request it as soon as I talk to him.
+> Tushundim. U bilan gaplashishim bilan callback so‘rayman.
 
 *📞 2-qo‘ng‘iroq — Haydovchi bilan*
 
@@ -72,13 +72,16 @@
 **Dispatcher:** Yes, choose traffic. And drive safe. Don't rush.
 > Ha, tirbandlikni tanlang. Ehtiyot bo‘lib haydang. Shoshilmang.
 
-*📞 3-qo‘ng‘iroq — ROC’ga qayta qo‘ng‘iroq*
+*📞 3-qo‘ng‘iroq — ROC sizga qayta qo‘ng‘iroq qiladi*
 
-**Dispatcher:** Hi, this is Alex from Silk Road Trucking, calling back about case 50251130.
-> Salom, men Silk Road Trucking’dan Alex, 50251130-case bo‘yicha qayta qo‘ng‘iroq qilyapman.
+**ROC:** Hello, this is Amazon ROC. I'm calling regarding your requested callback for the load ID ending with Q, 4, 1, M. Is that correct?
+> Salom, bu Amazon ROC. Oxiri Q41M bo‘lgan load ID bo‘yicha so‘ragan qayta qo‘ng‘irog‘ingiz yuzasidan qo‘ng‘iroq qilyapman. To‘g‘rimi?
 
-**ROC:** Hi, Alex. What did you find out?
-> Salom, Alex. Nimani bildingiz?
+**Dispatcher:** Yes, that's correct. This is Alex with Silk Road Trucking.
+> Ha, to‘g‘ri. Men Silk Road Trucking’dan Alex.
+
+**ROC:** What did you find out?
+> Nimani aniqladingiz?
 
 **Dispatcher:** There's construction on I-35 with two lanes closed. His ETA is 5:05. He just reported the delay in the app, with traffic as the reason.
 > I-35 da ta’mirlash ishlari, ikki qator yopiq. Uning ETA’si — 5:05. U hozirgina ilovada kechikishni "tirbandlik" sababi bilan qayd etdi.
@@ -100,13 +103,13 @@
 
 ### 🛡️ Qo‘llangan strategiya
 - **Taxmin qilmadi:** avval haydovchidan aniq sababni bildi.
-- **Va’dasini bajardi:** 5 daqiqa dedi — 5 daqiqada qayta qo‘ng‘iroq qildi.
+- **Callback’ni tayyor bo‘lib so‘radi:** avval haydovchidan sabab va ETA’ni bildi, keyin ROC bilan gaplashdi.
 - **Sabab ilovada ham qayd etildi** (*delay reason*) — bu rasmiy yozuv.
 - **Saboq oldi:** keyingi safar kechikishni ROC’dan oldin xabar qilish.
 
 ### 🔑 Eslab qoling
-- *Let me call the driver and call you right back.*
-- *I'm calling back about case ...*
+- *Let me call the driver. Can you call me back in five minutes?*
+- *I'll request a callback as soon as I talk to him.*
 - *He reported the delay in the app, with traffic as the reason.*
 - *Thanks for the heads-up.* — ogohlantirganingiz uchun rahmat.
 
@@ -129,8 +132,8 @@
 **ROC:** Our map also shows that he left the planned route before we lost him.
 > Xaritamiz ham uni yo‘qotishimizdan oldin rejadagi marshrutdan chiqqanini ko‘rsatyapti.
 
-**Dispatcher:** Okay. Let me call him right away and call you back.
-> Xo‘p. Hoziroq unga qo‘ng‘iroq qilib, sizga qayta qo‘ng‘iroq qilaman.
+**Dispatcher:** Okay. Let me call him right away. I'll request a callback when I know more.
+> Xo‘p. Hoziroq unga qo‘ng‘iroq qilaman. Aniqlaganimdan keyin callback so‘rayman.
 
 *📞 2-qo‘ng‘iroq — Haydovchi bilan*
 
@@ -152,10 +155,19 @@
 **Driver:** I took one at the exit. I'll send it now.
 > Chiqishda bittasini olgandim. Hozir yuboraman.
 
-*📞 3-qo‘ng‘iroq — ROC’ga qayta qo‘ng‘iroq*
+*📞 3-qo‘ng‘iroq — ROC sizga qayta qo‘ng‘iroq qiladi*
 
-**Dispatcher:** Hi, this is Alex with Silk Road Trucking, about VRID 6, Papa, Whiskey, 3, November, 8, Kilo, Quebec. The driver's phone died, and he's charging it now. The app should be back.
-> Salom, men Silk Road Trucking’dan Alex, VRID 6PW3N8KQ bo‘yicha. Haydovchining telefoni o‘chib qolgan, hozir quvvatlayapti. Ilova qayta ishlashi kerak.
+**ROC:** Hello, this is Amazon ROC. I'm calling regarding your requested callback for the load ID ending with N, 8, K, Q. Is that correct?
+> Salom, bu Amazon ROC. Oxiri N8KQ bo‘lgan load ID bo‘yicha so‘ragan qayta qo‘ng‘irog‘ingiz yuzasidan qo‘ng‘iroq qilyapman. To‘g‘rimi?
+
+**Dispatcher:** Yes, that's correct. This is Alex with Silk Road Trucking.
+> Ha, to‘g‘ri. Men Silk Road Trucking’dan Alex.
+
+**ROC:** How can I help you?
+> Qanday yordam bera olaman?
+
+**Dispatcher:** The driver's phone died, and he's charging it now. The app should be back.
+> Haydovchining telefoni o‘chib qolgan, hozir quvvatlayapti. Ilova qayta ishlashi kerak.
 
 **ROC:** Yes, I can see him again. What about the route?
 > Ha, uni yana ko‘ryapman. Marshrut-chi?
@@ -198,11 +210,20 @@
 
 **Vaziyat:** DFW7 dagi 6:00 pickupga 4 soat qoldi, lekin mashina buzildi. Bekor qilish acceptance ballini tushiradi. Siz ROC bilan eng yaxshi variantni tanlaysiz.
 
-**Dispatcher:** Hi, this is Alex with Silk Road Trucking. I'm calling about VRID 9, Mike, Delta, 2, X-ray, 7, Romeo, Alpha. We have a problem with the pickup.
-> Salom, men Silk Road Trucking’dan Alex. VRID 9MD2X7RA bo‘yicha qo‘ng‘iroq qilyapman. Pickup bilan muammo bor.
+**ROC:** Hello, this is Amazon ROC. I'm calling regarding your requested callback for the load ID ending with X, 7, R, A. Is that correct?
+> Salom, bu Amazon ROC. Oxiri X7RA bo‘lgan load ID bo‘yicha so‘ragan qayta qo‘ng‘irog‘ingiz yuzasidan qo‘ng‘iroq qilyapman. To‘g‘rimi?
 
-**ROC:** Hi, Alex. What's the problem?
-> Salom, Alex. Qanday muammo?
+**Dispatcher:** Yes, that's correct. This is Alex with Silk Road Trucking.
+> Ha, to‘g‘ri. Men Silk Road Trucking’dan Alex.
+
+**ROC:** How can I help you?
+> Qanday yordam bera olaman?
+
+**Dispatcher:** We have a problem with the pickup.
+> Pickup bilan muammo bor.
+
+**ROC:** What's the problem?
+> Qanday muammo?
 
 **Dispatcher:** The pickup is at DFW7 at 6 AM, but our truck broke down an hour ago. The mechanic says the repair will take at least five hours.
 > Pickup DFW7 da soat 6:00 da, lekin mashinamiz bir soat oldin buzildi. Usta ta’mir kamida besh soat olishini aytyapti.
@@ -274,16 +295,25 @@
 **Driver:** Alex, they turned me away at SAT2. They said I'm too late, and they can't take the trailer today.
 > Alex, meni SAT2 dan qaytarishdi. Juda kech qolganimni va bugun treylerni qabul qila olmasligini aytishdi.
 
-**Dispatcher:** Okay, stay calm, and don't leave. Find a safe place to park near the gate. I'll call ROC now.
-> Xo‘p, xotirjam bo‘ling va ketmang. Darvoza yaqinida xavfsiz joy topib to‘xtang. Men hozir ROC’ga qo‘ng‘iroq qilaman.
+**Dispatcher:** Okay, stay calm, and don't leave. Find a safe place to park near the gate. I'll request a callback from ROC now.
+> Xo‘p, xotirjam bo‘ling va ketmang. Darvoza yaqinida xavfsiz joy topib to‘xtang. Men hozir ROC’dan callback so‘rayman.
 
-*📞 2-qo‘ng‘iroq — ROC bilan*
+*📞 2-qo‘ng‘iroq — ROC sizga qayta qo‘ng‘iroq qiladi*
 
-**Dispatcher:** Hi, this is Alex with Silk Road Trucking, about VRID 7, Tango, Bravo, 4, Kilo, 9, Whiskey, Echo. The site at SAT2 rejected our trailer because the driver arrived late.
-> Salom, men Silk Road Trucking’dan Alex, VRID 7TB4K9WE bo‘yicha. SAT2 binosi haydovchi kech kelgani uchun treylerimizni rad etdi.
+**ROC:** Hello, this is Amazon ROC. I'm calling regarding your requested callback for the load ID ending with K, 9, W, E. Is that correct?
+> Salom, bu Amazon ROC. Oxiri K9WE bo‘lgan load ID bo‘yicha so‘ragan qayta qo‘ng‘irog‘ingiz yuzasidan qo‘ng‘iroq qilyapman. To‘g‘rimi?
 
-**ROC:** Hi, Alex. I see the load. The appointment was at 5 AM, and he checked in at 7:20.
-> Salom, Alex. Yukni ko‘ryapman. Appointment 5:00 da edi, u 7:20 da check-in qilgan.
+**Dispatcher:** Yes, that's correct. This is Alex with Silk Road Trucking.
+> Ha, to‘g‘ri. Men Silk Road Trucking’dan Alex.
+
+**ROC:** How can I help you?
+> Qanday yordam bera olaman?
+
+**Dispatcher:** The site at SAT2 rejected our trailer because the driver arrived late.
+> Haydovchi kech kelgani uchun SAT2 binosi treylerimizni rad etdi.
+
+**ROC:** Okay, I see the load. The appointment was at 5 AM, and he checked in at 7:20.
+> Xo‘p, yukni ko‘ryapman. Appointment 5:00 da edi, u 7:20 da check-in qilgan.
 
 **Dispatcher:** That's right. The roads were icy, and we reported the delay at 3 AM, with weather as the reason. Can you see that?
 > To‘g‘ri. Yo‘llar muzlagan edi va biz kechikishni tungi 3:00 da "ob-havo" sababi bilan qayd etganmiz. Buni ko‘ra olasizmi?
@@ -354,11 +384,20 @@
 
 **Vaziyat:** Bek Houstonga 60 mil qolganda I-45 da to‘xtab qoldi — motor quvvat yo‘qotdi. Yetkazish 14:00 da, yo‘l xizmati 90 daqiqada keladi. ROC treylerni boshqa mashina bilan olib ketishni (recovery) rejalashtiradi.
 
-**Dispatcher:** Hi, this is Alex with Silk Road Trucking. I'm calling about VRID 2, Hotel, X-ray, 6, Papa, 8, November, Tango. My driver broke down on I-45, about 60 miles from Houston.
-> Salom, men Silk Road Trucking’dan Alex. VRID 2HX6P8NT bo‘yicha qo‘ng‘iroq qilyapman. Haydovchimning mashinasi I-45 da, Houstondan taxminan 60 mil narida buzildi.
+**ROC:** Hello, this is Amazon ROC. I'm calling regarding your requested callback for the load ID ending with P, 8, N, T. Is that correct?
+> Salom, bu Amazon ROC. Oxiri P8NT bo‘lgan load ID bo‘yicha so‘ragan qayta qo‘ng‘irog‘ingiz yuzasidan qo‘ng‘iroq qilyapman. To‘g‘rimi?
 
-**ROC:** Hi, Alex. Is the driver safe?
-> Salom, Alex. Haydovchi xavfsizmi?
+**Dispatcher:** Yes, that's correct. This is Alex with Silk Road Trucking.
+> Ha, to‘g‘ri. Men Silk Road Trucking’dan Alex.
+
+**ROC:** How can I help you?
+> Qanday yordam bera olaman?
+
+**Dispatcher:** My driver broke down on I-45, about 60 miles from Houston.
+> Haydovchimning mashinasi I-45 da, Houstonga taxminan 60 mil qolganda buzildi.
+
+**ROC:** Is the driver safe?
+> Haydovchi xavfsizmi?
 
 **Dispatcher:** Yes, he's safe. He's on the shoulder with his hazard lights on and his triangles out.
 > Ha, xavfsiz. U yo‘l chetida, avariya chiroqlari yoqilgan va ogohlantiruvchi uchburchaklar qo‘yilgan.
@@ -454,16 +493,25 @@
 **Driver:** Got it. The trailer has a dent, but the seal is okay.
 > Tushundim. Treylerda pachoq bor, lekin plomba joyida.
 
-**Dispatcher:** Good. Send me the pictures. I'll call ROC now.
-> Yaxshi. Rasmlarni yuboring. Men hozir ROC’ga qo‘ng‘iroq qilaman.
+**Dispatcher:** Good. Send me the pictures. I'll request a callback from ROC now.
+> Yaxshi. Rasmlarni yuboring. Men hozir ROC’dan callback so‘rayman.
 
-*📞 2-qo‘ng‘iroq — ROC bilan*
+*📞 2-qo‘ng‘iroq — ROC sizga qayta qo‘ng‘iroq qiladi*
 
-**Dispatcher:** Hi, this is Alex with Silk Road Trucking, about VRID 5, Quebec, November, 3, Delta, 8, Lima, Sierra. My driver was in a minor accident. No one was hurt.
-> Salom, men Silk Road Trucking’dan Alex, VRID 5QN3D8LS bo‘yicha. Haydovchim yengil avariyaga uchradi. Hech kim jarohatlanmadi.
+**ROC:** Hello, this is Amazon ROC. I'm calling regarding your requested callback for the load ID ending with D, 8, L, S. Is that correct?
+> Salom, bu Amazon ROC. Oxiri D8LS bo‘lgan load ID bo‘yicha so‘ragan qayta qo‘ng‘irog‘ingiz yuzasidan qo‘ng‘iroq qilyapman. To‘g‘rimi?
 
-**ROC:** Thank you for calling right away. Where did it happen?
-> Darhol qo‘ng‘iroq qilganingiz uchun rahmat. Qayerda sodir bo‘ldi?
+**Dispatcher:** Yes, that's correct. This is Alex with Silk Road Trucking.
+> Ha, to‘g‘ri. Men Silk Road Trucking’dan Alex.
+
+**ROC:** How can I help you?
+> Qanday yordam bera olaman?
+
+**Dispatcher:** My driver was in a minor accident. No one was hurt.
+> Haydovchim kichik avariyaga uchradi. Hech kim jarohat olmadi.
+
+**ROC:** I'm glad everyone is okay. Where did it happen?
+> Hamma sog‘-salomat ekanidan xursandman. Bu qayerda bo‘ldi?
 
 **Dispatcher:** In Dallas, at a red light. A car hit the side of the trailer. The police are on the way.
 > Dallasda, qizil chiroqda. Bir mashina treylerning yon tomoniga urildi. Politsiya kelyapti.
@@ -495,8 +543,8 @@
 **ROC:** It's 50281933.
 > 50281933.
 
-**Dispatcher:** Thank you. I'll call you back with the police report number.
-> Rahmat. Politsiya hisoboti raqami bilan qayta qo‘ng‘iroq qilaman.
+**Dispatcher:** Thank you. I'll request a callback when I have the police report number.
+> Rahmat. Politsiya hisoboti raqamini olganimdan keyin callback so‘rayman.
 
 ### 🛡️ Qo‘llangan strategiya
 - **Tartib: odamlar → xavfsizlik → politsiya → rasmlar → ROC.**
@@ -508,7 +556,7 @@
 - *Are you okay? Is anyone hurt?*
 - *Don't argue, and don't say it was your fault.*
 - *My driver was in a minor accident. No one was hurt.*
-- *I'll call you back with the police report number.*
+- *I'll request a callback when I have the police report number.*
 
 ---
 
@@ -648,8 +696,8 @@
 
 | 🇺🇸 Inglizcha | 🇺🇿 O‘zbekcha |
 |---|---|
-| Let me call the driver and call you right back. | Haydovchiga qo‘ng‘iroq qilib, darhol qayta qo‘ng‘iroq qilaman. |
-| I'm calling back about case ... | ... case bo‘yicha qayta qo‘ng‘iroq qilyapman. |
+| Let me call the driver. Can you call me back in five minutes? | Haydovchiga qo‘ng‘iroq qilaman. Besh daqiqadan keyin qayta qo‘ng‘iroq qila olasizmi? |
+| I requested a callback about load ... | ... yuki bo‘yicha callback so‘ragan edim. |
 | The driver is safe. | Haydovchi xavfsiz. |
 | His new ETA is ... | Yangi ETA’si — ... |
 | We reported the delay in the app. | Kechikishni ilovada qayd etdik. |
