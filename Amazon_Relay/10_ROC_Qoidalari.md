@@ -29,6 +29,21 @@ Siz qayta qo‘ng‘iroq (callback) so‘raysiz, **ROC sizga qo‘ng‘iroq qila
 
 <div class="guide-goto"><button type="button" class="btn" data-goto-dialog="29">▶ Dialog 29: 1 pickup + 1 delivery — Cancel</button></div>
 
+### Bobtail’ni yopish
+
+Bobtail’ni **haydovchi o‘zi**, telefonidagi Relay ilovasidan yopadi. Ilova yetib kelganini o‘zi aniqlamasa:
+
+1. **Navigate to site** — joyga navigatsiyani oching.
+2. **Report delay** (*Running late?* qismida) — kechikishni bildirish.
+3. *Report Arrival Issue* oynasida **App Not Detecting Arrival** — ilova yetib kelganimni aniqlamayapti.
+4. *Are You at the Yard?* (yard’damisiz?) savoliga **Yes** — ha.
+
+> ⚠️ 4-qadamda ilova *You must be at a facility to proceed* deb yozadi: **Yes** faqat haydovchi haqiqatan joyda bo‘lsa bosiladi. Hali yo‘lda bo‘lsa — **Not Yet**. Joyga bormaydigan bo‘lsa, bobtail’ni nima qilishni ROC’dan so‘rang.
+
+Haydovchiga aytish uchun:
+
+- *Please close the bobtail in your Relay app.* — Bobtail’ni Relay ilovangizdan yoping.
+- *Tap "App Not Detecting Arrival", then tap "Yes".* — "App Not Detecting Arrival"ni, keyin "Yes"ni bosing.
 
 ## 3. Kechikishni kim report qiladi?
 
