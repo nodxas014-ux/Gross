@@ -116,6 +116,7 @@ code{font-family:var(--mono);font-size:.9em}
 /* Dialogs */
 .group-title{font-size:20px;font-weight:800;margin-top:22px}
 .group-sub{color:var(--ink-2);margin-top:2px}
+.roc-rules{margin:14px 0 0}
 .dlg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:12px}
 .dlg-card{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 .dlg-card:hover{border-color:var(--sign)}
@@ -349,7 +350,8 @@ footer .fine{color:var(--ink-3);font-size:13px}
   .clock-card.home{grid-column:1/-1}
   .tab{font-size:14px}
 }
-@media (max-width:359px){ .tabs{gap:3px} .tab{font-size:12.5px;padding:0 2px} .home{width:34px;height:34px;align-self:center} }
+@media (max-width:430px){ .tabs{gap:4px} .tab{font-size:13px;padding:0 1px;min-width:0} }
+@media (max-width:359px){ .tabs{gap:3px} .tab{font-size:12px;padding:0 1px;min-width:0;letter-spacing:-.02em} .home{width:34px;height:34px;align-self:center} }
 @media (prefers-reduced-motion: reduce){ .meter span{transition:none} }
 </style>
 
@@ -371,6 +373,7 @@ footer .fine{color:var(--ink-3);font-size:13px}
   <nav class="tabs" aria-label="Bo‘limlar">
 __APP_HOME__    <button class="tab" id="tab-phrases" data-tab="phrases" aria-controls="view-phrases">Iboralar</button>
     <button class="tab" id="tab-dialogs" data-tab="dialogs" aria-controls="view-dialogs">Dialoglar</button>
+    <button class="tab" id="tab-roc" data-tab="roc" aria-controls="view-dialogs" hidden>ROC</button>
     <button class="tab" id="tab-guides" data-tab="guides" aria-controls="view-guides">Qo‘llanma</button>
     <button class="tab" id="tab-glossary" data-tab="glossary" aria-controls="view-glossary">Lug‘at</button>
   </nav>
@@ -687,29 +690,36 @@ __APP_HOME__    <button class="tab" id="tab-phrases" data-tab="phrases" aria-con
   /* ---------- Dialogs ---------- */
   let dlgLines = [], handledTurn = -1;
   const turn = { active: null, timer: 0 };
-  function renderDialogList() {
+  // Loyihada alohida ROC bo'limi bo'lsa: { groups: [...], guide: 'qo'llanma id' }
+  const ROC = META.roc || null;
+  const isListTab = tab => tab === 'dialogs' || tab === 'roc';
+  const dlgTab = d => ROC && ROC.groups.includes(d.group) ? 'roc' : 'dialogs';
+  const tabGroups = tab => tab === 'roc' ? ROC.groups : Object.keys(META.groups).filter(g => !ROC || !ROC.groups.includes(g));
+  function renderDialogList(tab) {
     const card = d => '<button class="dlg-card" type="button" data-n="' + d.n + '">' + shield(d.n) +
       '<span class="dlg-text"><span class="dlg-topic">' + d.topic + '</span><span class="dlg-meta">' + d.pair + ' · ' + fmt(d.duration) + '</span></span></button>';
     const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-    $('#dlg-list').innerHTML = Object.entries(META.groups).map(([group, [title, sub]]) => {
+    $('#dlg-list').innerHTML = (tab === 'roc' && ROC.guide ? '<p class="roc-rules"><button class="btn" type="button" data-goto-guide="' + ROC.guide + '">ROC qoidalari →</button></p>' : '') +
+      tabGroups(tab).map(group => {
+      const [title, sub] = META.groups[group];
       const list = DATA.dialogs.filter(d => d.group === group);
       return list.length ? '<h2 class="group-title">' + esc(title) + '</h2><p class="group-sub">' + esc(sub) + '</p>' +
         '<div class="dlg-grid">' + list.map(card).join('') + '</div>' : '';
     }).join('') +
-      (DATA.rescue.length ? '<details class="rescue"><summary>' + esc(META.rescue_title) + ' (' + DATA.rescue.length + ')</summary><div class="table-wrap"><table><tbody>' +
+      (tab === 'dialogs' && DATA.rescue.length ? '<details class="rescue"><summary>' + esc(META.rescue_title) + ' (' + DATA.rescue.length + ')</summary><div class="table-wrap"><table><tbody>' +
         DATA.rescue.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>').join('') + '</tbody></table></div></details>' : '');
   }
   function lineEl(k) { return $('#dlg-lines .line[data-k="' + k + '"]'); }
   // Ro'yxatdagi tartib (guruhlar bo'yicha) — "Keyingi dialog" uchun
-  const dlgOrder = Object.keys(META.groups).flatMap(g => DATA.dialogs.filter(d => d.group === g));
+  const dlgOrder = tab => tabGroups(tab).flatMap(g => DATA.dialogs.filter(d => d.group === g));
   let listScroll = null;
   /* push: tarixga yangi qadam qo'shiladi, shunda brauzerning "Orqaga" tugmasi oldingi joyga qaytaradi */
   function goDialog(n, push) {
-    const fromList = state.tab === 'dialogs' && !state.dialog;
+    const fromList = isListTab(state.tab) && !state.dialog;
     if (fromList) listScroll = window.scrollY;
     const st = { list: push ? fromList : !!(history.state && history.state.list) };
     try { history[push ? 'pushState' : 'replaceState'](st, '', '#dialog-' + n); } catch (e) {}
-    showTab('dialogs', true); openDialog(n);
+    openDialog(n);
   }
   function closeDialog() {
     if (!state.dialog) return;
@@ -719,12 +729,13 @@ __APP_HOME__    <button class="tab" id="tab-phrases" data-tab="phrases" aria-con
   function scrollToList() { window.scrollTo({ top: listScroll != null ? listScroll : $('#view-dialogs').offsetTop - 70, behavior: 'auto' }); }
   function backToList() {
     if (history.state && history.state.list) { history.back(); return; }
-    closeDialog(); showTab('dialogs'); scrollToList();
+    closeDialog(); showTab(state.tab); scrollToList();
   }
   function openDialog(n) {
     stopAll();
     const d = DATA.dialogs.find(x => x.n === n); if (!d) return;
-    const next = dlgOrder[dlgOrder.indexOf(d) + 1];
+    showTab(dlgTab(d), true);
+    const order = dlgOrder(dlgTab(d)), next = order[order.indexOf(d) + 1];
     $('#dlg-next').hidden = !next;
     if (next) { $('#dlg-next').innerHTML = '<span>Keyingi: ' + next.topic + ' →</span>'; $('#dlg-next').dataset.n = next.n; }
     state.dialog = d; handledTurn = -1;
@@ -808,7 +819,17 @@ __APP_HOME__    <button class="tab" id="tab-phrases" data-tab="phrases" aria-con
     hint.hidden = !state.practice;
     if (state.dialog) hint.textContent = 'Mashq rejimi: ' + state.dialog.user + ' gaplarida audio to‘xtaydi. O‘zbekchasini o‘qib, inglizchasini ovoz chiqarib ayting, keyin "Namunani eshitish" bilan o‘zingizni tekshiring.';
   }
-  $('#dlg-list').addEventListener('click', e => { const c = e.target.closest('.dlg-card'); if (c) goDialog(+c.dataset.n, true); });
+  $('#dlg-list').addEventListener('click', e => {
+    const c = e.target.closest('.dlg-card'), g = e.target.closest('[data-goto-guide]');
+    if (c) goDialog(+c.dataset.n, true);
+    else if (g) {
+      state.guide = g.dataset.gotoGuide; store.set('guide', state.guide);
+      renderGuideSwitch(); renderGuide();
+      try { history.pushState(null, '', '#' + HASH.guides); } catch (e) {}
+      showTab('guides', true);
+      window.scrollTo({ top: $('#view-guides').offsetTop - 70, behavior: 'auto' });
+    }
+  });
   $('#dlg-back').addEventListener('click', backToList);
   $('#dlg-back-end').addEventListener('click', backToList);
   $('#dlg-next').addEventListener('click', e => goDialog(+e.currentTarget.dataset.n, false));
@@ -1455,15 +1476,22 @@ __APP_HOME__    <button class="tab" id="tab-phrases" data-tab="phrases" aria-con
   });
 
   /* ---------- Tabs ---------- */
-  const HASH = { phrases: 'iboralar', dialogs: 'dialoglar', guides: 'qollanma', glossary: 'lugat' };
+  const HASH = { phrases: 'iboralar', dialogs: 'dialoglar', roc: 'roc', guides: 'qollanma', glossary: 'lugat' };
   $('#tab-guides').hidden = !GUIDES.length;
+  $('#tab-roc').hidden = !ROC;
   function showTab(tab, fromHash) {
     if (!HASH[tab] || (tab === 'guides' && !GUIDES.length)) tab = 'phrases';
-    if (state.tab !== tab) stopAll();
+    if (tab === 'roc' && !ROC) tab = 'dialogs';
+    if (state.tab !== tab) { stopAll(); listScroll = null; }
+    if (isListTab(tab)) {
+      renderDialogList(tab);
+      $('#view-dialogs').setAttribute('aria-labelledby', 'tab-' + tab);
+      $('#dlg-back').textContent = $('#dlg-back-end').textContent = tab === 'roc' ? '← Barcha ROC suhbatlari' : '← Barcha dialoglar';
+    }
     state.tab = tab; store.set('tab', tab);
     $$('.tab').forEach(b => b.dataset.tab === tab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
     $('#view-phrases').hidden = tab !== 'phrases';
-    $('#view-dialogs').hidden = tab !== 'dialogs';
+    $('#view-dialogs').hidden = !isListTab(tab);
     $('#view-guides').hidden = tab !== 'guides';
     $('#view-glossary').hidden = tab !== 'glossary';
     setClockRunning(tab === 'guides');
@@ -1471,27 +1499,27 @@ __APP_HOME__    <button class="tab" id="tab-phrases" data-tab="phrases" aria-con
     syncButtons();
   }
   $$('.tab').forEach(b => b.addEventListener('click', () => {
-    if (b.dataset.tab === 'dialogs' && state.tab === 'dialogs' && state.dialog) { backToList(); return; }
+    if (isListTab(state.tab) && b.dataset.tab === state.tab && state.dialog) { backToList(); return; }
     closeDialog(); showTab(b.dataset.tab);
   }));
   // Manzildagi # ga qarab ochadi: #dialoglar, #lugat ... yoki #dialog-28
   function route() {
     const m = /^#dialog-(\d+)$/.exec(location.hash), n = m && +m[1];
     if (n && DATA.dialogs.some(d => d.n === n)) {
-      if (!state.dialog || state.dialog.n !== n) { showTab('dialogs', true); openDialog(n); }
+      if (!state.dialog || state.dialog.n !== n) openDialog(n);
       return true;
     }
     const tab = Object.keys(HASH).find(k => '#' + HASH[k] === location.hash);
     if (!tab) return false;
     const wasOpen = !!state.dialog;
     closeDialog(); showTab(tab, true);
-    if (wasOpen && tab === 'dialogs') requestAnimationFrame(scrollToList);
+    if (wasOpen && isListTab(tab)) requestAnimationFrame(scrollToList);
     return true;
   }
   window.addEventListener('popstate', route);
 
   /* ---------- Init ---------- */
-  renderSetSwitch(); renderPhrases(); renderDialogList(); renderGlossary(); renderGuideSwitch(); renderGuide(); updateProgress(); syncButtons();
+  renderSetSwitch(); renderPhrases(); renderGlossary(); renderGuideSwitch(); renderGuide(); updateProgress(); syncButtons();
   if (!route()) showTab(state.tab);
 })();
 </script>

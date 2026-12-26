@@ -70,6 +70,7 @@
       "rocday": ["ROC: kundalik qo‘ng‘iroqlar", "Siz callback so‘raysiz, ROC qo‘ng‘iroq qiladi: bo‘sh konteyner, bobtail yoki cancel, kechikish, buzuq treyler va work order."],
       "time": ["Vaqt va HOS", "Vaqt mintaqasi chalkashligi, haydovchi soatlarini tekshirish va detention tufayli 14 soat tugashi."]
     },
+    "roc": {"groups": ["rocday", "roc"], "guide": "rocrules"},
     "rescue_title": "Relay Support va ROC bilan qiyin qo‘ng‘iroqlar uchun iboralar"
   }
 }
